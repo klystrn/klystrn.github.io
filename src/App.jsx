@@ -6,11 +6,9 @@ import Toast from './chrome/Toast';
 import NotFound from './modes/NotFound';
 import { initAnalytics, trackPageview } from './lib/analytics';
 
-// Paper ('/') is the default landing route and stays eager. The other three
-// lenses are route-split so a first-time visit only ships the editorial
-// bundle; Tech/Finance/Life (and Life's sub-pages) load on demand when the
-// visitor actually switches lenses.
-// Paper is the home page until CV mode replaces it.
+// The CV is the home page: eager (and prerendered into index.html at build time) so
+// the first paint is the real text. Every other mode loads on demand.
+import CV from './modes/cv/CV';
 const Paper = lazy(() => import('./modes/paper/Paper'));
 const Tech = lazy(() => import('./modes/tech/Tech'));
 const Finance = lazy(() => import('./modes/finance/Finance'));
@@ -19,8 +17,7 @@ const Photography = lazy(() => import('./modes/life/Photography'));
 const WatchStory = lazy(() => import('./modes/life/WatchStory'));
 const CardGame = lazy(() => import('./modes/life/CardGame'));
 
-// Story mode is archived (see docs/ARCHIVE.md). /paper was its temporary home
-// for Paper; both old link shapes now land on '/', keeping any ?project=/?xp=.
+// Story mode is archived (see docs/ARCHIVE.md); its links land on the CV.
 function ToHome() {
   const { search } = useLocation();
   return <Navigate to={`/${search}`} replace />;
@@ -44,8 +41,8 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<div className="route-loading" aria-live="polite">Loading…</div>}>
           <Routes>
-            <Route path="/" element={<Paper />} />
-            <Route path="/paper" element={<ToHome />} />
+            <Route path="/" element={<CV />} />
+            <Route path="/paper" element={<Paper />} />
             <Route path="/tech" element={<Tech />} />
             <Route path="/finance" element={<Finance />} />
             <Route path="/life" element={<Life />} />

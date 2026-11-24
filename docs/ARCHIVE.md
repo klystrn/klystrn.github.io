@@ -17,8 +17,7 @@ Archived 2026-11-24. The cinematic autobiographical comic that was the home page
   - Tests: `tests/story.spec.js`
   - Claude skill: `.claude/skills/portfolio-story-content-update/`
   - Routing: `/` → Story, `/story`, `/story/chapter/:chapter`, `/story/arc/:arc`, Paper at `/paper`
-- **Now:** `/story/*` and `/paper` redirect to `/` (query string kept, so old `?project=`/`?xp=`
-  links still open their modal).
+- **Now:** `/story/*` redirects to `/` (the CV). Paper is back at `/paper`, off the nav.
 
 ### Restore
 

@@ -40,6 +40,8 @@ content strings — everything lives in `src/data/`.
    `KNOWN-GAPS.md` item — if so, wire a minimal, content-parity-respecting UI touchpoint (e.g. a
    "Read in full ↗" link) in every mode that renders that fact, don't just let the data sit unused.
 7. **Story mode is archived** (`docs/ARCHIVE.md`), so there is no Story script to keep in step.
+   **The CV page** (`/`) reads `src/data/cv.json` and `cv-details.json`, not the other JSON files:
+   the downloadable PDF is its source of truth. Change those two only when the CV itself changes.
 8. **Keep the repo content doc in sync.** After editing JSON, mirror the same prose changes into
    `docs/CONTENT-DOC-reginald-v4.md` (mark them e.g. `UPDATED <date>`), and tick/update items in
    `KNOWN-GAPS.md`. The repo doc — not the upload — remains the canonical record.

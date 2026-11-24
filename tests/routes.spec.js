@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const ROUTES = ['/', '/tech', '/finance', '/life', '/life/photography', '/life/cards', '/life/watch'];
+const ROUTES = ['/', '/paper', '/tech', '/finance', '/life', '/life/photography', '/life/cards', '/life/watch'];
 
 for (const route of ROUTES) {
   test(`${route || '/'} loads with no console or page errors`, async ({ page }) => {
@@ -30,13 +30,12 @@ for (const route of ROUTES) {
   });
 }
 
-test('archived Story links and the old /paper path land on the home page', async ({ page }) => {
-  for (const old of ['/story', '/story/chapter/sst', '/paper']) {
+test('archived Story links land on the home page (the CV)', async ({ page }) => {
+  for (const old of ['/story', '/story/chapter/sst']) {
     await page.goto(old);
     await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator('#cv-name')).toBeVisible();
   }
-  await page.goto('/paper?project=ATW');
-  await expect(page).toHaveURL(/\/\?project=ATW$/);
 });
 
 test('an unknown route renders the 404 page, not a silent redirect', async ({ page }) => {

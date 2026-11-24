@@ -59,7 +59,7 @@ test.describe('watch mode', () => {
 
 test.describe('skills constellation', () => {
   test('keyboard focus + arrow keys move the highlight cursor', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/paper');
     await page.locator('#skills').scrollIntoViewIfNeeded();
     // Scroll through the pinned zoom range until the graph reports itself
     // settled — it only becomes a Tab stop (tabindex="0") and only accepts
@@ -104,13 +104,14 @@ test.describe('deep links', () => {
     await expect(page.locator('.det-sym')).toHaveText('$TCS');
   });
 
-  test('Paper opens a project modal from ?project=', async ({ page }) => {
+  test('Paper opens a project modal from ?project= (old home-page links redirect to /paper)', async ({ page }) => {
     await page.goto('/?project=ATW');
+    await expect(page).toHaveURL(/\/paper\?project=ATW$/);
     await expect(page.locator('.pj-modal.open h3')).toHaveText('Automated Trading Workflow');
   });
 
   test('Paper opens an experience modal from ?xp=', async ({ page }) => {
-    await page.goto('/?xp=jpmc');
+    await page.goto('/paper?xp=jpmc');
     await expect(page.locator('.pj-modal.open h3')).toContainText('J.P. Morgan');
   });
 });

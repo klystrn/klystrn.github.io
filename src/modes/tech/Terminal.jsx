@@ -89,12 +89,12 @@ export default function Terminal({ openFile, expandDirs }) {
       history: () => (hist.length ? hist.join('  ·  ') : '(empty)'),
       mode: () => {
         const m = (args[0] || '').toLowerCase();
-        if (['paper', 'tech', 'finance'].includes(m)) {
+        if (['cv', 'paper', 'tech', 'finance'].includes(m)) {
           flashTab(m);
           setTimeout(() => setMode(m), 300);
           return `switching to ${m} mode…`;
         }
-        return 'usage: mode paper|tech|finance';
+        return 'usage: mode cv|tech|finance';
       },
       sudo: () => (args.join(' ') === 'hire-me' ? 'request escalated ✓ drafting offer letter…' : 'permission denied (hint: sudo hire-me)'),
       whoami: () => 'SWE × markets. Now: Guards HQ (media team manager · AI task force). Prev: JPMC CIB, Alibaba Cloud.',

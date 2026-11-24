@@ -22,10 +22,21 @@ import './styles/enhancements.css';
 // from disk for review; deployed builds keep clean BrowserRouter paths.
 const Router = window.location.protocol === 'file:' ? HashRouter : BrowserRouter;
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const app = (
   <React.StrictMode>
     <Router>
       <App />
     </Router>
   </React.StrictMode>
 );
+
+// index.html ships with the CV prerendered into #root (scripts/prerender.mjs). On '/'
+// React adopts that markup; on any other route it starts fresh.
+const el = document.getElementById('root');
+if (el.hasChildNodes() && Router === BrowserRouter && window.location.pathname === '/') {
+  ReactDOM.hydrateRoot(el, app);
+} else {
+  el.textContent = '';
+  document.documentElement.removeAttribute('data-no-prerender');
+  ReactDOM.createRoot(el).render(app);
+}

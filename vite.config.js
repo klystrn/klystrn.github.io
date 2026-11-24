@@ -27,4 +27,7 @@ function fontPreload() {
 export default defineConfig({
   base: '/',
   plugins: [react(), fontPreload()],
+  // The prerender build (src/entry-server.jsx) runs in Node; gsap's plugin files are
+  // browser-style ESM, so bundle it rather than leave it to Node's resolver.
+  ssr: { noExternal: ['gsap'] },
 });

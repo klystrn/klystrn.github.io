@@ -4,13 +4,13 @@ import { trackEvent } from '../lib/analytics';
 
 const ModeContext = createContext(null);
 
-const PATH_TO_MODE = { '/': 'paper', '/tech': 'tech', '/finance': 'finance', '/life': 'life' };
-const MODE_TO_PATH = { paper: '/', tech: '/tech', finance: '/finance', life: '/life' };
+const PATH_TO_MODE = { '/': 'cv', '/paper': 'paper', '/tech': 'tech', '/finance': 'finance', '/life': 'life' };
+const MODE_TO_PATH = { cv: '/', paper: '/paper', tech: '/tech', finance: '/finance', life: '/life' };
 
 const THEME_KEY = 'theme';
 
 const MODE_INTRO = {
-  tech: 'Tech lens: same story as Paper, rendered as a repo. Click files in the tree, or type help in the terminal.',
+  tech: 'Tech lens: same story as the CV, rendered as a repo. Click files in the tree, or type help in the terminal.',
   finance: 'Finance lens: same story as a brokerage. Click a ticker in the watchlist to inspect it.',
 };
 
@@ -19,19 +19,19 @@ export function ModeProvider({ children }) {
   const navigate = useNavigate();
   // /life and its sub-pages (/life/photography, /life/watch, /life/cards) all
   // resolve to the 'life' lens so the nav tab stays active and chrome consistent.
-  // '/' is Paper (the home page) until CV mode replaces it.
+  // '/' is the CV (the home page); Paper stays at /paper, off the nav.
   const mode = location.pathname.startsWith('/life')
     ? 'life'
-    : PATH_TO_MODE[location.pathname] || 'paper';
+    : PATH_TO_MODE[location.pathname] || 'cv';
 
-  const [seenModes, setSeenModes] = useState(() => new Set(['paper']));
+  const [seenModes, setSeenModes] = useState(() => new Set(['cv', 'paper']));
   const [toastMsg, setToastMsg] = useState('');
   const [flashedMode, setFlashedMode] = useState(null);
   // The head script in index.html already set this attribute before mount
   // (avoiding a flash of the wrong theme), so read it back as the initial
   // state instead of re-deriving it from localStorage/matchMedia here.
   const [theme, setTheme] = useState(
-    () => document.documentElement.getAttribute('data-theme') || 'light'
+    () => (typeof document === 'undefined' ? 'light' : document.documentElement.getAttribute('data-theme') || 'light')
   );
   const toastTimer = useRef();
   const flashTimer = useRef();
@@ -70,7 +70,8 @@ export function ModeProvider({ children }) {
   useEffect(() => {
     // Life keeps the paper (light) chrome, as in the prototype.
     document.body.dataset.mode = mode === 'life' ? 'paper' : mode;
-    scrollTo(0, 0);
+    // A shared CV link (?q= / ?open=) scrolls itself; don't fight it.
+    if (!(mode === 'cv' && /[?&](q|open)=/.test(location.search))) scrollTo(0, 0);
     trackEvent('mode_switch', { mode });
     if (mode !== 'life' && !seenModes.has(mode)) {
       setSeenModes((s) => new Set(s).add(mode));

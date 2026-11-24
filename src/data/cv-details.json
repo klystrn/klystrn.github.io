@@ -1,0 +1,124 @@
+{
+  "_note": "Full wording from the downloadable CV PDF, shown in the website CV's 'more' panels. Loaded on demand, not on first paint. links: deeper pages elsewhere on the site.",
+  "sections": {
+    "education": { "blurb": "Where the engineering and the design training came from." },
+    "experience": { "blurb": "Paid work, from a global bank to the Army to my own studio." },
+    "leadership": { "blurb": "Clubs, boards and volunteering: running things for other people." },
+    "skills": { "blurb": "Tools I use, what I'm certified in, and what I do off the clock." },
+    "projects": { "blurb": "Things I've designed and built outside a job description." }
+  },
+  "items": {
+    "np": {
+      "bullets": [
+        "School of InfoComm Technology. GPA 3.51/4.00.",
+        "Awards: Ngee Ann Scholarship (2022 – 2024); Director's List (2022, 2023); 2nd Most Outstanding Performance, Diploma in IT (2022).",
+        "Relevant coursework: object-oriented programming, ASP.NET Core, data structures and algorithms, databases, data analytics, UI/UX design."
+      ],
+      "links": [{ "label": "Career timeline in Tech", "to": "/tech?file=timeline" }]
+    },
+    "sst": {
+      "bullets": ["Relevant coursework: dynamic programming, computer architecture, networking, AI and machine learning."],
+      "links": [{ "label": "Career timeline in Tech", "to": "/tech?file=timeline" }]
+    },
+    "registudio": {
+      "bullets": [
+        "Build expedited websites (front-end, SEO, light back-end) for startups and small businesses using Claude Code.",
+        "Consultant for Projet (myprojet.co), an NUS Block71 pre-seed startup: landing page, Figma-to-code handoff and scroll animations; redesigning the Dialogic Academy website and UI/UX."
+      ],
+      "links": []
+    },
+    "guards": {
+      "bullets": [
+        "Lead a team of 8 across photography, videography, graphic design and social media, delivering media for large-scale army exercises and division-level events.",
+        "Manage the Guards HQ Facebook and Instagram accounts, from content standards to approvals.",
+        "Built a Python photo-compositing pipeline and a parade-state messaging workflow to standardise editing and daily reporting.",
+        "Build an AI chatbot for Guards combatants with Claude, MCP integrations and context design; sit on the Guards Recruitment Board."
+      ],
+      "links": [
+        { "label": "The role as a repo, in Tech", "to": "/tech?file=saf" },
+        { "label": "The AI chatbot as a stock, in Finance", "to": "/finance?sym=GRDS" },
+        { "label": "Army photography, in Life", "to": "/life/photography" }
+      ]
+    },
+    "jpm": {
+      "bullets": [
+        "Corporate & Investment Bank (Athena, FX Cash & Options).",
+        "Extracted, optimised and migrated trader reports and server workloads from legacy systems to the public cloud (AWS) for Currencies Emerging Markets.",
+        "Built a workload monitoring and visualisation tool used globally across lines of business (FX Options, FX Cash, commodities, rates) to identify optimisation opportunities.",
+        "Served as subject-matter expert for the cloud migration workload and data visualisation."
+      ],
+      "links": [
+        { "label": "The internship as a repo, in Tech", "to": "/tech?file=jpmc" },
+        { "label": "Athena cloud migration, in Finance", "to": "/finance?sym=ATHN" }
+      ]
+    },
+    "registudio-studio": {
+      "bullets": [
+        "Build expedited websites (front-end, SEO, light back-end) for startups and small businesses using Claude Code.",
+        "Consultant for Projet (myprojet.co), an NUS Block71 pre-seed startup: landing page, Figma-to-code handoff and scroll animations; redesigning the Dialogic Academy website and UI/UX."
+      ],
+      "links": []
+    },
+    "overflow": {
+      "bullets": [
+        "Ran logistics and administration for the executive committee.",
+        "Taught and organised workshops on web development, data structures and algorithms, and Figma."
+      ],
+      "links": []
+    },
+    "tya": {
+      "bullets": ["Tutored underprivileged children in English & Mathematics.", "Led & executed excursions & outings for recipient families."],
+      "links": []
+    },
+    "ace": {
+      "bullets": [
+        "Led the school's service-learning board with partners including the Singapore Cancer Society, National Youth Council and Special Olympics Singapore; grew sign-ups by about 250% and contributed 100+ service hours."
+      ],
+      "links": []
+    },
+    "sk-tech": {
+      "bullets": ["Python, JavaScript, C#, SQL, AWS (EC2, S3, CloudWatch, Route 53), Power BI, Pandas, NumPy, OpenCV, HTML, CSS, Vue.js, Tailwind CSS, ASP.NET Core, Claude Code"],
+      "links": [{ "label": "The full stack, in Tech", "to": "/tech?file=stack" }]
+    },
+    "sk-ai": {
+      "bullets": ["Claude and MCP, prompt engineering, context design, computer vision, technical analysis, fundamental analysis, portfolio and risk management"],
+      "links": [{ "label": "Projects as a watchlist, in Finance", "to": "/finance" }]
+    },
+    "sk-design": {
+      "bullets": ["Figma, Photoshop, Illustrator, Lightroom, DaVinci Resolve, Adobe XD"],
+      "links": [{ "label": "Photography, in Life", "to": "/life/photography" }]
+    },
+    "sk-certs": {
+      "bullets": ["J.P. Morgan Polytechnic Internship Programme (2025); AI4I Literacy in AI (2024); IBM Enterprise Design Thinking (2023); AWS Cloud Explorer (2022)"],
+      "links": [{ "label": "Certificates, in Tech", "to": "/tech?file=certs" }]
+    },
+    "sk-interests": {
+      "bullets": ["Horology and watch collecting, photography, financial markets, cardistry"],
+      "links": [
+        { "label": "The watch story", "to": "/life/watch" },
+        { "label": "Photography", "to": "/life/photography" },
+        { "label": "Throw a card", "to": "/life/cards" },
+        { "label": "The room it all lives in", "to": "/life" }
+      ]
+    },
+    "imperium": {
+      "bullets": [
+        "Designed a quantitative research platform for US equities and major crypto, built around retail structural advantages such as capacity constraints, mandate freedom and attention gaps.",
+        "Specified the first strategy: post-earnings announcement drift (PEAD) in under-covered small and mid-cap stocks, alongside crypto funding-rate data.",
+        "Applied triple-barrier labelling, sample-uniqueness weighting and a pre-registered experiment budget to control backtest overfitting.",
+        "Designed monitoring and kill-switch architecture so the system can run unattended during US market hours."
+      ],
+      "links": [{ "label": "Market projects, in Finance", "to": "/finance" }]
+    },
+    "frats": {
+      "bullets": [
+        "Built an end-to-end facial recognition attendance system in Python and computer vision libraries for AIDC, a biometrics security company based in Indonesia.",
+        "Integrated client requirements and delivered the attendance interface under the supervision and mentorship of an AIDC technical manager."
+      ],
+      "links": [
+        { "label": "FRATS as a stock, in Finance", "to": "/finance?sym=FRTS" },
+        { "label": "FRATS as a repo, in Tech", "to": "/tech?file=p_frts" }
+      ]
+    }
+  }
+}

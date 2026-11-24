@@ -82,13 +82,23 @@ function DirNode({ k, label, lvl, dirs, toggleDir, setTip }) {
   );
 }
 
+// ?file=<id> (e.g. from a CV panel) opens that file on arrival.
+const initialFile = (files) => {
+  if (typeof window === 'undefined') return null;
+  const f = new URLSearchParams(window.location.search).get('file');
+  return f && files[f] ? f : null;
+};
+
 export default function Tech() {
   const { setMode, toast, pendingFinanceSym } = useMode();
   const FILES = useMemo(buildFiles, []);
   const BLAME = useMemo(buildBlame, []);
-  const [openTabs, setOpenTabs] = useState(['readme']);
-  const [activeF, setActiveF] = useState('readme');
-  const [dirs, setDirs] = useState({ exp: true, proj: false, supp: false });
+  const [openTabs, setOpenTabs] = useState(() => {
+    const f = initialFile(FILES);
+    return f && f !== 'readme' ? ['readme', f] : ['readme'];
+  });
+  const [activeF, setActiveF] = useState(() => initialFile(FILES) || 'readme');
+  const [dirs, setDirs] = useState(() => ({ exp: true, proj: !!initialFile(FILES)?.startsWith('p_'), supp: false }));
   const [palette, setPalette] = useState(false);
   const [tip, setTip] = useState(null);
   const paneRef = useRef(null);
@@ -99,7 +109,7 @@ export default function Tech() {
 
   // Force first-visit users into the quick-open flow; ⌘K/Ctrl+K afterwards.
   useEffect(() => {
-    if (!paletteIntroShown) {
+    if (!paletteIntroShown && !initialFile(FILES)) {
       paletteIntroShown = true;
       const t = setTimeout(() => setPalette(true), 700);
       return () => clearTimeout(t);

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reginald Tan · Portfolio</title>
+    <title>Reginald Tan · CV</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -37,14 +37,20 @@
             .join('?');
           window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
         }
+        // #root holds the prerendered CV; on any other route keep it hidden until React
+        // replaces it, so /tech never flashes the CV first.
+        if (l.pathname !== '/' || l.protocol === 'file:') {
+          document.documentElement.setAttribute('data-no-prerender', '');
+        }
       })(window.location);
     </script>
-    <meta name="description" content="Reginald Tan — Singapore software engineer × financial markets. One portfolio, three lenses: an editorial site, an IDE, and a brokerage terminal. Open to finance, tech, and fintech roles." />
+    <style>html[data-no-prerender] #root{visibility:hidden}</style>
+    <meta name="description" content="Reginald Tan, Singapore software engineer with a market mind. Read the CV, click any line for the full story, or switch to the Tech, Finance and Life modes." />
     <meta name="author" content="Reginald Tan" />
 
     <!-- Open Graph (LinkedIn, Gmail, iMessage, Facebook, …) -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Reginald Tan · Portfolio" />
+    <meta property="og:site_name" content="Reginald Tan · CV" />
     <meta property="og:title" content="Reginald Tan — software engineering, with a market mind." />
     <meta property="og:description" content="Singapore software engineer × financial markets. One portfolio, three lenses: an editorial site, an IDE, and a brokerage terminal." />
     <meta property="og:url" content="https://klystrn.github.io/" />
@@ -61,7 +67,7 @@
 
     <!-- Fonts are self-hosted via @fontsource, imported in src/main.jsx -->
   </head>
-  <body data-mode="vanilla">
+  <body data-mode="cv">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

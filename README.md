@@ -2,7 +2,9 @@
 
 Personal portfolio: one canonical dataset, three renderers.
 
-- **Paper** (`/`) — light editorial scroll site (to be replaced by CV mode, the home page)
+- **CV** (`/`) — the home page: the CV as a sheet of paper floating in space; scroll to read,
+  click or highlight any line for the full wording, end on the whole sheet as navigation
+- **Paper** (`/paper`) — the older editorial scroll site, off the nav
 - **Tech** (`/tech`) — dark IDE simulation with a working terminal
 - **Finance** (`/finance`) — dark brokerage terminal with watchlist + charts
 - **Life** (`/life`) — a photorealistic room render with interactive hotspots (photography,
@@ -18,11 +20,27 @@ furniture only — no hardcoded content strings outside `src/data/`.
 Reference doc: `docs/CONTENT-DOC-reginald-v4.md` (authoritative content source, kept in sync with
 `src/data/`). Outstanding items: `KNOWN-GAPS.md`.
 
+### CV mode (home page)
+
+- **Two CVs.** The *downloadable* CV is the PDF (`cv.json` → `pdf`): the source of truth. The
+  *website* CV is its lighter one-line version: `src/data/cv.json` (one line per entry, `==text==`
+  marks a highlighter phrase, `hidden: true` keeps an entry off the site) and
+  `src/data/cv-details.json` (the PDF's full wording and "go deeper" links, shown in the panels and
+  loaded on demand). When the PDF changes, update both files to match it.
+- Code: `src/modes/cv/` (sheet, panel, selection toolbar, motion, end overview).
+- Prerendered: `npm run build` renders `/` into `dist/index.html` (`src/entry-server.jsx`,
+  `scripts/prerender.mjs`) so the CV text is there before JavaScript; the client hydrates it.
+- Shared links: `/?open=<id>` opens a panel, `/?q=<text>` scrolls to and flashes that line. Old
+  Paper links (`/?project=`, `/?xp=`) redirect to `/paper`. Tech accepts `/tech?file=<id>`.
+- Theme toggle: `src/chrome/ThemeToggle.jsx` + `src/lib/ink/`, adapted from Codemure's Ink Bleed
+  (MIT, licence in that folder).
+- `tests/perf.spec.js` holds the home page's JS/CSS budget.
+
 ### Archived: Story mode
 
 Story mode (the cinematic comic) was the home page until 2026-11-24 and is now archived in git
 history at commit `b377b6b`. See `docs/ARCHIVE.md` for what was removed and how to restore it.
-`/story/*` and `/paper` redirect to `/`.
+`/story/*` redirects to `/`.
 
 ## Develop
 

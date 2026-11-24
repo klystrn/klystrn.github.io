@@ -1,0 +1,187 @@
+{
+  "_note": "Website CV. Source of truth is the downloadable CV PDF (pdf below): this file is its lighter one-line version, and cv-details.json holds the full wording from the PDF that the 'more' panels show. ==text== marks a highlighter phrase. Lines marked draft are placeholder one-liners for Reginald to rewrite. hidden: true keeps an entry off the site (e.g. unfinished placeholders).",
+  "pdf": "https://drive.google.com/file/d/13BjA-htJ24KqcQ89S6Xh1bl3Vn5l1v6N/view?usp=sharing",
+  "updated": "2026-11-24",
+  "name": "Reginald Tan",
+  "tagline": "Software engineer with a market mind. Singapore.",
+  "contact": [
+    { "label": "Singapore" },
+    { "label": "reginald.h.tan@gmail.com", "href": "mailto:reginald.h.tan@gmail.com" },
+    { "label": "reginaldtan.com", "href": "https://reginaldtan.com" },
+    { "label": "linkedin.com/in/reginald-tan", "href": "https://www.linkedin.com/in/reginald-tan/" }
+  ],
+  "lenses": [
+    { "id": "all", "label": "Everything" },
+    { "id": "eng", "label": "Engineering" },
+    { "id": "fin", "label": "Finance & markets" },
+    { "id": "design", "label": "Design & media" },
+    { "id": "lead", "label": "Leadership" }
+  ],
+  "pages": [
+    {
+      "side": "front",
+      "sections": [
+        {
+          "id": "education",
+          "title": "Education",
+          "items": [
+            {
+              "id": "np",
+              "org": "Ngee Ann Polytechnic",
+              "where": "Singapore",
+              "role": "Diploma in Information Technology",
+              "when": "March 2025",
+              "line": "GPA ==3.51 / 4.00==; Ngee Ann Scholarship and Director's List.",
+              "draft": true,
+              "tags": ["eng"]
+            },
+            {
+              "id": "sst",
+              "org": "School of Science and Technology, Singapore",
+              "where": "Singapore",
+              "role": "GCE O-Levels with Computing Specialisation",
+              "when": "October 2021",
+              "line": "Where the code started: ==computing specialisation==, from DP to ML.",
+              "draft": true,
+              "tags": ["eng"]
+            }
+          ]
+        },
+        {
+          "id": "experience",
+          "title": "Experience",
+          "items": [
+            {
+              "id": "registudio",
+              "org": "Registudio",
+              "where": "Singapore",
+              "role": "Founder & Builder",
+              "when": "2026 – Present",
+              "line": "Building ==fast-turnaround websites== for startups and small businesses.",
+              "draft": true,
+              "tags": ["eng", "design", "lead"]
+            },
+            {
+              "id": "guards",
+              "org": "Guards Formation, Singapore Army",
+              "where": "Singapore",
+              "role": "IC of Media & Design; AI Task Force Member",
+              "when": "August 2025 – Present",
+              "line": "Lead a ==team of 8== in media and design; building an ==AI chatbot== for Guards combatants.",
+              "draft": true,
+              "tags": ["design", "lead", "eng"]
+            },
+            {
+              "id": "jpm",
+              "org": "J.P. Morgan",
+              "where": "Singapore",
+              "role": "Software Engineer Intern, Corporate & Investment Bank",
+              "when": "April 2024 – March 2025",
+              "line": "Moved FX trader workloads to ==AWS==; built a monitoring tool ==used globally==.",
+              "draft": true,
+              "tags": ["eng", "fin"]
+            }
+          ]
+        },
+        {
+          "id": "leadership",
+          "title": "Leadership & Entrepreneurship",
+          "items": [
+            {
+              "id": "registudio-studio",
+              "org": "Registudio, Web Development Studio",
+              "where": "Singapore",
+              "role": "Founder & Web Developer",
+              "when": "2026 – Present",
+              "line": "Started a ==one-person web studio==; first client is an NUS Block71 startup.",
+              "draft": true,
+              "tags": ["lead", "eng", "design"]
+            },
+            {
+              "id": "overflow",
+              "org": "Overflow (NP Student Technology Club)",
+              "where": "Ngee Ann Polytechnic",
+              "role": "Head Secretary",
+              "when": "April 2023 – March 2024",
+              "line": "Ran the committee's admin and ==taught workshops== on web, DSA and Figma.",
+              "draft": true,
+              "tags": ["lead", "eng"]
+            },
+            {
+              "id": "tya",
+              "org": "Touch Young Arrows",
+              "where": "Singapore",
+              "role": "Child Mentor Volunteer",
+              "when": "2023",
+              "line": "==Tutored== underprivileged children in English and Maths.",
+              "draft": true,
+              "tags": ["lead"]
+            },
+            {
+              "id": "ace",
+              "org": "ACE Board, School of Science and Technology",
+              "where": "Singapore",
+              "role": "Chairperson",
+              "when": "February 2020 – January 2021",
+              "line": "Led the service-learning board; grew sign-ups by ==about 250%==.",
+              "draft": true,
+              "tags": ["lead"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "side": "back",
+      "sections": [
+        {
+          "id": "skills",
+          "title": "Skills & Interests",
+          "rows": [
+            { "id": "sk-tech", "label": "Technical", "line": "==Python==, JavaScript, C#, SQL, ==AWS==, Vue.js, Claude Code", "more": 9, "tags": ["eng"] },
+            { "id": "sk-ai", "label": "AI & Markets", "line": "==Claude and MCP==, context design, ==technical and fundamental analysis==", "more": 3, "tags": ["eng", "fin"] },
+            { "id": "sk-design", "label": "Design & Media", "line": "==Figma==, Photoshop, Lightroom, DaVinci Resolve", "more": 2, "tags": ["design"] },
+            { "id": "sk-certs", "label": "Certifications", "line": "J.P. Morgan Polytechnic Internship Programme, ==AWS Cloud Explorer==", "more": 2, "tags": ["eng", "fin"] },
+            { "id": "sk-interests", "label": "Interests", "line": "==Horology==, photography, financial markets, cardistry", "tags": [] }
+          ]
+        },
+        {
+          "id": "projects",
+          "title": "Projects",
+          "items": [
+            {
+              "id": "imperium",
+              "org": "Imperium, Quantitative Trading Research Platform",
+              "where": "Personal project",
+              "role": "Designer",
+              "when": "2026 – Present",
+              "line": "Designing a ==quant research platform== for US equities and crypto.",
+              "draft": true,
+              "tags": ["fin", "eng"]
+            },
+            {
+              "id": "marketcity",
+              "org": "Market City",
+              "hidden": true,
+              "where": "",
+              "role": "",
+              "when": "",
+              "line": "",
+              "tags": ["fin", "eng"]
+            },
+            {
+              "id": "frats",
+              "org": "Facial Recognition Attendance Taking System (FRATS), AIDC",
+              "where": "Singapore",
+              "role": "Capstone Project Developer, Ngee Ann Polytechnic",
+              "when": "2024",
+              "line": "Built an end-to-end ==facial recognition== attendance system for a biometrics firm.",
+              "draft": true,
+              "tags": ["eng"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

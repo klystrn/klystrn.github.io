@@ -27,6 +27,7 @@ body[data-mode="finance"] #root-finance{display:block}
 .mode-btn{background:none;border:1px solid transparent;color:#6d7683;cursor:pointer;font-family:var(--plex);font-size:11.5px;padding:8px 13px;border-radius:100px;transition:.2s;white-space:nowrap}
 .mode-btn:hover{color:#9aa2ae}
 .mode-btn.on{color:#ffd88a;border-color:rgba(255,216,138,.4);background:rgba(255,216,138,.08)}
+body[data-mode="cv"] .mode-btn.on{color:#ffe066;border-color:rgba(255,224,102,.4);background:rgba(255,224,102,.1)}
 body[data-mode="paper"] .mode-btn.on{color:#aeb9ff;border-color:rgba(174,185,255,.4);background:rgba(174,185,255,.1)}
 body[data-mode="tech"] .mode-btn.on{color:#56d4dd;border-color:rgba(86,212,221,.4);background:rgba(86,212,221,.08)}
 body[data-mode="finance"] .mode-btn.on{color:#f5b942;border-color:rgba(245,185,66,.4);background:rgba(245,185,66,.08)}
@@ -385,6 +386,7 @@ body[data-mode="finance"] .mode-btn.on{color:#f5b942;border-color:rgba(245,185,6
 .mv .tl-tag{border-color:rgba(255,154,157,.35);color:#ff9a9d}
 .mv .contact h2 em{color:#ff9a9d}
 .mv .contact .btn.solid:hover{background:#ff9a9d;border-color:#ff9a9d}
+body[data-mode="cv"] .mode-btn.on{color:#ffe066;border-color:rgba(255,224,102,.4);background:rgba(255,224,102,.1)}
 body[data-mode="paper"] .mode-btn.on{color:#ff9a9d;border-color:rgba(255,154,157,.4);background:rgba(255,154,157,.1)}
 .mv .cn-edge.x{stroke:#d92b35}
 .mv .cn-node.rootn circle{fill:#d92b35;stroke:#d92b35}
@@ -547,4 +549,24 @@ body[data-mode="finance"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://
 .theme-toggle:hover{color:#fff}
 .theme-toggle:focus-visible{outline:2px solid #ff9a9d;outline-offset:3px}
 .theme-toggle svg{width:16px;height:16px}
+.theme-toggle{transition:color .2s,transform .2s}
+.theme-toggle:hover{transform:rotate(-12deg) scale(1.04)}
+.theme-toggle:active{transform:scale(.94)}
+.theme-toggle__icon{overflow:visible}
+.theme-toggle__body{fill:currentColor}
+.theme-toggle__rays{stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+/* Resting pose before the GSAP morph has loaded (.is-live = GSAP owns it). */
+:root[data-theme="dark"] .theme-toggle:not(.is-live) .theme-toggle__icon{transform:rotate(-25deg)}
+:root[data-theme="dark"] .theme-toggle:not(.is-live) .theme-toggle__body{d:path("M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a7.2 7.2 0 0 0 9.7 9.7z")}
+:root[data-theme="dark"] .theme-toggle:not(.is-live) .theme-toggle__rays{opacity:0}
+
+/* Ink Bleed theme change (src/lib/ink): the new theme bleeds in through a growing
+   ink-blot mask over the browser's snapshot of the old one. */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.ink-bleeding::view-transition-new(root){-webkit-mask-image:var(--ink-blot);mask-image:var(--ink-blot);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0 0;mask-size:0 0}
+/* Fallback (no View Transitions, or reduced motion): Ink Bleed's 0.45s colour cross-fade. */
+html.theme-fade,html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{
+  transition:background-color var(--theme-fade,.45s) ease,border-color var(--theme-fade,.45s) ease,color var(--theme-fade,.45s) ease,
+  fill var(--theme-fade,.45s) ease,stroke var(--theme-fade,.45s) ease,box-shadow var(--theme-fade,.45s) ease!important}
 @media(max-width:600px){.theme-toggle{width:32px;height:32px}.theme-toggle svg{width:14px;height:14px}}
