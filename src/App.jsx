@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ModeProvider } from './chrome/ModeContext';
 import PillNav from './chrome/PillNav';
 import Toast from './chrome/Toast';
@@ -10,6 +10,7 @@ import { initAnalytics, trackPageview } from './lib/analytics';
 // lenses are route-split so a first-time visit only ships the editorial
 // bundle; Tech/Finance/Life (and Life's sub-pages) load on demand when the
 // visitor actually switches lenses.
+// Paper is the home page until CV mode replaces it.
 const Paper = lazy(() => import('./modes/paper/Paper'));
 const Tech = lazy(() => import('./modes/tech/Tech'));
 const Finance = lazy(() => import('./modes/finance/Finance'));
@@ -17,8 +18,13 @@ const Life = lazy(() => import('./modes/life/Life'));
 const Photography = lazy(() => import('./modes/life/Photography'));
 const WatchStory = lazy(() => import('./modes/life/WatchStory'));
 const CardGame = lazy(() => import('./modes/life/CardGame'));
-// Story mode is the home page; Paper stays at /paper until the CV mode replaces it.
-const Story = lazy(() => import('./modes/story/Story'));
+
+// Story mode is archived (see docs/ARCHIVE.md). /paper was its temporary home
+// for Paper; both old link shapes now land on '/', keeping any ?project=/?xp=.
+function ToHome() {
+  const { search } = useLocation();
+  return <Navigate to={`/${search}`} replace />;
+}
 
 function Analytics() {
   const location = useLocation();
@@ -38,17 +44,15 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<div className="route-loading" aria-live="polite">Loading…</div>}>
           <Routes>
-            <Route path="/" element={<Story />} />
-            <Route path="/paper" element={<Paper />} />
+            <Route path="/" element={<Paper />} />
+            <Route path="/paper" element={<ToHome />} />
             <Route path="/tech" element={<Tech />} />
             <Route path="/finance" element={<Finance />} />
             <Route path="/life" element={<Life />} />
             <Route path="/life/photography" element={<Photography />} />
             <Route path="/life/watch" element={<WatchStory />} />
             <Route path="/life/cards" element={<CardGame />} />
-            <Route path="/story" element={<Story />} />
-            <Route path="/story/chapter/:chapter" element={<Story />} />
-            <Route path="/story/arc/:arc" element={<Story />} />
+            <Route path="/story/*" element={<ToHome />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

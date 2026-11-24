@@ -114,7 +114,7 @@ export default function PillNav() {
   return (
     <nav className="nav-wrap" aria-label="Primary">
       <div className="pill">
-        <Link className="brand" to="/" title="Back to the story" aria-label="Reginald Tan — back to the story">R.</Link>
+        <Link className="brand" to="/" title="Home" aria-label="Reginald Tan — home">R.</Link>
         <button className={`tab-btn ${life ? '' : 'on'}`} onClick={() => setMode('paper')}>
           Professional
         </button>
