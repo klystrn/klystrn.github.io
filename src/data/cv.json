@@ -1,21 +1,47 @@
 {
-  "_note": "Website CV. Source of truth is the downloadable CV PDF (pdf below): this file is its lighter one-line version, and cv-details.json holds the full wording from the PDF that the 'more' panels show. ==text== marks a highlighter phrase. Lines marked draft are placeholder one-liners for Reginald to rewrite. hidden: true keeps an entry off the site (e.g. unfinished placeholders).",
+  "_note": "Website CV. Source of truth is the downloadable CV PDF (pdf below): this file is its lighter one-line version, and cv-details.json holds the full wording from the PDF that the 'more' panels show. ==text== marks a highlighter phrase. Lines marked draft are placeholder one-liners for Reginald to rewrite. hidden: true keeps an entry off the site (e.g. unfinished placeholders). notes: margin annotations shown during guided reading, each pinned to a ==phrase== (on) in its line; all are drafts taken from the PDF's wording.",
   "pdf": "https://drive.google.com/file/d/13BjA-htJ24KqcQ89S6Xh1bl3Vn5l1v6N/view?usp=sharing",
   "updated": "2026-11-24",
   "name": "Reginald Tan",
   "tagline": "Software engineer with a market mind. Singapore.",
   "contact": [
-    { "label": "Singapore" },
-    { "label": "reginald.h.tan@gmail.com", "href": "mailto:reginald.h.tan@gmail.com" },
-    { "label": "reginaldtan.com", "href": "https://reginaldtan.com" },
-    { "label": "linkedin.com/in/reginald-tan", "href": "https://www.linkedin.com/in/reginald-tan/" }
+    {
+      "label": "Singapore"
+    },
+    {
+      "label": "reginald.h.tan@gmail.com",
+      "href": "mailto:reginald.h.tan@gmail.com"
+    },
+    {
+      "label": "reginaldtan.com",
+      "href": "https://reginaldtan.com"
+    },
+    {
+      "label": "linkedin.com/in/reginald-tan",
+      "href": "https://www.linkedin.com/in/reginald-tan/"
+    }
   ],
   "lenses": [
-    { "id": "all", "label": "Everything" },
-    { "id": "eng", "label": "Engineering" },
-    { "id": "fin", "label": "Finance & markets" },
-    { "id": "design", "label": "Design & media" },
-    { "id": "lead", "label": "Leadership" }
+    {
+      "id": "all",
+      "label": "Everything"
+    },
+    {
+      "id": "eng",
+      "label": "Engineering"
+    },
+    {
+      "id": "fin",
+      "label": "Finance & markets"
+    },
+    {
+      "id": "design",
+      "label": "Design & media"
+    },
+    {
+      "id": "lead",
+      "label": "Leadership"
+    }
   ],
   "pages": [
     {
@@ -33,7 +59,16 @@
               "when": "March 2025",
               "line": "GPA ==3.51 / 4.00==; Ngee Ann Scholarship and Director's List.",
               "draft": true,
-              "tags": ["eng"]
+              "tags": [
+                "eng"
+              ],
+              "notes": [
+                {
+                  "on": "3.51 / 4.00",
+                  "text": "Plus 2nd Most Outstanding Performance, Diploma in IT (2022).",
+                  "draft": true
+                }
+              ]
             },
             {
               "id": "sst",
@@ -43,7 +78,16 @@
               "when": "October 2021",
               "line": "Where the code started: ==computing specialisation==, from DP to ML.",
               "draft": true,
-              "tags": ["eng"]
+              "tags": [
+                "eng"
+              ],
+              "notes": [
+                {
+                  "on": "computing specialisation",
+                  "text": "Dynamic programming, computer architecture, networking, AI and machine learning.",
+                  "draft": true
+                }
+              ]
             }
           ]
         },
@@ -59,7 +103,18 @@
               "when": "2026 – Present",
               "line": "Building ==fast-turnaround websites== for startups and small businesses.",
               "draft": true,
-              "tags": ["eng", "design", "lead"]
+              "tags": [
+                "eng",
+                "design",
+                "lead"
+              ],
+              "notes": [
+                {
+                  "on": "fast-turnaround websites",
+                  "text": "Front-end, SEO and light back-end, built with Claude Code.",
+                  "draft": true
+                }
+              ]
             },
             {
               "id": "guards",
@@ -69,7 +124,23 @@
               "when": "August 2025 – Present",
               "line": "Lead a ==team of 8== in media and design; building an ==AI chatbot== for Guards combatants.",
               "draft": true,
-              "tags": ["design", "lead", "eng"]
+              "tags": [
+                "design",
+                "lead",
+                "eng"
+              ],
+              "notes": [
+                {
+                  "on": "team of 8",
+                  "text": "Photography, videography, graphic design and social media.",
+                  "draft": true
+                },
+                {
+                  "on": "AI chatbot",
+                  "text": "Claude, MCP integrations and context design.",
+                  "draft": true
+                }
+              ]
             },
             {
               "id": "jpm",
@@ -79,7 +150,22 @@
               "when": "April 2024 – March 2025",
               "line": "Moved FX trader workloads to ==AWS==; built a monitoring tool ==used globally==.",
               "draft": true,
-              "tags": ["eng", "fin"]
+              "tags": [
+                "eng",
+                "fin"
+              ],
+              "notes": [
+                {
+                  "on": "AWS",
+                  "text": "Trader reports and server workloads, out of legacy systems, for Currencies Emerging Markets.",
+                  "draft": true
+                },
+                {
+                  "on": "used globally",
+                  "text": "FX Options, FX Cash, commodities and rates.",
+                  "draft": true
+                }
+              ]
             }
           ]
         },
@@ -95,7 +181,18 @@
               "when": "2026 – Present",
               "line": "Started a ==one-person web studio==; first client is an NUS Block71 startup.",
               "draft": true,
-              "tags": ["lead", "eng", "design"]
+              "tags": [
+                "lead",
+                "eng",
+                "design"
+              ],
+              "notes": [
+                {
+                  "on": "one-person web studio",
+                  "text": "Consulting for Projet (myprojet.co): landing page, Figma-to-code, scroll animations.",
+                  "draft": true
+                }
+              ]
             },
             {
               "id": "overflow",
@@ -105,7 +202,10 @@
               "when": "April 2023 – March 2024",
               "line": "Ran the committee's admin and ==taught workshops== on web, DSA and Figma.",
               "draft": true,
-              "tags": ["lead", "eng"]
+              "tags": [
+                "lead",
+                "eng"
+              ]
             },
             {
               "id": "tya",
@@ -115,7 +215,9 @@
               "when": "2023",
               "line": "==Tutored== underprivileged children in English and Maths.",
               "draft": true,
-              "tags": ["lead"]
+              "tags": [
+                "lead"
+              ]
             },
             {
               "id": "ace",
@@ -125,7 +227,16 @@
               "when": "February 2020 – January 2021",
               "line": "Led the service-learning board; grew sign-ups by ==about 250%==.",
               "draft": true,
-              "tags": ["lead"]
+              "tags": [
+                "lead"
+              ],
+              "notes": [
+                {
+                  "on": "about 250%",
+                  "text": "With the Singapore Cancer Society, National Youth Council and Special Olympics Singapore. 100+ service hours.",
+                  "draft": true
+                }
+              ]
             }
           ]
         }
@@ -138,11 +249,57 @@
           "id": "skills",
           "title": "Skills & Interests",
           "rows": [
-            { "id": "sk-tech", "label": "Technical", "line": "==Python==, JavaScript, C#, SQL, ==AWS==, Vue.js, Claude Code", "more": 9, "tags": ["eng"] },
-            { "id": "sk-ai", "label": "AI & Markets", "line": "==Claude and MCP==, context design, ==technical and fundamental analysis==", "more": 3, "tags": ["eng", "fin"] },
-            { "id": "sk-design", "label": "Design & Media", "line": "==Figma==, Photoshop, Lightroom, DaVinci Resolve", "more": 2, "tags": ["design"] },
-            { "id": "sk-certs", "label": "Certifications", "line": "J.P. Morgan Polytechnic Internship Programme, ==AWS Cloud Explorer==", "more": 2, "tags": ["eng", "fin"] },
-            { "id": "sk-interests", "label": "Interests", "line": "==Horology==, photography, financial markets, cardistry", "tags": [] }
+            {
+              "id": "sk-tech",
+              "label": "Technical",
+              "line": "==Python==, JavaScript, C#, SQL, ==AWS==, Vue.js, Claude Code",
+              "more": 9,
+              "tags": [
+                "eng"
+              ],
+              "notes": [
+                {
+                  "on": "AWS",
+                  "text": "EC2, S3, CloudWatch, Route 53.",
+                  "draft": true
+                }
+              ]
+            },
+            {
+              "id": "sk-ai",
+              "label": "AI & Markets",
+              "line": "==Claude and MCP==, context design, ==technical and fundamental analysis==",
+              "more": 3,
+              "tags": [
+                "eng",
+                "fin"
+              ]
+            },
+            {
+              "id": "sk-design",
+              "label": "Design & Media",
+              "line": "==Figma==, Photoshop, Lightroom, DaVinci Resolve",
+              "more": 2,
+              "tags": [
+                "design"
+              ]
+            },
+            {
+              "id": "sk-certs",
+              "label": "Certifications",
+              "line": "J.P. Morgan Polytechnic Internship Programme, ==AWS Cloud Explorer==",
+              "more": 2,
+              "tags": [
+                "eng",
+                "fin"
+              ]
+            },
+            {
+              "id": "sk-interests",
+              "label": "Interests",
+              "line": "==Horology==, photography, financial markets, cardistry",
+              "tags": []
+            }
           ]
         },
         {
@@ -157,7 +314,17 @@
               "when": "2026 – Present",
               "line": "Designing a ==quant research platform== for US equities and crypto.",
               "draft": true,
-              "tags": ["fin", "eng"]
+              "tags": [
+                "fin",
+                "eng"
+              ],
+              "notes": [
+                {
+                  "on": "quant research platform",
+                  "text": "First strategy: post-earnings drift in under-covered small and mid caps.",
+                  "draft": true
+                }
+              ]
             },
             {
               "id": "marketcity",
@@ -167,7 +334,10 @@
               "role": "",
               "when": "",
               "line": "",
-              "tags": ["fin", "eng"]
+              "tags": [
+                "fin",
+                "eng"
+              ]
             },
             {
               "id": "frats",
@@ -177,7 +347,16 @@
               "when": "2024",
               "line": "Built an end-to-end ==facial recognition== attendance system for a biometrics firm.",
               "draft": true,
-              "tags": ["eng"]
+              "tags": [
+                "eng"
+              ],
+              "notes": [
+                {
+                  "on": "facial recognition",
+                  "text": "For AIDC, a biometrics security company in Indonesia.",
+                  "draft": true
+                }
+              ]
             }
           ]
         }

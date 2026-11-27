@@ -6,10 +6,13 @@ import Panel from './Panel';
 import SelectionBar from './SelectionBar';
 import Overview from './Overview';
 import useFit from './useFit';
-import docOffset from './docOffset';
 import { sections, loadDetails, lookup } from './lookup';
 import { trackEvent } from '../../lib/analytics';
 import './cv.css';
+
+const notes = sections.flatMap((sec) =>
+  [...(sec.items || []), ...(sec.rows || [])].filter((it) => !it.hidden).flatMap((it) => (it.notes || []).map((n) => ({ id: it.id, ...n })))
+);
 
 const clean = (s) => s.replace(/\s+/g, ' ').trim().toLowerCase();
 
@@ -19,16 +22,6 @@ function PdfLink({ from, className = 'cv-btn' }) {
       Download PDF
     </a>
   );
-}
-
-/** Scroll so `el` sits a third of the way down the screen (measured from layout, so the
- *  hero's transforms don't throw it off). */
-function scrollToEl(el, smooth = true) {
-  let top = docOffset(el).y - innerHeight * 0.3;
-  // Anything on the sheet: land past the hero, where the sheet has settled flat.
-  const hero = document.querySelector('.cv-hero');
-  if (hero && el.closest('.cv-sheet-wrap')) top = Math.max(top, hero.offsetHeight);
-  scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'instant' });
 }
 
 function flash(el) {
@@ -47,8 +40,12 @@ export default function CV() {
   const [active, setActive] = useState(null);
   const [reading, setReading] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
-  const progress = useRef({});
-  const keyNav = useRef(null);
+  const [overview, setOverview] = useState(false);
+  // Guided (camera reads line by line) or flat (a plain scrolling page). Decided on the
+  // client: the prerendered HTML is the flat page, so it reads fine before any JS.
+  const [guided, setGuided] = useState(null);
+  const engine = useRef(null);
+  const pendingSkip = useRef(false);
   const heroPaper = useFit();
 
   const qs = new URLSearchParams(location.search);
@@ -68,8 +65,7 @@ export default function CV() {
   const openPanel = useCallback(
     (id, opts = {}) => {
       if (opts.jump) {
-        const el = document.getElementById(`cv-${id}`);
-        if (el) scrollToEl(el);
+        engine.current?.section(id);
         return;
       }
       trackEvent('cv_open', { id });
@@ -87,40 +83,70 @@ export default function CV() {
       closePanel();
       const el =
         document.querySelector(`.cv-sheet-wrap [data-item="${id}"]`) || document.getElementById(`cv-${id}`);
-      if (el) {
-        scrollToEl(el);
-        setTimeout(() => flash(el), 450);
-      }
+      if (el && engine.current?.show(el)) setTimeout(() => flash(el), 700);
     },
     [closePanel]
   );
 
-  // Motion (client only; the prerendered page is the plain, readable sheet).
   useEffect(() => {
-    if (legacy) return;
-    let cleanup;
+    let flat = false;
+    try {
+      flat = sessionStorage.getItem('cv-flat') === '1';
+    } catch {
+      /* storage blocked: guided it is */
+    }
+    setGuided(!flat && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+
+  const chooseFlat = (flat) => {
+    try {
+      flat ? sessionStorage.setItem('cv-flat', '1') : sessionStorage.removeItem('cv-flat');
+    } catch {
+      /* fine */
+    }
+    trackEvent('cv_reading_mode', { mode: flat ? 'flat' : 'guided' });
+    setGuided(!flat);
+  };
+
+  // The reading engine for the current mode (and lens: guided reading skips what the
+  // lens leaves out).
+  useEffect(() => {
+    if (legacy || guided === null) return;
+    let api;
     let dead = false;
-    import('./motion').then(({ setupCvMotion }) => {
+    const cbs = {
+      lens,
+      onReading: setReading,
+      onOverview: setOverview,
+      onSection: (id, p, isActive) => {
+        const li = root.current?.querySelector(`[data-rail="${id}"]`);
+        li?.style.setProperty('--p', p.toFixed(3));
+        if (isActive) setActive(id);
+      },
+    };
+    (guided ? import('./guided').then((m) => m.setupGuided) : import('./flat').then((m) => m.setupFlat)).then((setup) => {
       if (dead || !root.current) return;
-      cleanup = setupCvMotion(root.current, {
-        onReading: setReading,
-        onSection: (id, p, isActive) => {
-          progress.current[id] = p;
-          const li = root.current?.querySelector(`[data-rail="${id}"]`);
-          li?.style.setProperty('--p', p.toFixed(3));
-          if (isActive) setActive(id);
-        },
-      });
-      root.current.dataset.ready = '';
+      api = setup(root.current, cbs);
+      engine.current = api;
+      root.current.dataset.ready = guided ? 'guided' : 'flat';
+      if (pendingSkip.current && !guided) {
+        pendingSkip.current = false;
+        // After the flat layout's first measurements (a refresh would cancel the scroll).
+        const sec = root.current.querySelector('.cv-sheet-wrap .cv-sec');
+        (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(() => !dead && api.show(sec), 60));
+      }
     });
     return () => {
       dead = true;
-      cleanup?.();
+      api?.destroy();
+      if (engine.current === api) engine.current = null;
+      if (root.current) delete root.current.dataset.ready;
     };
-  }, [legacy]);
+  }, [legacy, guided, lens]);
 
   // Arriving from a shared link: ?open=<id> opens a panel, ?q=<text> finds that line.
   useEffect(() => {
+    if (guided === null) return;
     const p = new URLSearchParams(window.location.search);
     const id = p.get('open');
     if (id && lookup(id)) setOpen(id);
@@ -130,9 +156,8 @@ export default function CV() {
     const t = setTimeout(() => {
       const lines = [...document.querySelectorAll('.cv-sheet-wrap [data-line]')];
       const el = lines.find((l) => clean(l.textContent).includes(want));
-      if (el) {
-        scrollToEl(el, false);
-        setTimeout(() => flash(el), 300);
+      if (el && engine.current?.show(el, false)) {
+        setTimeout(() => flash(el), 600);
         return;
       }
       // Not on the sheet: it may be wording from the full CV, so open that line's panel.
@@ -142,52 +167,46 @@ export default function CV() {
       });
     }, 350);
     return () => clearTimeout(t);
-  }, []);
+  }, [guided === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Left/right arrows: previous/next section (up/down stay native scrolling).
+  // Left/right arrows: the next or previous line (guided), or section (flat).
   useEffect(() => {
     const onKey = (e) => {
       if (open || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-      const ids = sections.map((s) => s.id);
-      // Where we are: the last key press if it was moments ago (a smooth scroll may still
-      // be under way), otherwise the last section whose top we've scrolled past.
-      let i;
-      if (keyNav.current && performance.now() - keyNav.current.t < 900) i = keyNav.current.i;
-      else {
-        i = -1;
-        ids.forEach((id, k) => {
-          const el = document.getElementById(`cv-${id}`);
-          if (el && docOffset(el).y - innerHeight * 0.3 <= scrollY + 4) i = k;
-        });
-      }
-      const next = e.key === 'ArrowRight' ? Math.min(i + 1, ids.length - 1) : Math.max(i - 1, 0);
-      const el = document.getElementById(`cv-${ids[next]}`);
-      if (el) {
-        e.preventDefault();
-        keyNav.current = { i: next, t: performance.now() };
-        setActive(ids[next]);
-        scrollToEl(el);
-      }
+      if (!engine.current) return;
+      e.preventDefault();
+      engine.current.step(e.key === 'ArrowRight' ? 1 : -1);
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [open]);
 
-  if (legacy) return <Navigate to={`/paper${location.search}`} replace />;
+  // Old Paper deep links: an experience opens its CV panel, a project its Finance ticker.
+  if (legacy) {
+    const XP = { jpmc: '/?open=jpm', saf: '/?open=guards' };
+    const to = qs.has('xp')
+      ? XP[qs.get('xp')] || `/tech?file=${encodeURIComponent(qs.get('xp'))}`
+      : `/finance?sym=${encodeURIComponent(qs.get('project'))}`;
+    return <Navigate to={to} replace />;
+  }
 
   const pickLens = (id) => {
     setLens(id);
     trackEvent('cv_lens', { lens: id });
   };
+  // Skip the guided reading: switch to the flat page and go to the top of the sheet.
   const skip = () => {
-    const el = document.getElementById(`cv-${sections[0].id}`);
-    if (el) scrollToEl(el);
+    pendingSkip.current = true;
+    if (guided === false) engine.current?.show(document.querySelector('.cv-sheet-wrap .cv-sec'));
+    chooseFlat(true);
   };
 
   return (
-    <div className={`cv-root${reading ? ' is-reading' : ''}`} ref={root} onPointerOver={(e) => e.target.closest?.('.cv-link, .cv-more') && loadDetails()}>
+    <div
+      className={`cv-root${guided ? ' is-guided' : ''}${reading ? ' is-reading' : ''}${overview ? ' is-overview' : ''}`}
+      ref={root} onPointerOver={(e) => e.target.closest?.('.cv-link, .cv-more') && loadDetails()}>
       <section className="cv-hero" aria-labelledby="cv-name">
         <div className="cv-hero__copy">
           <p className="cv-eyebrow">Curriculum vitae</p>
@@ -231,7 +250,7 @@ export default function CV() {
                       e.preventDefault();
                       setRailOpen(false);
                       setActive(s.id);
-                      scrollToEl(document.getElementById(`cv-${s.id}`));
+                      engine.current?.section(s.id);
                     }}
                   >
                     <span className="cv-rail__bar" aria-hidden="true" />
@@ -261,13 +280,39 @@ export default function CV() {
                 </button>
               ))}
             </div>
+            <div className="cv-mode" role="group" aria-label="How to read">
+              <button type="button" aria-pressed={guided === true} onClick={() => chooseFlat(false)}>
+                Guided
+              </button>
+              <button type="button" aria-pressed={guided === false} onClick={() => chooseFlat(true)}>
+                Flat
+              </button>
+            </div>
             <PdfLink from="rail" className="cv-btn cv-btn--small" />
           </div>
         </nav>
 
-        <div className="cv-sheet-wrap">
-          <div className="cv-float">
-            <Sheet cv={cv} lens={lens} onOpen={openPanel} />
+        <div className="cv-cam">
+          <div className="cv-sheet-wrap">
+            <div className="cv-float">
+              <Sheet cv={cv} lens={lens} onOpen={openPanel} />
+            </div>
+          </div>
+          {/* Margin notes for guided reading, placed by guided.js next to their phrase. */}
+          <div className="cv-notes" aria-hidden={!guided}>
+            {notes.map((n) => (
+              <button
+                type="button"
+                key={`${n.id}-${n.on}`}
+                className="cv-note"
+                data-note-for={n.id}
+                data-on={n.on}
+                tabIndex={-1}
+                onClick={() => openPanel(n.id)}
+              >
+                {n.text}
+              </button>
+            ))}
           </div>
         </div>
       </div>

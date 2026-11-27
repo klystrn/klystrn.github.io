@@ -8,7 +8,7 @@ export function Rich({ text }) {
   let n = 0;
   return parts.map((p, i) =>
     i % 2 ? (
-      <mark key={i} className="hl" style={{ '--i': n++ }}>
+      <mark key={i} className="hl" data-hl={p} style={{ '--i': n++ }}>
         {p}
       </mark>
     ) : (

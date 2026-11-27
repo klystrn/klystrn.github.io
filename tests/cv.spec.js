@@ -71,12 +71,33 @@ test.describe('CV page', () => {
     await expect(page.locator('.cv-sheet-wrap [data-item="jpm"]')).toHaveCSS('opacity', '1');
   });
 
-  test('left/right arrows move between sections', async ({ page }) => {
+  test('guided reading: arrows step line by line, lighting highlights and notes', async ({ page }) => {
     await page.goto('/');
-    await ready(page);
+    await page.locator('.cv-root[data-ready="guided"]').waitFor({ state: 'attached' });
+    // Page 1, header, Education, then the first entry.
+    for (let i = 0; i < 4; i++) {
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(700);
+    }
+    const np = page.locator('.cv-sheet-wrap [data-item="np"]');
+    await expect(np).toHaveClass(/is-current/);
+    await expect(page.locator('.cv-rail__list li.is-on')).toHaveText('Education');
+    // Reading across the line lights its highlight and shows its margin note.
+    await page.mouse.wheel(0, 300);
+    await expect(np.locator('mark.hl')).toHaveClass(/is-lit/);
+    await expect(page.locator('.cv-note[data-note-for="np"]')).toHaveClass(/is-on/);
     await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('ArrowRight');
-    await expect(page.locator('.cv-rail__list li.is-on')).toHaveText('Experience');
+    await expect(page.locator('.cv-sheet-wrap [data-item="sst"]')).toHaveClass(/is-current/);
+  });
+
+  test('"Skip to the full CV" switches to the flat page, and the rail switches back', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('.cv-root[data-ready="guided"]').waitFor({ state: 'attached' });
+    await page.locator('.cv-hero button.cv-btn').click();
+    await expect(page.locator('.cv-root')).not.toHaveClass(/is-guided/);
+    await expect(page.locator('.cv-root[data-ready="flat"]')).toBeAttached();
+    await page.locator('.cv-mode button', { hasText: 'Guided' }).click();
+    await expect(page.locator('.cv-root[data-ready="guided"]')).toBeAttached();
   });
 
   test('the end overview jumps back into the sheet and pins the other modes', async ({ page }) => {

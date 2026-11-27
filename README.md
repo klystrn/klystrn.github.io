@@ -2,9 +2,9 @@
 
 Personal portfolio: one canonical dataset, three renderers.
 
-- **CV** (`/`) — the home page: the CV as a sheet of paper floating in space; scroll to read,
-  click or highlight any line for the full wording, end on the whole sheet as navigation
-- **Paper** (`/paper`) — the older editorial scroll site, off the nav
+- **CV** (`/`) — the home page: the CV as a sheet of paper floating in space. Scrolling moves a
+  camera over it that reads line by line (zoom in, pan across each line, margin notes); click or
+  highlight any line for the full wording; ends on the whole sheet as navigation
 - **Tech** (`/tech`) — dark IDE simulation with a working terminal
 - **Finance** (`/finance`) — dark brokerage terminal with watchlist + charts
 - **Life** (`/life`) — a photorealistic room render with interactive hotspots (photography,
@@ -27,20 +27,24 @@ Reference doc: `docs/CONTENT-DOC-reginald-v4.md` (authoritative content source, 
   marks a highlighter phrase, `hidden: true` keeps an entry off the site) and
   `src/data/cv-details.json` (the PDF's full wording and "go deeper" links, shown in the panels and
   loaded on demand). When the PDF changes, update both files to match it.
-- Code: `src/modes/cv/` (sheet, panel, selection toolbar, motion, end overview).
+- Code: `src/modes/cv/` (sheet, panel, selection toolbar, end overview). Two reading modes:
+  `guided.js` (default: the sheet is pinned and a scroll-driven camera reads it line by line,
+  lighting highlights and showing the `notes` from `cv.json`) and `flat.js` (a plain scrolling
+  page: "Skip to the full CV", the rail's Flat switch, and reduced motion).
 - Prerendered: `npm run build` renders `/` into `dist/index.html` (`src/entry-server.jsx`,
   `scripts/prerender.mjs`) so the CV text is there before JavaScript; the client hydrates it.
 - Shared links: `/?open=<id>` opens a panel, `/?q=<text>` scrolls to and flashes that line. Old
-  Paper links (`/?project=`, `/?xp=`) redirect to `/paper`. Tech accepts `/tech?file=<id>`.
+  Paper links (`/?project=`, `/?xp=`) go to Finance and the CV panels. Tech accepts `/tech?file=<id>`.
 - Theme toggle: `src/chrome/ThemeToggle.jsx` + `src/lib/ink/`, adapted from Codemure's Ink Bleed
   (MIT, licence in that folder).
 - `tests/perf.spec.js` holds the home page's JS/CSS budget.
 
-### Archived: Story mode
+### Archived: Story and Paper
 
 Story mode (the cinematic comic) was the home page until 2026-11-24 and is now archived in git
 history at commit `b377b6b`. See `docs/ARCHIVE.md` for what was removed and how to restore it.
-`/story/*` redirects to `/`.
+`/story/*` redirects to `/`. Paper (the editorial site) is archived too, at `ee1e0dd`;
+`/paper` redirects to `/`.
 
 ## Develop
 

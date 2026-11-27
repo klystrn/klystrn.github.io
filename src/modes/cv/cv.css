@@ -40,6 +40,15 @@ body[data-mode="cv"]{
 .cv-btn:focus-visible,.cv-root :focus-visible{outline:2px solid #4b63ff;outline-offset:3px}
 
 .cv-hero__paper{display:none}
+/* Flat reading (and before JS): a still copy of page 1 stands in for the floating sheet. */
+@media(min-width:900px){
+  .cv-root:not(.is-guided) .cv-hero__paper{display:block;position:absolute;right:7vw;top:50%;width:min(32vw,500px);transform:translateY(-46%) rotate(4deg)}
+  .cv-root:not(.is-guided) .cv-hero__paper-fit{position:relative;box-shadow:var(--shadow)}
+  .cv-root:not(.is-guided) .cv-hero__paper-fit>.cv-sheet.is-mini{position:absolute;top:0;left:0;width:794px;transform-origin:0 0}
+  .cv-hero__paper .cv-sheet.is-mini .cv-page--front{transform:none}
+  .cv-hero__paper .cv-page--back{display:none}
+  .cv-hero__paper .cv-page{box-shadow:none}
+}
 @media(max-width:899px){
   .cv-hero{flex-direction:column}
   .cv-hero__paper{display:block;width:min(64vw,300px);margin:clamp(20px,4vh,40px) auto 0;perspective:1200px}
@@ -84,8 +93,8 @@ body[data-mode="cv"]{
 .cv-item__line::before{content:"•";position:absolute;left:5px}
 .cv-row{margin-bottom:5px;transition:opacity .4s ease;border-radius:3px}
 @media(max-width:560px){
-  .cv-sheet:not(.is-mini) .cv-item__row{flex-direction:column;gap:0}
-  .cv-sheet:not(.is-mini) :is(.cv-item__where,.cv-item__when){white-space:normal}
+  .cv-root:not(.is-guided) .cv-sheet:not(.is-mini) .cv-item__row{flex-direction:column;gap:0}
+  .cv-root:not(.is-guided) .cv-sheet:not(.is-mini) :is(.cv-item__where,.cv-item__when){white-space:normal}
 }
 
 /* Clickable text: dotted underline, a "more" hint on hover. */
@@ -103,13 +112,14 @@ body[data-mode="cv"]{
 mark.hl{color:inherit;background:linear-gradient(100deg,transparent 0 2px,var(--hl) 2px calc(100% - 3px),transparent calc(100% - 3px)) no-repeat 0 62%/0% 72%;
   padding:0 2px;margin:0 -2px;border-radius:2px;transition:background-size .7s cubic-bezier(.6,.1,.3,1);transition-delay:calc(var(--i,0) * 140ms + 150ms);
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
-.cv-sec.is-swept mark.hl,.is-mini mark.hl{background-size:100% 72%}
+.cv-root:not(.is-guided) .cv-sheet-wrap mark.hl,.is-mini mark.hl,.is-guided mark.hl.is-lit{background-size:100% 72%}
+.is-guided mark.hl{transition-delay:0s}
 .cv-panel mark.hl{background-size:100% 72%;transition:none}
 
 /* Focus: while reading on a wide screen, the section you're on is in full ink. */
 @media(min-width:900px){
-  .cv-root.is-reading .cv-sheet[data-lens="all"]:not(.is-mini):has(.is-active) .cv-sec:not(.is-active){opacity:.5}
-  .cv-root.is-reading .cv-sheet[data-lens="all"]:not(.is-mini):has(.is-active) .cv-sec:not(.is-active):hover{opacity:1}
+  .cv-root.is-reading:not(.is-guided) .cv-sheet[data-lens="all"]:not(.is-mini):has(.is-active) .cv-sec:not(.is-active){opacity:.5}
+  .cv-root.is-reading:not(.is-guided) .cv-sheet[data-lens="all"]:not(.is-mini):has(.is-active) .cv-sec:not(.is-active):hover{opacity:1}
 }
 
 /* Lenses: dim what the chosen lens isn't about, and sweep its highlights in. */
@@ -161,6 +171,45 @@ mark.hl{color:inherit;background:linear-gradient(100deg,transparent 0 2px,var(--
   .cv-stage{padding-bottom:120px}
 }
 
+/* ---------- guided reading: a camera over the pinned sheet ---------- */
+.cv-notes{display:none}
+.is-guided .cv-hero{z-index:2;pointer-events:none}
+.is-guided .cv-hero__copy{pointer-events:auto}
+.is-guided .cv-hero__paper{display:none}
+.is-guided .cv-stage{z-index:1;padding:0}
+.is-guided .cv-cam{position:sticky;top:0;overflow:hidden;pointer-events:none}
+.is-guided .cv-sheet-wrap{position:absolute;left:0;top:0;width:auto;margin:0;transform-origin:0 0;pointer-events:auto;will-change:auto}
+.is-guided .cv-sheet-wrap .cv-sheet{position:relative}
+.is-guided .cv-sec__title::after{transition-duration:1.1s}
+/* The entry under the camera is in full ink; the rest of the sheet steps back. */
+.is-guided .cv-sheet.has-current :is([data-item]:not(.is-current),.cv-head,.cv-sec__title){opacity:.22;transition:opacity .5s ease}
+.is-guided .cv-sheet [data-item]{transition:opacity .5s ease}
+
+.is-guided .cv-notes{display:block;position:absolute;inset:0;pointer-events:none;z-index:3}
+.cv-note{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;max-width:min(330px,calc(100vw - 32px));cursor:pointer;
+  font-family:var(--sans);font-size:14.5px;line-height:1.45;color:var(--ink);background:var(--paper);
+  padding:11px 14px 12px;border-radius:4px;border-left:3px solid #4b63ff;box-shadow:0 12px 34px -10px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s;will-change:transform}
+.cv-note::before{content:"";position:absolute;left:var(--lead-x,28px);bottom:100%;width:1.5px;height:var(--lead-h,20px);background:#4b63ff;transform-origin:bottom;transform:scaleY(0);transition:transform .45s cubic-bezier(.3,1,.3,1)}
+.cv-note::after{content:"";position:absolute;left:calc(var(--lead-x,28px) - 3px);bottom:calc(100% + var(--lead-h,20px) - 4px);width:7.5px;height:7.5px;border-radius:50%;background:#4b63ff;opacity:0;transition:opacity .3s .25s}
+.cv-note.is-on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease .1s,visibility 0s}
+.cv-note.is-on::before{transform:scaleY(1)}
+.cv-note.is-on::after{opacity:1}
+.cv-note:hover{border-left-color:var(--ink)}
+@media(max-width:899px){.cv-note{font-size:13.5px}}
+
+.cv-mode{display:flex;gap:4px;margin-bottom:18px}
+.cv-mode button{all:unset;cursor:pointer;font-size:12.5px;padding:4px 10px;border-radius:100px;color:var(--ink-2);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.cv-mode button[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.cv-mode button:focus-visible{outline:2px solid #4b63ff}
+@media(min-width:1180px){
+  .is-guided .cv-rail{background:color-mix(in srgb,var(--void) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 14px;border-radius:14px;margin-left:-14px}
+}
+@media(max-width:1179px){
+  .cv-mode button{color:color-mix(in srgb,var(--chip-ink) 70%,transparent);border-color:color-mix(in srgb,var(--chip-ink) 30%,transparent)}
+  .cv-mode button[aria-pressed="true"]{color:var(--chip);background:var(--chip-ink)}
+}
+
 /* ---------- end: the whole sheet as navigation ---------- */
 .cv-end{position:relative;padding:12vh clamp(16px,5vw,64px) 14vh;max-width:1280px;margin:0 auto}
 .cv-end__head{text-align:center;max-width:640px;margin:0 auto 48px}
@@ -172,8 +221,8 @@ mark.hl{color:inherit;background:linear-gradient(100deg,transparent 0 2px,var(--
 .cv-end__sheet>.cv-sheet{position:absolute;top:0;left:0;transform-origin:0 0}
 .cv-end__cta{text-align:center;margin-top:56px}
 
-.cv-sheet.is-mini{--pad:60px;--fs:16px;--fs-small:13.5px;--fs-org:14.5px;--fs-name:36px;flex-direction:row;gap:56px;width:1644px;pointer-events:auto}
-.cv-sheet.is-mini .cv-page{width:794px;height:1123px;flex:none;overflow:hidden}
+.cv-sheet.is-mini,.is-guided .cv-sheet-wrap .cv-sheet{--pad:60px;--fs:16px;--fs-small:13.5px;--fs-org:14.5px;--fs-name:36px;flex-direction:row;gap:56px;width:1644px;pointer-events:auto}
+.cv-sheet.is-mini .cv-page,.is-guided .cv-sheet-wrap .cv-page{width:794px;height:1123px;flex:none;overflow:hidden;aspect-ratio:auto}
 .cv-sheet.is-mini .cv-page--front{transform:rotate(-1.2deg)}
 .cv-sheet.is-mini .cv-page--back{transform:rotate(1.4deg) translateY(30px)}
 .cv-mini-sec{position:relative;color:inherit;text-decoration:none;border-radius:6px;outline:3px solid transparent;outline-offset:10px;transition:outline-color .2s,background .2s}

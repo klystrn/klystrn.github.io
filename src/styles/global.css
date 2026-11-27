@@ -11,7 +11,7 @@ body[data-mode="tech"]{background:#0b0e14;color:#d6dde8}
 body[data-mode="finance"]{background:#07090d;color:#dfe6f2}
 a{color:inherit}button{font-family:inherit}
 .mode-root{display:none}
-body[data-mode="paper"] #root-paper{display:block}
+
 body[data-mode="tech"] #root-tech{display:block}
 body[data-mode="finance"] #root-finance{display:block}
 
@@ -30,17 +30,16 @@ body[data-mode="finance"] #root-finance{display:block}
 body[data-mode="cv"] .mode-btn.on{color:#ffe066;border-color:rgba(255,224,102,.4);background:rgba(255,224,102,.1)}
 body[data-mode="paper"] .mode-btn.on{color:#aeb9ff;border-color:rgba(174,185,255,.4);background:rgba(174,185,255,.1)}
 body[data-mode="tech"] .mode-btn.on{color:#56d4dd;border-color:rgba(86,212,221,.4);background:rgba(86,212,221,.08)}
-body[data-mode="finance"] .mode-btn.on{color:#f5b942;border-color:rgba(245,185,66,.4);background:rgba(245,185,66,.08)}
-/* Flash a nav tab when a mode switch is triggered from elsewhere (Tech terminal). */
+body[data-mode="finance"] .mode-btn.on{color:#f5b942;border-color:rgba(245,185,66,.4);background:rgba(245,185,66,.08)}/* Flash a nav tab when a mode switch is triggered from elsewhere (Tech terminal). */
+
 @keyframes tab-flash{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}30%{box-shadow:0 0 0 3px rgba(255,255,255,.55)}}
 .mode-btn.flash{animation:tab-flash .8s ease}
-@media(prefers-reduced-motion:reduce){.mode-btn.flash{animation:none}}
-
-/* Nav hover/focus explanations — the pill is a fixed dark glass surface in
+@media(prefers-reduced-motion:reduce){.mode-btn.flash{animation:none}}/* Nav hover/focus explanations — the pill is a fixed dark glass surface in
    every mode (unlike the page behind it), so one dark tooltip style works
    everywhere without a light-mode variant. Anchored to the button itself
    (tab-btn already has position:relative; mode-btn needs it added here) so
    no extra wrapper element is needed. */
+
 .tab-btn,.mode-btn{position:relative}
 .nav-tip{position:absolute;top:calc(100% + 13px);left:50%;transform:translateX(-50%) translateY(-4px);width:190px;background:#15181c;color:#e9ebe6;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;font-family:var(--plex);font-weight:400;font-size:11px;line-height:1.55;text-align:left;letter-spacing:normal;text-transform:none;white-space:normal;box-shadow:0 20px 44px rgba(0,0,0,.45);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:200}
 .nav-tip::after{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%) rotate(45deg);width:11px;height:11px;background:#15181c;border-left:1px solid rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.1)}
@@ -55,121 +54,33 @@ body[data-mode="finance"] .mode-btn.on{color:#f5b942;border-color:rgba(245,185,6
 .life-panel .in{max-width:420px}
 .life-panel h2{font-family:var(--serif);font-size:34px;margin-bottom:12px}
 .life-panel p{opacity:.65}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ================== PAPER (.mv) ================== */
-/* --ink stays a fixed near-black in both themes — it's the "always dark"
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}/* ================== PAPER (.mv) ================== *//* --ink stays a fixed near-black in both themes — it's the "always dark"
    accent-block colour (timeline card, contact card, solid buttons), not
    page text. --fg is the adaptive foreground: equals --ink in light mode,
    flips light in dark mode. Keeping them separate is what lets the accent
    blocks read as fixed dark islands in both themes without a full repaint. */
-.mv{--paper:#f3f4f1;--card:#fff;--ink:#15181c;--fg:#15181c;--sub:#4c545e;--vfaint:#8b929c;--vline:#dcdfd9;--ultra:#2b40d9;--usoft:rgba(43,64,217,.08)}
-.mv ::selection{background:rgba(43,64,217,.18)}
-.mv .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
-.mv .eyebrow{font-family:var(--plex);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ultra);margin-bottom:16px}
-.mv section{padding:90px 0}
-.mv .reveal{opacity:0;transform:translateY(var(--ry,10px)) scale(var(--rs,1));transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .62s cubic-bezier(.16,1,.3,1);transition-delay:var(--rd,0ms)}
-.mv .reveal.in{opacity:1;transform:none}
-.mv h2.sec{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,44px);letter-spacing:-.01em;margin-bottom:10px}
-.mv .sec-sub{color:var(--sub);max-width:520px;margin-bottom:44px}
-.mv .hero{min-height:92vh;display:flex;align-items:center;padding:120px 0 60px;position:relative;overflow:hidden}
-.mv .hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--vline) 1px,transparent 1px),linear-gradient(90deg,var(--vline) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(80% 70% at 50% 40%,#000 30%,transparent 100%)}
+
 /* min-width:0 lets this flex item shrink to the viewport instead of being held
    open by the hero headline's max-content rows (which would inflate the fit
    measurement and push the text off narrow screens). */
-.mv .hero-in{position:relative;min-width:0}
-.mv .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(46px,8.2vw,100px);line-height:1;letter-spacing:-.025em}
-.mv .hero h1 em{font-style:italic;font-weight:600;color:var(--ultra)}
-.mv .lede{font-size:clamp(16px,2vw,19px);color:var(--sub);max-width:560px;margin-top:26px}
-.mv .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.mv .btn{font-weight:600;font-size:14px;padding:13px 24px;border-radius:100px;cursor:pointer;text-decoration:none;transition:.2s;display:inline-block}
+
 /* Text is a fixed light literal, not var(--paper) — .btn.solid sits on the
    fixed-dark --ink surface regardless of theme, so its text can't ride the
    page background colour (that would go dark-on-dark once --paper flips). */
-.mv .btn.solid{background:var(--ink);color:#f4f4f0;border:1px solid var(--ink)}
-.mv .btn.solid:hover{background:var(--ultra);border-color:var(--ultra)}
-.mv .btn.line{border:1px solid var(--vline);color:var(--fg)}
-.mv .btn.line:hover{border-color:var(--fg)}
-.mv .hero-meta{display:flex;gap:26px;margin-top:56px;font-family:var(--plex);font-size:11.5px;color:var(--vfaint);flex-wrap:wrap}
-.mv .hero-meta b{color:var(--fg);font-weight:500}
-.mv .cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--plex);font-size:10px;letter-spacing:.2em;color:var(--vfaint);animation:vcue 2.4s ease-in-out infinite}
+
 @keyframes vcue{50%{transform:translate(-50%,7px)}}
-.mv .about-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:56px;align-items:start}
-.mv .about-copy p{color:var(--sub);font-size:16px;margin-bottom:16px}
-.mv .about-copy b{color:var(--fg)}
-.mv .goal{border-left:3px solid var(--ultra);padding:4px 0 4px 20px;margin-top:26px;font-family:var(--serif);font-style:italic;font-size:19px}
-.mv .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--vline);border:1px solid var(--vline);border-radius:14px;overflow:hidden}
-.mv .stat{background:var(--card);padding:26px 22px}
-.mv .stat .n{font-family:var(--serif);font-weight:700;font-size:40px;letter-spacing:-.02em}
-.mv .stat .l{font-family:var(--plex);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--vfaint);margin-top:6px}
-.mv .tl-sec{background:var(--ink);color:#e9ebe6;border-radius:28px;margin:0 14px}
-.mv .tl-sec .eyebrow{color:#aeb9ff}
-.mv .tl-sec h2.sec{color:#f4f5f1}
-.mv .tl-sec .sec-sub{color:#9aa2ae}
-.mv .tl-body{position:relative;max-width:760px;margin:0 auto;padding:10px 0 30px}
-.mv .spine{position:absolute;left:24px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.12)}
-.mv .spine-fill{position:absolute;left:24px;top:0;width:2px;background:linear-gradient(#aeb9ff,#2b40d9);height:0%}
-.mv .tl-item{position:relative;padding:0 0 54px 76px}
-.mv .tl-item:last-child{padding-bottom:6px}
-.mv .tl-node{position:absolute;left:16px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.25);transition:.4s}
-.mv .tl-item.lit .tl-node{border-color:#aeb9ff;box-shadow:0 0 0 5px rgba(174,185,255,.15);background:#2b40d9}
-.mv .tl-when{font-family:var(--plex);font-size:11px;letter-spacing:.14em;color:#aeb9ff;text-transform:uppercase}
-.mv .tl-title{font-family:var(--serif);font-weight:600;font-size:22px;margin:6px 0;color:#f4f5f1}
-.mv .tl-text{color:#9aa2ae;font-size:14px;max-width:560px}
-.mv .tl-tag{display:inline-block;font-family:var(--plex);font-size:10px;border:1px solid rgba(174,185,255,.35);color:#aeb9ff;border-radius:100px;padding:2px 10px;margin-top:10px}
-.mv .xp{display:grid;gap:14px}
-.mv .xp-card{display:grid;grid-template-columns:150px 1fr auto;gap:22px;align-items:baseline;background:var(--card);border:1px solid var(--vline);border-radius:16px;padding:26px 28px;transition:.25s}
-.mv .xp-card:hover{border-color:var(--ultra);transform:translateY(-2px);box-shadow:0 14px 34px rgba(21,24,28,.07)}
-.mv .xp-when{font-family:var(--plex);font-size:11.5px;color:var(--vfaint)}
-.mv .xp-role{font-family:var(--serif);font-weight:600;font-size:21px}
-.mv .xp-org{color:var(--ultra);font-weight:600;font-size:13.5px;margin-top:2px}
-.mv .xp-desc{color:var(--sub);font-size:14px;margin-top:10px;max-width:600px}
-.mv .xp-tag{font-family:var(--plex);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--vfaint);border:1px solid var(--vline);border-radius:100px;padding:4px 12px;white-space:nowrap}
-.mv .pj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.mv .pj{background:var(--card);border:1px solid var(--vline);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:.25s;position:relative;overflow:hidden}
-.mv .pj::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ultra);transform:scaleX(0);transform-origin:left;transition:transform .35s}
-.mv .pj:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(21,24,28,.08)}
-.mv .pj:hover::after{transform:scaleX(1)}
-.mv .pj .yr{font-family:var(--plex);font-size:10.5px;color:var(--vfaint)}
-.mv .pj h3{font-family:var(--serif);font-weight:600;font-size:19px}
-.mv .pj p{color:var(--sub);font-size:13px;flex:1}
-.mv .pj .tags{display:flex;flex-wrap:wrap;gap:6px}
-.mv .pj .tag{font-family:var(--plex);font-size:10px;color:var(--ultra);background:var(--usoft);border-radius:5px;padding:3px 8px}
-.mv .pj.feat{grid-column:span 2;background:linear-gradient(135deg,#fff,#f0f2ff)}
+
 /* --- constellation --- */
-.mv .sk-outer{height:260vh;position:relative;padding:0!important}
-.mv .sk-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.mv .sk-head{text-align:center;padding:70px 20px 0}
-.mv .sk-caption{text-align:center;font-family:var(--plex);font-size:12px;color:var(--sub);min-height:22px;padding:6px 20px 26px}
-.mv .sk-caption b{color:var(--ultra)}
+
 /* one-time "it's interactive" nudge that floats over the settled graph */
-.mv .sk-nudge{position:absolute;left:50%;top:14%;transform:translate(-50%,-6px);background:var(--ink);color:#f4f5f1;font-family:var(--plex);font-size:11px;letter-spacing:.06em;padding:7px 15px;border-radius:100px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .4s ease,transform .4s ease;z-index:6}
-.mv .sk-nudge.show{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){.mv .sk-nudge{transition:none}}
-.mv #constel{width:min(1020px,96vw);margin:0 auto;flex:1;max-height:64vh}
+
 /* Node/edge colours ride the adaptive vars (not literal hex) so the
    constellation repaints for free under the dark-mode override below,
    instead of needing its own parallel dark palette. */
-.mv .cn-edge{stroke:var(--vline);stroke-width:1.2;opacity:0}
-.mv .cn-edge.x{stroke:#2b40d9;stroke-dasharray:4 5;stroke-width:1.4}
-.mv .cn-node circle{fill:var(--card);stroke:var(--vline);stroke-width:1.5;transition:stroke .2s}
-.mv .cn-node text{font-family:var(--sans);font-weight:600;fill:var(--fg)}
-.mv .cn-node.hub circle{fill:var(--fg);stroke:var(--fg)}
-.mv .cn-node.hub text{fill:var(--paper);font-family:var(--plex);font-weight:500;letter-spacing:.08em}
-.mv .cn-node.subhub circle{fill:var(--sub);stroke:var(--sub)}
-.mv .cn-node.subhub text{fill:var(--sub);font-family:var(--plex);font-weight:600;letter-spacing:.03em}
+
 /* Halo matching the page background, so faint connector lines never cut
    through label text. */
-.mv .cn-node.leaf text,.mv .cn-node.subhub text{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
-.mv .cn-node.rootn circle{fill:#2b40d9;stroke:#2b40d9}
-.mv .cn-node.rootn text{fill:#fff;font-family:var(--serif);font-style:italic}
-.mv .cn-node.ctx circle{fill:#f0f2ff;stroke:#aeb9ff}
-.mv .cn-node.ctx text{fill:var(--sub);font-weight:500;font-size:10px;font-family:var(--plex)}
-.mv .cn-node{opacity:0;cursor:pointer}
-.mv .cn-node:hover circle{stroke:#2b40d9;stroke-width:2.5}
-.mv .cn-edge.hot{opacity:1!important;stroke-width:2.2}
-.mv svg.dimmed .cn-node:not(.hot){opacity:.18!important}
-.mv svg.dimmed .cn-edge:not(.hot){opacity:.06!important}
+
 /* 31 leaf skills at full brightness at once is what reads as "too many to
    see" — hubs/sub-hubs (9 labels) stay the map's always-visible legend, and
    individual leaf labels sit at reduced opacity by default, popping to full
@@ -178,30 +89,9 @@ body[data-mode="finance"] .mode-btn.on{color:#f5b942;border-color:rgba(245,185,6
    stays on the map and in the DOM the whole time — nothing is removed, just
    visually quieter until you look at it. Leaf *dots* are untouched: they're
    already a thin, quiet outline by design, so the clutter was the text. */
-.mv .cn-node.leaf text{opacity:.4;transition:opacity .18s ease}
-.mv .cn-node.leaf.hot text{opacity:1}
-.mv .certs-strip{max-width:760px;margin:0 auto}
-.mv .aw-h{font-family:var(--serif);font-weight:600;font-size:19px;color:var(--fg);margin-bottom:10px}
-.mv .cert{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--vline);font-size:13.5px}
-.mv .cert .cy{font-family:var(--plex);font-size:11px;color:var(--vfaint)}
-.mv .ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mv .ts{background:var(--card);border:1px solid var(--vline);border-radius:16px;padding:30px}
-.mv .ts q{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.6;quotes:"“" "”"}
-.mv .ts .by{margin-top:18px;font-size:13px;color:var(--sub);font-weight:600}
-.mv .ts .by span{display:block;font-weight:400;color:var(--vfaint);font-size:12px;margin-top:2px}
-.mv .contact{background:var(--ink);color:#e9ebe6;border-radius:28px;margin:0 14px 26px;text-align:center;padding:90px 24px}
-.mv .contact h2{font-family:var(--serif);font-weight:700;font-size:clamp(34px,5vw,58px);letter-spacing:-.02em}
-.mv .contact h2 em{font-style:italic;color:#aeb9ff}
-.mv .contact p{color:#9aa2ae;margin:18px auto 34px;max-width:420px}
-.mv .contact .btn.solid{background:#f4f5f1;color:#15181c;border-color:#f4f5f1}
-.mv .contact .btn.solid:hover{background:#aeb9ff;border-color:#aeb9ff}
-.mv .contact .btn.line{border-color:rgba(255,255,255,.25);color:#e9ebe6}
-.mv .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1060px;margin:0 auto;padding:0 28px 30px;font-family:var(--plex);font-size:11px;color:var(--vfaint)}
-@media(max-width:860px){.mv .about-grid{grid-template-columns:1fr}.mv .pj-grid{grid-template-columns:1fr 1fr}.mv .xp-card{grid-template-columns:1fr;gap:8px}}
-@media(max-width:600px){.mv .pj-grid{grid-template-columns:1fr}.mv .pj.feat{grid-column:span 1}.mv .sk-outer{height:auto}.mv .sk-sticky{position:static;height:auto}}
-@media(prefers-reduced-motion:reduce){.mv .reveal{opacity:1;transform:none}.mv .spine-fill{height:100%!important}.mv .cn-node,.mv .cn-edge{opacity:1!important}}
 
 /* ================== TECH (.mt) ================== */
+
 .mt{--tbg:#0b0e14;--tside:#0e1219;--tpanel:#11151e;--tline:#1d2430;--tls:#161c27;--ttxt:#d6dde8;--tdim:#8792a4;--tfaint:#57627a;--cy:#56d4dd;--vi:#b18aff;--gr:#7ee08a;--or:#ffab70;--pk:#ff7eb6;font-family:var(--jb);font-size:13px}
 .mt ::selection{background:rgba(86,212,221,.25)}
 .mt a{color:var(--cy)}
@@ -294,10 +184,8 @@ body[data-mode="finance"] .mode-btn.on{color:#f5b942;border-color:rgba(245,185,6
  .mt .node.on{border-bottom-color:var(--cy)}
  .mt .node.lvl1{padding-left:12px}
  .mt .epane{padding:20px 18px;max-height:none}
- .mt .window{margin:78px 10px 30px}
-}
+ .mt .window{margin:78px 10px 30px}}/* ================== FINANCE (.mf) ================== */
 
-/* ================== FINANCE (.mf) ================== */
 .mf{--fbg:#07090d;--fpanel:#0c1017;--fpanel2:#101623;--fline:#1c2536;--fls:#141b2a;--ftxt:#dfe6f2;--fdim:#8b96ab;--ffaint:#5a6478;--up:#2fd17a;--down:#f0524f;--amber:#f5b942;--blue:#5aa2ff;font-size:14px}
 .mf ::selection{background:rgba(90,162,255,.3)}
 .mf .tape{margin-top:78px;border-top:1px solid var(--fls);border-bottom:1px solid var(--fls);background:var(--fpanel);overflow:hidden;white-space:nowrap}
@@ -376,65 +264,25 @@ body[data-mode="finance"] .mode-btn.on{color:#f5b942;border-color:rgba(245,185,6
 .mf .prospectus:hover{background:rgba(245,185,66,.06)}
 .mf .foot{max-width:1240px;margin:0 auto;padding:0 20px 40px;font-family:var(--plex);font-size:10.5px;color:var(--ffaint);line-height:1.7}
 @media(max-width:1020px){.mf .grid{grid-template-columns:1fr 1fr}.mf .col-r{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.mf .col-r>.panel{flex:1 1 300px}}
-@media(max-width:720px){.mf .grid{grid-template-columns:1fr}.mf .det-body{grid-template-columns:1fr}.mf .det-fund{border-right:none;border-bottom:1px solid var(--fls)}}
-/* ===== v2 · personal red + new components ===== */
+@media(max-width:720px){.mf .grid{grid-template-columns:1fr}.mf .det-body{grid-template-columns:1fr}.mf .det-fund{border-right:none;border-bottom:1px solid var(--fls)}}/* ===== v2 · personal red + new components ===== */
+
 .pill .brand{font-family:var(--serif);font-style:italic;font-weight:700;color:#ff6b6e;font-size:17px;padding:0 6px 0 14px;user-select:none}
-.mv{--ultra:#d92b35;--usoft:rgba(217,43,53,.08)}
-.mv .tl-sec .eyebrow,.mv .tl-when{color:#ff9a9d}
-.mv .spine-fill{background:linear-gradient(#ff9a9d,#d92b35)}
-.mv .tl-item.lit .tl-node{border-color:#ff9a9d;box-shadow:0 0 0 5px rgba(255,154,157,.15);background:#d92b35}
-.mv .tl-tag{border-color:rgba(255,154,157,.35);color:#ff9a9d}
-.mv .contact h2 em{color:#ff9a9d}
-.mv .contact .btn.solid:hover{background:#ff9a9d;border-color:#ff9a9d}
+
 body[data-mode="cv"] .mode-btn.on{color:#ffe066;border-color:rgba(255,224,102,.4);background:rgba(255,224,102,.1)}
 body[data-mode="paper"] .mode-btn.on{color:#ff9a9d;border-color:rgba(255,154,157,.4);background:rgba(255,154,157,.1)}
-.mv .cn-edge.x{stroke:#d92b35}
-.mv .cn-node.rootn circle{fill:#d92b35;stroke:#d92b35}
-.mv .cn-node:hover circle{stroke:#d92b35}
-.mv .cn-node.ctx circle{fill:#fdeeee;stroke:#f0a3a6}
-.mv .sk-caption b{color:#d92b35}
-.mv .pj.feat{background:linear-gradient(135deg,#fff,#fff1f1)}
+
 /* timeline phases + milestones */
-.mv .tl-phase{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3vw,32px);color:#f4f5f1;letter-spacing:-.01em;margin-top:4px}
-.mv .tl-desc{color:#9aa2ae;font-size:14px;max-width:560px;margin-top:6px}
-.mv .tl-miles{margin-top:14px;display:flex;flex-direction:column;gap:7px}
-.mv .tl-mile{display:flex;gap:10px;align-items:baseline;font-size:13.5px;color:#c6cbd4}
-.mv .tl-mile::before{content:"◆";color:#ff9a9d;font-size:8px;flex:none}
-.mv .tl-mile b{color:#f4f5f1;font-weight:600}
-.mv .tl-mile span{color:#8b93a0;font-family:var(--plex);font-size:10.5px;margin-left:auto;flex:none;padding-left:12px}
+
 /* project detail modal */
-.mv .pj[data-sym]{cursor:pointer}
-.mv .pj .more{font-family:var(--plex);font-size:10px;color:var(--ultra);margin-top:4px}
-.pj-modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(21,24,28,.55);backdrop-filter:blur(6px)}
-.pj-modal.open{display:flex}
-.pj-modal .box{background:#fff;color:#15181c;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;border-radius:18px;padding:34px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pjin .3s cubic-bezier(.2,.9,.3,1.2)}
+
 @keyframes pjin{from{opacity:0;transform:translateY(16px) scale(.97)}}
-.pj-modal .close{position:absolute;top:14px;right:16px;border:none;background:none;font-size:19px;cursor:pointer;color:#8b929c}
-.pj-modal h3{font-family:var(--serif);font-size:26px;margin-bottom:4px}
-.pj-modal .meta{font-family:var(--plex);font-size:11px;color:#8b929c;margin-bottom:14px}
-.pj-modal p{color:#4c545e;font-size:14px;line-height:1.7}
-.pj-modal .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.pj-modal .chip{font-family:var(--plex);font-size:10.5px;color:#d92b35;background:rgba(217,43,53,.08);border-radius:5px;padding:4px 9px}
-.pj-modal .kvs{margin-top:14px;border-top:1px dashed #dcdfd9;padding-top:10px}
-.pj-modal .kv2{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;color:#4c545e}
-.pj-modal .kv2 b{font-weight:600;color:#15181c}
-.pj-modal .private{font-family:var(--plex);font-size:11px;color:#8b929c;border:1px dashed #dcdfd9;border-radius:8px;padding:10px 12px;margin-top:16px;line-height:1.6}
+
 /* contact icon buttons */
-.mv .icon-btns{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
-.mv .ibtn{width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25);color:#e9ebe6;transition:.2s}
-.mv .ibtn:hover{background:#ff9a9d;border-color:#ff9a9d;color:#15181c}
-.mv .ibtn svg{width:22px;height:22px;fill:currentColor}
+
 /* try-other-modes box */
-.mv .try-modes{max-width:1060px;margin:0 auto;padding:0 28px 70px}
-.mv .try-box{border:1px dashed #d92b35;border-radius:18px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.mv .try-box .t{font-family:var(--serif);font-size:19px}
-.mv .try-box .t span{font-style:italic;color:#d92b35}
-.mv .try-btns{display:flex;gap:10px;flex-wrap:wrap}
-.mv .try-btn{font-family:var(--plex);font-size:12px;border:1px solid var(--fg);color:var(--fg);border-radius:100px;padding:10px 18px;cursor:pointer;background:none;transition:.2s}
-.mv .try-btn:hover{background:var(--ink);color:#f3f4f1}
-.mv .try-btn.done{opacity:.4;text-decoration:line-through;pointer-events:none}
-/* ===== v3 fixes ===== */
-/* nav: no sliding indicator; active tab gets its own pill */
+
+/* ===== v3 fixes ===== *//* nav: no sliding indicator; active tab gets its own pill */
+
 .tab-btn{border:1px solid transparent}
 .tab-btn.on{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.14)}
 @media(max-width:600px){
@@ -443,19 +291,10 @@ body[data-mode="paper"] .mode-btn.on{color:#ff9a9d;border-color:rgba(255,154,157
  .tab-btn{padding:8px 10px;font-size:11.5px}
  .mode-btn{padding:7px 7px;font-size:9.5px}
  .modes{max-width:190px}
- .pill-div{margin:6px 2px}
-}
-/* paper */
-.mv .stat .l{font-weight:700;color:#3d444d;font-size:11.5px;letter-spacing:.05em}
-.mv .pj::after{display:none}
-.mv .pj .more{align-self:flex-start;border:1px solid var(--ultra);color:var(--ultra);border-radius:100px;padding:6px 14px;font-size:10.5px;font-weight:600;transition:.22s;margin-top:6px}
-.mv .pj:hover .more{background:var(--ultra);color:#fff;transform:translateX(4px)}
-.pj-modal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(21,24,28,.74)}
-.mv .xp-card{cursor:pointer}
-.mv .xp-hint{font-family:var(--plex);font-size:10px;color:var(--ultra);margin-top:8px;opacity:0;transition:.2s}
-.mv .xp-card:hover .xp-hint{opacity:1}
-.mv .cn-node.rootn text{font-family:var(--sans);font-style:normal;font-weight:700;letter-spacing:.08em}
+ .pill-div{margin:6px 2px}}/* paper */
+
 /* tech */
+
 .mt .epane::-webkit-scrollbar,.mt .term-body::-webkit-scrollbar,.mt .etabs::-webkit-scrollbar,.mt .tree::-webkit-scrollbar{width:10px;height:8px}
 .mt .epane::-webkit-scrollbar-thumb,.mt .term-body::-webkit-scrollbar-thumb,.mt .etabs::-webkit-scrollbar-thumb,.mt .tree::-webkit-scrollbar-thumb{background:#232c3d;border-radius:6px;border:2px solid #11151e}
 .mt .epane::-webkit-scrollbar-track,.mt .term-body::-webkit-scrollbar-track,.mt .etabs::-webkit-scrollbar-track,.mt .tree::-webkit-scrollbar-track{background:transparent}
@@ -464,11 +303,11 @@ body[data-mode="paper"] .mode-btn.on{color:#ff9a9d;border-color:rgba(255,154,157
 .mt .ico.tri{transition:transform .2s;display:inline-block;transform-origin:50% 50%}
 .mt .dir.open .ico.tri{transform:rotate(90deg)}
 .mt code.flink{cursor:pointer;color:var(--cy);border-bottom:1px dotted var(--cy)}
-.mt .flink{cursor:pointer}
-/* finance: seamless tape loop */
+.mt .flink{cursor:pointer}/* finance: seamless tape loop */
+
 .mf .tape-track{gap:0}
-.mf .tape-track span{padding-right:38px}
-/* ===== v4 ===== */
+.mf .tape-track span{padding-right:38px}/* ===== v4 ===== */
+
 .mt .tin input{caret-color:var(--cy)}
 .mt .term-body::-webkit-scrollbar{width:8px}
 .mt .term-body::-webkit-scrollbar-thumb{background:#2e3b58;border-radius:4px;border:none}
@@ -481,30 +320,14 @@ body[data-mode="paper"] .mode-btn.on{color:#ff9a9d;border-color:rgba(255,154,157
 .mf .mstone{cursor:pointer}
 .mf .feed-src{font-family:var(--plex);font-size:9px;border:1px solid;border-radius:4px;padding:1px 5px;margin-right:6px}
 .mf .feed-src.gh{color:#b18aff;border-color:rgba(177,138,255,.4)}
-.mf .feed-src.li{color:#5aa2ff;border-color:rgba(90,162,255,.4)}
-/* ===== v5 ===== */
-.mv .stats{grid-template-columns:repeat(3,1fr)}
-@media(max-width:600px){.mv .stats{grid-template-columns:1fr 1fr}}
-.mv .aw-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
-@media(max-width:760px){.mv .aw-grid{grid-template-columns:1fr}}
-.mv .pj-minis{margin-top:12px;border-top:1px solid var(--vline)}
-.mv .pj-mini{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--vline);font-size:13.5px;cursor:pointer}
-.mv .pj-mini .yr{font-family:var(--plex);font-size:11px;color:var(--vfaint)}
-.mv .pj-mini b{font-weight:600}
-.mv .pj-mini .d{color:var(--sub);font-size:12.5px}
-.mv .pj-mini .tg{font-family:var(--plex);font-size:9.5px;color:var(--vfaint);white-space:nowrap}
-@media(max-width:700px){.mv .pj-mini{grid-template-columns:1fr;gap:2px}}
+.mf .feed-src.li{color:#5aa2ff;border-color:rgba(90,162,255,.4)}/* ===== v5 ===== */
+
 /* ===== v6 ===== */
+
 body[data-mode="paper"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='22'%20height='22'%3E%3Cpath%20d='M3%201l5.5%2016%202.6-6%206.4-1.8z'%20fill='%2315181c'%20stroke='%23d92b35'%20stroke-width='1.4'%20stroke-linejoin='round'/%3E%3C/svg%3E") 3 1, auto}
 body[data-mode="tech"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='22'%20height='22'%3E%3Cpath%20d='M5%203l10%208-10%208'%20fill='none'%20stroke='%2356d4dd'%20stroke-width='3'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") 15 11, auto}
 body[data-mode="finance"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='22'%20height='22'%3E%3Cpath%20d='M11%200v7M11%2015v7M0%2011h7M15%2011h7'%20stroke='%23f5b942'%20stroke-width='2'/%3E%3Ccircle%20cx='11'%20cy='11'%20r='2'%20fill='%232fd17a'/%3E%3C/svg%3E") 11 11, crosshair}
-.mv .cn-node,.mv .cn-edge{transition:opacity .25s ease}
-.mv .cert-more{background:none;border:none;cursor:pointer;font-family:var(--sans);font-size:13.5px;color:var(--ultra);font-weight:600;padding:0}
-.mv .cert-more:hover{text-decoration:underline}
-.mv .foot2{display:flex;gap:12px;justify-content:center;align-items:center;padding:10px 0 38px}
-.mv .fibtn{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--vline);color:var(--fg);transition:.2s}
-.mv .fibtn:hover{border-color:var(--ultra);color:var(--ultra)}
-.mv .fibtn svg{width:18px;height:18px;fill:currentColor}
+
 .mt .node.on{white-space:normal;word-break:break-word}
 .mt .node.dir.open{white-space:normal;word-break:break-word}
 .mt .node.lvl2{padding-left:48px}
@@ -514,9 +337,7 @@ body[data-mode="finance"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://
 .mf .wl-tabs{display:flex;border-bottom:1px solid var(--fls)}
 .mf .wl-tab{flex:1;background:none;border:none;cursor:pointer;font-family:var(--plex);font-size:10px;letter-spacing:.12em;color:var(--ffaint);padding:9px 6px;border-bottom:2px solid transparent;transition:.15s}
 .mf .wl-tab:hover{color:var(--fdim)}
-.mf .wl-tab.on{color:var(--amber);border-bottom-color:var(--amber)}
-
-/* ===== dark mode (Paper) =====
+.mf .wl-tab.on{color:var(--amber);border-bottom-color:var(--amber)}/* ===== dark mode (Paper) =====
    Tech and Finance are already dark UIs — this only covers the light Paper
    chrome (and Life, which inherits body[data-mode="paper"] but paints its
    own opaque black stage, so it needs nothing further here). Keyed off the
@@ -525,26 +346,15 @@ body[data-mode="finance"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://
    light/dark choice always wins over the OS default. Placed last so it
    wins over the unconditional literal colours added throughout the file
    above (the "v2/v3/v5" passes) regardless of source order elsewhere. */
+
 :root[data-theme="dark"] body[data-mode="paper"]{background:#121316;color:#e7e6e2}
-:root[data-theme="dark"] .mv{--paper:#121316;--card:#1c1e22;--fg:#e7e6e2;--sub:#a9adb3;--vfaint:#6c7178;--vline:#2b2e33}
 /* .tl-sec/.contact keep their fixed --ink background (by design, see the
    --ink/--fg split above) — against a dark page that reads as only a
    subtle elevation, same as Tech/Finance's own panel-on-page contrast, so
    a hairline border keeps the island edge legible. */
-:root[data-theme="dark"] .mv .tl-sec,:root[data-theme="dark"] .mv .contact{border:1px solid rgba(255,255,255,.08)}
-:root[data-theme="dark"] .mv .pj.feat{background:linear-gradient(135deg,#1c1e22,#241a1c)}
-:root[data-theme="dark"] .mv .cn-node.ctx circle{fill:#241a1c;stroke:#5c2c30}
-:root[data-theme="dark"] .mv .stat .l{color:var(--sub)}
-:root[data-theme="dark"] .pj-modal .box{background:var(--card);color:var(--fg);box-shadow:0 30px 80px rgba(0,0,0,.6)}
-:root[data-theme="dark"] .pj-modal .close{color:var(--vfaint)}
-:root[data-theme="dark"] .pj-modal .meta{color:var(--vfaint)}
-:root[data-theme="dark"] .pj-modal p{color:var(--sub)}
-:root[data-theme="dark"] .pj-modal .kvs{border-top-color:var(--vline)}
-:root[data-theme="dark"] .pj-modal .kv2{color:var(--sub)}
-:root[data-theme="dark"] .pj-modal .kv2 b{color:var(--fg)}
-:root[data-theme="dark"] .pj-modal .private{border-color:var(--vline);color:var(--vfaint)}
 
 /* ===== theme toggle button ===== */
+
 .theme-toggle{pointer-events:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(18,21,26,.78);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);border:1px solid rgba(255,255,255,.1);box-shadow:0 8px 32px rgba(0,0,0,.35);color:#9aa2ae;cursor:pointer;transition:color .2s}
 .theme-toggle:hover{color:#fff}
 .theme-toggle:focus-visible{outline:2px solid #ff9a9d;outline-offset:3px}
@@ -554,18 +364,17 @@ body[data-mode="finance"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://
 .theme-toggle:active{transform:scale(.94)}
 .theme-toggle__icon{overflow:visible}
 .theme-toggle__body{fill:currentColor}
-.theme-toggle__rays{stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-/* Resting pose before the GSAP morph has loaded (.is-live = GSAP owns it). */
+.theme-toggle__rays{stroke:currentColor;stroke-width:1.6;stroke-linecap:round}/* Resting pose before the GSAP morph has loaded (.is-live = GSAP owns it). */
+
 :root[data-theme="dark"] .theme-toggle:not(.is-live) .theme-toggle__icon{transform:rotate(-25deg)}
 :root[data-theme="dark"] .theme-toggle:not(.is-live) .theme-toggle__body{d:path("M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a7.2 7.2 0 0 0 9.7 9.7z")}
-:root[data-theme="dark"] .theme-toggle:not(.is-live) .theme-toggle__rays{opacity:0}
-
-/* Ink Bleed theme change (src/lib/ink): the new theme bleeds in through a growing
+:root[data-theme="dark"] .theme-toggle:not(.is-live) .theme-toggle__rays{opacity:0}/* Ink Bleed theme change (src/lib/ink): the new theme bleeds in through a growing
    ink-blot mask over the browser's snapshot of the old one. */
+
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html.ink-bleeding::view-transition-new(root){-webkit-mask-image:var(--ink-blot);mask-image:var(--ink-blot);
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0 0;mask-size:0 0}
-/* Fallback (no View Transitions, or reduced motion): Ink Bleed's 0.45s colour cross-fade. */
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0 0;mask-size:0 0}/* Fallback (no View Transitions, or reduced motion): Ink Bleed's 0.45s colour cross-fade. */
+
 html.theme-fade,html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{
   transition:background-color var(--theme-fade,.45s) ease,border-color var(--theme-fade,.45s) ease,color var(--theme-fade,.45s) ease,
   fill var(--theme-fade,.45s) ease,stroke var(--theme-fade,.45s) ease,box-shadow var(--theme-fade,.45s) ease!important}

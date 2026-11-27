@@ -30,7 +30,7 @@ test('the home page stays inside its JavaScript and CSS budget', async ({ page }
   expect(bytes.script, `JS on first load: ${bytes.script} bytes`).toBeLessThan(BUDGET.script);
   expect(bytes.stylesheet, `CSS on first load: ${bytes.stylesheet} bytes`).toBeLessThan(BUDGET.stylesheet);
   // Other modes and the panel wording load on demand, never with the home page.
-  for (const chunk of ['Tech-', 'Finance-', 'Life-', 'Paper-', 'cv-details-', 'proxy-']) {
+  for (const chunk of ['Tech-', 'Finance-', 'Life-', 'cv-details-', 'proxy-']) {
     expect(urls.some((u) => u.includes(`/assets/${chunk}`)), `${chunk} loaded on first visit`).toBe(false);
   }
 });

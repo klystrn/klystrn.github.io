@@ -70,7 +70,7 @@ const MODE_TIPS = {
 const LIFE_TIP = 'Off the clock — an interactive room, a watch, two games.';
 
 // Tech and Finance are permanently dark by design, and Life paints its own
-// fixed-dark stage, so the toggle is only shown on the CV (and Paper).
+// fixed-dark stage, so the toggle is only shown on the CV.
 function NavTip({ id, show, children }) {
   return (
     <span className={`nav-tip ${show ? 'show' : ''}`} id={id} role="tooltip">
@@ -84,7 +84,7 @@ export default function PillNav() {
   const { shownId, touchHandlers, guardClick } = useTouchTip();
   const life = mode === 'life';
   const proMode = life ? null : mode;
-  const showThemeToggle = mode === 'cv' || mode === 'paper';
+  const showThemeToggle = mode === 'cv';
 
   return (
     <nav className="nav-wrap" aria-label="Primary">

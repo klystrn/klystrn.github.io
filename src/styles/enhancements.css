@@ -1,77 +1,50 @@
-/* ===== v7 · batch edits: cursors, responsiveness, new furniture ===== */
+/* ===== v7 · batch edits: cursors, responsiveness, new furniture ===== *//* --- Cursors: two per mode (default + interactive), mode-themed --- *//* Paper: circular transparent liquid-glass bubble; red-rimmed on interactives */
 
-/* --- Cursors: two per mode (default + interactive), mode-themed --- */
-/* Paper: circular transparent liquid-glass bubble; red-rimmed on interactives */
 body[data-mode="paper"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%3E%3Cdefs%3E%3CradialGradient%20id='g'%20cx='35%25'%20cy='30%25'%20r='75%25'%3E%3Cstop%20offset='0'%20stop-color='white'%20stop-opacity='.9'/%3E%3Cstop%20offset='.45'%20stop-color='white'%20stop-opacity='.28'/%3E%3Cstop%20offset='1'%20stop-color='white'%20stop-opacity='.05'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx='13'%20cy='13'%20r='10'%20fill='url(%23g)'%20stroke='rgba(21,24,28,.55)'%20stroke-width='1.3'/%3E%3Cellipse%20cx='9.5'%20cy='8.5'%20rx='3.2'%20ry='1.9'%20fill='white'%20opacity='.85'%20transform='rotate(-25%209.5%208.5)'/%3E%3C/svg%3E") 13 13, auto}
-body[data-mode="paper"] :is(a,button,[role="button"],input,select,textarea,label,summary,.pj[data-sym],.pj-mini,.xp-card,.cn-node,.cert-more,.try-btn){cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%3E%3Cdefs%3E%3CradialGradient%20id='g'%20cx='35%25'%20cy='30%25'%20r='75%25'%3E%3Cstop%20offset='0'%20stop-color='white'%20stop-opacity='.95'/%3E%3Cstop%20offset='.45'%20stop-color='%23ffdede'%20stop-opacity='.35'/%3E%3Cstop%20offset='1'%20stop-color='%23d92b35'%20stop-opacity='.08'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx='13'%20cy='13'%20r='10.5'%20fill='url(%23g)'%20stroke='%23d92b35'%20stroke-width='1.6'/%3E%3Cellipse%20cx='9.5'%20cy='8.5'%20rx='3.2'%20ry='1.9'%20fill='white'%20opacity='.9'%20transform='rotate(-25%209.5%208.5)'/%3E%3C/svg%3E") 13 13, pointer}
-/* Tech: smaller cyan chevron; block-caret (terminal selection) on interactives */
-body[data-mode="tech"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%3E%3Cpath%20d='M4%202.5l7%205.5-7%205.5'%20fill='none'%20stroke='%2356d4dd'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") 11 8, auto}
-body[data-mode="tech"] :is(a,button,[role="button"],input,.node,.etab,.flink,.kbar-it){cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='18'%3E%3Crect%20x='3'%20y='2.5'%20width='9'%20height='13'%20rx='1.5'%20fill='rgba(86,212,221,.32)'%20stroke='%2356d4dd'%20stroke-width='1.4'/%3E%3C/svg%3E") 7 9, pointer}
-/* Finance: plain native crosshair (custom SVG designs read poorly against the
-   dark terminal palette); native pointer for click targets */
-body[data-mode="finance"]{cursor:crosshair}
-body[data-mode="finance"] :is(a,button,[role="button"],input,.wl-row,.mstone,.wl-tab){cursor:pointer}
+body[data-mode="paper"] :is(a,button,[role="button"],input,select,textarea,label,summary,.pj[data-sym],.pj-mini,.xp-card,.cn-node,.cert-more,.try-btn){cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%3E%3Cdefs%3E%3CradialGradient%20id='g'%20cx='35%25'%20cy='30%25'%20r='75%25'%3E%3Cstop%20offset='0'%20stop-color='white'%20stop-opacity='.95'/%3E%3Cstop%20offset='.45'%20stop-color='%23ffdede'%20stop-opacity='.35'/%3E%3Cstop%20offset='1'%20stop-color='%23d92b35'%20stop-opacity='.08'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx='13'%20cy='13'%20r='10.5'%20fill='url(%23g)'%20stroke='%23d92b35'%20stroke-width='1.6'/%3E%3Cellipse%20cx='9.5'%20cy='8.5'%20rx='3.2'%20ry='1.9'%20fill='white'%20opacity='.9'%20transform='rotate(-25%209.5%208.5)'/%3E%3C/svg%3E") 13 13, pointer}/* Tech: smaller cyan chevron; block-caret (terminal selection) on interactives */
 
-/* --- "Built by" credit, themed per mode --- */
+body[data-mode="tech"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%3E%3Cpath%20d='M4%202.5l7%205.5-7%205.5'%20fill='none'%20stroke='%2356d4dd'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") 11 8, auto}
+body[data-mode="tech"] :is(a,button,[role="button"],input,.node,.etab,.flink,.kbar-it){cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='18'%3E%3Crect%20x='3'%20y='2.5'%20width='9'%20height='13'%20rx='1.5'%20fill='rgba(86,212,221,.32)'%20stroke='%2356d4dd'%20stroke-width='1.4'/%3E%3C/svg%3E") 7 9, pointer}/* Finance: plain native crosshair (custom SVG designs read poorly against the
+   dark terminal palette); native pointer for click targets */
+
+body[data-mode="finance"]{cursor:crosshair}
+body[data-mode="finance"] :is(a,button,[role="button"],input,.wl-row,.mstone,.wl-tab){cursor:pointer}/* --- "Built by" credit, themed per mode --- */
+
 .credit{text-align:center;font-family:var(--plex);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:18px 0 26px;opacity:.6}
-.mv .credit{color:var(--vfaint)}
-.mv .credit b{color:var(--ultra);font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;letter-spacing:0;font-size:12.5px}
+
 .mt .credit{color:var(--tfaint);font-family:var(--jb);text-transform:none;letter-spacing:.04em}
 .mf .credit{color:var(--ffaint)}
-.life-panel .credit{color:inherit;opacity:.45;padding-top:26px}
-
-/* --- Paper: contact box hugs its buttons + credit; minimal gap after --- */
-.mv .contact{padding:46px 24px 40px;margin-bottom:14px}
-.mv .contact-credit{color:rgba(233,235,230,.55);padding:22px 0 0;margin:0}
-.mv .contact-credit b{color:#ff9a9d}
+.life-panel .credit{color:inherit;opacity:.45;padding-top:26px}/* --- Paper: contact box hugs its buttons + credit; minimal gap after --- */
 
 /* --- Paper: rotating hero positioning lines --- */
-.mv .hero-rot{display:grid}
-.mv .hero-rot .hero-line{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.16,1,.3,1);pointer-events:none}
+
 /* each row is its own box sized to its text (max-content = true text width, no
    wrapping), so the fit-to-width measurement in RotatingHero reads the real row
    width and scales the line to fill the column. Any pre-fit overflow is clipped
    by .hero's overflow:hidden and corrected before paint (useLayoutEffect). */
-.mv .hero-row{display:block;width:max-content}
-.mv .hero-rot .hero-line.on{opacity:1;transform:none;pointer-events:auto}
-.mv .hero-rot .hero-line.out{opacity:0;transform:translateY(-16px)}
-@media(prefers-reduced-motion:reduce){.mv .hero-rot .hero-line{transition:none;transform:none}}
 
 /* --- Paper: supplementary rows are clickable --- */
-.mv .pj-mini{transition:background .15s;border-radius:6px}
-.mv .pj-mini:hover{background:var(--usoft)}
-.mv .pj-mini:hover b{color:var(--ultra)}
 
 /* --- Paper: scroll progress bar --- */
-.mv-progress{position:fixed;top:0;left:0;height:3px;background:var(--ultra,#d92b35);z-index:120;width:0;pointer-events:none}
 
 /* --- Paper: floating section rail --- */
-.mv-rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:90}
-.mv-rail button{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--vline,#b9bfcc);background:transparent;padding:0;position:relative;transition:transform .2s,background .2s,border-color .2s}
-.mv-rail button.on{background:#d92b35;border-color:#d92b35;transform:scale(1.3)}
-.mv-rail button:hover{border-color:#d92b35}
-.mv-rail .lbl{position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);font-family:var(--plex);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub,#4c545e);background:var(--card,#fff);border:1px solid var(--vline,#dcdfd9);border-radius:6px;padding:5px 11px;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.08);transition:opacity .3s ease,transform .3s cubic-bezier(.16,1,.3,1)}
-.mv-rail .lbl b{color:var(--ultra);font-weight:600}
-.mv-rail button:hover .lbl,.mv-rail button.flash .lbl{opacity:1;transform:translateY(-50%) translateX(0)}
-@media(prefers-reduced-motion:reduce){.mv-rail .lbl{transition:opacity .2s ease}}
+
 /* single current-section pill (mobile only; hidden on desktop where per-dot labels are used) */
-.mv-rail-cur{display:none}
+
 /* Mobile: no room for a right-edge rail, so dock it as a compact horizontal
    dot strip at the bottom-centre. The active section's label floats above its
    dot (hover labels are useless on touch), giving jump nav + a "where am I". */
+
 @media(max-width:1100px){
-  .mv-rail{right:auto;left:50%;top:auto;bottom:16px;transform:translateX(-50%);flex-direction:row;gap:11px;background:rgba(243,244,241,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--vline);border-radius:100px;padding:11px 15px;box-shadow:0 8px 26px rgba(0,0,0,.14)}
-  .mv-rail button.on{transform:scale(1.5)}
+  
   /* per-dot labels off on mobile; a single fixed pill shows the current section
      so fast scrolling never slides labels past each other between dots */
-  .mv-rail .lbl{display:none}
-  .mv-rail-cur{display:block;position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);font-family:var(--plex);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub,#4c545e);background:var(--card,#fff);border:1px solid var(--vline);border-radius:6px;padding:5px 12px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;transition:opacity .3s ease;pointer-events:none}
-  .mv-rail-cur b{color:var(--ultra);font-weight:600}
-  .mv-rail.flashing .mv-rail-cur{opacity:1}
-}
-@media(max-width:1100px) and (prefers-reduced-motion:reduce){.mv-rail .lbl{transition:none}}
+  
+  
+  
+  
+  }/* --- Paper: testimonials carousel (one card at a time) --- */
 
-/* --- Paper: testimonials carousel (one card at a time) --- */
 .ts-car{position:relative;padding:0 64px}
 .ts-window{overflow:hidden}
 .ts-track{display:flex;transform:translateX(calc(var(--k,0)*-100%));transition:transform .5s cubic-bezier(.3,.8,.3,1)}
@@ -87,9 +60,8 @@ body[data-mode="finance"] :is(a,button,[role="button"],input,.wl-row,.mstone,.wl
 .ts-dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
 .ts-dots button{width:8px;height:8px;border-radius:50%;border:none;background:#dcdfd9;padding:0;transition:transform .2s,background .2s}
 .ts-dots button.on{background:#d92b35;transform:scale(1.25)}
-@media(prefers-reduced-motion:reduce){.ts-track{transition:none}.mv-progress{display:none}}
+@media(prefers-reduced-motion:reduce){.ts-track{transition:none}}/* --- Tech: command palette (⌘K) --- */
 
-/* --- Tech: command palette (⌘K) --- */
 .kbar-ov{position:fixed;inset:0;z-index:210;background:rgba(4,6,10,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 0}
 .kbar{width:min(540px,100%);background:#11151e;border:1px solid #2a3550;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;font-family:var(--jb)}
 .kbar input{width:100%;background:#0b0e14;border:none;outline:none;color:#d6dde8;font-family:var(--jb);font-size:14px;padding:14px 16px;border-bottom:1px solid #1d2430;caret-color:#56d4dd}
@@ -101,23 +73,20 @@ body[data-mode="finance"] :is(a,button,[role="button"],input,.wl-row,.mstone,.wl
 .kbar-hint{padding:8px 14px;font-size:10px;color:#57627a;border-top:1px solid #1d2430;display:flex;gap:16px;flex-wrap:wrap}
 .kbar-empty{padding:16px 14px;font-size:12px;color:#57627a;font-style:italic}
 .kbtn{background:none;border:1px solid #2a3550;color:#57627a;border-radius:6px;font-family:var(--jb);font-size:10px;padding:3px 9px;margin-left:12px;flex:none}
-.kbtn:hover{color:#56d4dd;border-color:rgba(86,212,221,.4)}
+.kbtn:hover{color:#56d4dd;border-color:rgba(86,212,221,.4)}/* --- Tech: git-blame hover tooltip --- */
 
-/* --- Tech: git-blame hover tooltip --- */
 .blame-tip{position:fixed;z-index:220;background:#0c1017;border:1px solid rgba(86,212,221,.5);color:#d6dde8;font-family:var(--jb);font-size:11px;padding:6px 10px;border-radius:6px;pointer-events:none;white-space:nowrap}
 .blame-tip .tg{color:#b18aff}
 .blame-tip .hs{color:#ffab70}
-@media(hover:none){.blame-tip{display:none}}
+@media(hover:none){.blame-tip{display:none}}/* --- Finance: fundamentals strip --- */
 
-/* --- Finance: fundamentals strip --- */
 .mf .fund-strip{display:flex;border:1px solid var(--fline);border-radius:10px;background:var(--fpanel);margin-bottom:14px;overflow-x:auto;scrollbar-width:thin}
 .mf .fund-cell{flex:1;min-width:104px;padding:10px 14px;border-right:1px solid var(--fls)}
 .mf .fund-cell:last-child{border-right:none}
 .mf .fund-k{font-family:var(--plex);font-size:9.5px;letter-spacing:.13em;color:var(--ffaint);text-transform:uppercase;white-space:nowrap}
 .mf .fund-v{font-family:var(--plex);font-size:15px;font-weight:700;margin-top:3px;white-space:nowrap}
-.mf .fund-v.u{color:var(--up)}
+.mf .fund-v.u{color:var(--up)}/* --- Finance: sector allocation --- */
 
-/* --- Finance: sector allocation --- */
 .mf .alloc{padding:14px}
 .mf .alloc-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;border:1px solid var(--fls)}
 .mf .alloc-bar i{display:block;height:100%;cursor:pointer;transition:opacity .18s,filter .18s}
@@ -128,16 +97,14 @@ body[data-mode="finance"] :is(a,button,[role="button"],input,.wl-row,.mstone,.wl
 .mf .alloc.has-hot .alloc-row{opacity:.5}
 .mf .alloc.has-hot .alloc-row.hot{opacity:1;background:rgba(255,255,255,.05);color:var(--ftxt)}
 .mf .alloc-row b{width:9px;height:9px;border-radius:2px;display:inline-block;flex:none}
-.mf .alloc-row .pct{margin-left:auto;color:var(--ftxt)}
+.mf .alloc-row .pct{margin-left:auto;color:var(--ftxt)}/* --- Finance: ticker-tape symbols are clickable → jump to watchlist --- */
 
-/* --- Finance: ticker-tape symbols are clickable → jump to watchlist --- */
 .mf .tape-sym{background:none;border:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;transition:color .15s}
 .mf .tape-sym:hover{color:var(--amber)}
 .mf .tape-sym:hover b{filter:brightness(1.25)}
 @keyframes wl-flash{0%,100%{background:var(--fpanel2)}30%{background:rgba(245,185,66,.24)}}
-.mf .wl-row.flash{animation:wl-flash 1.1s ease}
+.mf .wl-row.flash{animation:wl-flash 1.1s ease}/* --- Finance: trade ticket "fills" (simulated market order) --- */
 
-/* --- Finance: trade ticket "fills" (simulated market order) --- */
 .mf .tk-order{border:1px solid var(--fls);border-radius:8px;padding:10px 12px;background:var(--fpanel2);display:flex;flex-direction:column;gap:8px}
 .mf .tk-order-head{display:flex;justify-content:space-between;font-family:var(--plex);font-size:10px;letter-spacing:.1em;color:var(--fdim)}
 .mf .tk-order-sym{color:var(--ftxt)}
@@ -148,151 +115,135 @@ body[data-mode="finance"] :is(a,button,[role="button"],input,.wl-row,.mstone,.wl
 .mf .tk-filled{font-family:var(--plex);font-size:11px;font-weight:700;color:var(--up);text-align:center;padding:6px}
 @keyframes btn-pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,209,122,0)}45%{box-shadow:0 0 0 4px rgba(47,209,122,.32)}}
 .mf .btn.buy.pulse{animation:btn-pulse 1.2s ease 2}
-@media(prefers-reduced-motion:reduce){.mf .btn.buy.pulse,.mf .wl-row.flash{animation:none}}
+@media(prefers-reduced-motion:reduce){.mf .btn.buy.pulse,.mf .wl-row.flash{animation:none}}/* --- Finance: live pulse on status dot --- */
 
-/* --- Finance: live pulse on status dot --- */
 .mf .dot{animation:fpulse 1.6s ease-in-out infinite}
 @keyframes fpulse{50%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.mf .dot{animation:none}}
+@media(prefers-reduced-motion:reduce){.mf .dot{animation:none}}/* --- Responsive fixes --- */
 
-/* --- Responsive fixes --- */
-@media(max-width:860px){
-  /* tech mobile tree: horizontal strip, never letter-wrap */
+@media(max-width:860px){/* tech mobile tree: horizontal strip, never letter-wrap */
+  
   .mt .tree{gap:2px}
-  .mt .node{white-space:nowrap!important;word-break:normal!important;flex:none}
-}
+  .mt .node{white-space:nowrap!important;word-break:normal!important;flex:none}}
 @media(max-width:600px){
-  .mv .tl-item{padding-left:52px}
-  .mv .spine,.mv .spine-fill{left:14px}
-  .mv .tl-node{left:6px}
-  .mv .tl-mile{flex-wrap:wrap}
-  .mv .tl-mile span{margin-left:0;padding-left:18px;width:100%}
-  .mv section{padding:64px 0}
-  .mv .hero{padding:100px 0 40px}
-  .pj-modal .box{padding:26px 20px}
+  
+  
+  
+  
+  
+  
+  
+  
   .mf .term-head{gap:8px 16px;padding-bottom:12px}
   .mf .th-sym{font-size:20px}
   .mf .th-status{margin-left:0}
   .mf .fund-cell{min-width:92px;padding:8px 10px}
   .mt .window{margin:70px 6px 24px}
-  .mt .epane{padding:18px 14px}
-}
+  .mt .epane{padding:18px 14px}}
 @media(max-width:380px){
   .tab-btn{padding:8px 8px;font-size:11px}
   .mode-btn{padding:6px 6px;font-size:9px}
-  .pill .brand{font-size:12px;padding:0 2px 0 7px}
-}
-
-/* ===== Accessibility ===== */
-/* Visually hidden but still reachable by screen readers — for text
+  .pill .brand{font-size:12px;padding:0 2px 0 7px}}/* ===== Accessibility ===== *//* Visually hidden but still reachable by screen readers — for text
    alternatives to graphics that are otherwise mouse/hover-only. */
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
-  clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* Skip-to-content link: off-screen until focused. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}/* Skip-to-content link: off-screen until focused. */
+
 .skip-link{position:fixed;top:10px;left:50%;transform:translate(-50%,-160%);z-index:300;
   background:#15181c;color:#fff;font-family:var(--plex);font-size:13px;padding:10px 18px;
   border-radius:100px;text-decoration:none;transition:transform .2s}
-.skip-link:focus{transform:translate(-50%,0);outline:2px solid #fff;outline-offset:2px}
-
-/* Visible keyboard focus, themed per mode. Mouse users never see it
+.skip-link:focus{transform:translate(-50%,0);outline:2px solid #fff;outline-offset:2px}/* Visible keyboard focus, themed per mode. Mouse users never see it
    (:focus-visible), keyboard users always do. */
+
 :focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
 #main:focus{outline:none}
 body[data-mode="paper"] :focus-visible{outline-color:#d92b35}
 body[data-mode="tech"] :focus-visible{outline-color:#56d4dd}
-body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
-/* Nav pill lives on a dark ground in every mode — keep its focus ring light. */
-.pill :focus-visible{outline-color:#fff}
-/* SVG-only controls (section rail dots, carousel arrows) need an offset ring. */
-.mv-rail button:focus-visible,.ts-nav:focus-visible,.ts-dots button:focus-visible{outline-offset:4px}
+body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}/* Nav pill lives on a dark ground in every mode — keep its focus ring light. */
 
-/* ===== 404 view ===== */
+.pill :focus-visible{outline-color:#fff}/* SVG-only controls (section rail dots, carousel arrows) need an offset ring. */
+
+.ts-nav:focus-visible,.ts-dots button:focus-visible{outline-offset:4px}/* ===== 404 view ===== */
+
 .nf{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;text-align:center}
 .nf-in{max-width:460px}
 .nf-code{font-family:var(--plex);font-size:13px;letter-spacing:.3em;color:#d92b35;font-weight:700}
 .nf h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.02em;margin:14px 0 12px;color:#15181c}
 .nf p{color:#4c545e;font-size:16px;margin-bottom:28px}
 .nf-btn{display:inline-block;font-family:var(--sans);font-weight:600;font-size:14px;padding:13px 24px;border-radius:100px;background:#15181c;color:#f3f4f1;text-decoration:none;transition:background .2s}
-.nf-btn:hover{background:#d92b35}
+.nf-btn:hover{background:#d92b35}/* ===== Print: make Paper print as a clean document ===== */
 
-/* ===== Print: make Paper print as a clean document ===== */
 @media print{
   *{cursor:auto!important;-webkit-print-color-adjust:economy;print-color-adjust:economy}
-  .nav-wrap,.mv-rail,.mv-progress,.toast,.skip-link,.mv .cue,.try-modes,.nf-btn{display:none!important}
-  body{background:#fff!important;color:#111!important}
-  /* Paper: unwrap the dark editorial panels to white, keep type legible. */
-  .mv .tl-sec,.mv .contact{background:#fff!important;color:#111!important;border-radius:0!important;margin:0!important}
-  .mv .tl-phase,.mv .tl-title,.mv .contact .credit,.mv h2.sec,.mv h1{color:#111!important}
-  .mv .tl-desc,.mv .tl-mile,.mv .tl-when,.mv .tl-tag,.mv .sec-sub,.mv .lede{color:#333!important}
-  .mv .tl-mile b{color:#111!important}
-  .mv a,.ts-full{color:#111!important;text-decoration:underline}
-  .mv section{padding:22px 0!important;break-inside:avoid}
-  .mv .reveal{opacity:1!important;transform:none!important}
-  .mv .hero{min-height:auto!important;padding:20px 0!important}
-  .mv .sk-outer{height:auto!important}
-  .mv .sk-sticky{position:static!important;height:auto!important}
-  .mv .cn-node,.mv .cn-edge{opacity:1!important}
+  .nav-wrap,.toast,.skip-link,.try-modes,.nf-btn{display:none!important}
+  body{background:#fff!important;color:#111!important}/* Paper: unwrap the dark editorial panels to white, keep type legible. */
+  
+  
+  
+  
+  
+  .ts-full{color:#111!important;text-decoration:underline}
+  
+  
+  
+  
+  
   /* Tech/Finance are dark UIs — don't dump a full black page if printed. */
-  .mt,.mf{background:#fff!important;color:#111!important}
-}
+  
+  .mt,.mf{background:#fff!important;color:#111!important}}
 
-.route-loading{min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:var(--plex);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8b929c}
-
-/* ================== LIFE — 3D fintech room ================== */
-/* Life renders a WebGL isometric room (a fintech workspace); hovering a prop
-   floats a tooltip, clicking dives the camera into it and routes to that page. */
-/* Solid black — the render's own backdrop (its corners) is pure #000, so this
+.route-loading{min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:var(--plex);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8b929c}/* ================== LIFE — 3D fintech room ================== *//* Life renders a WebGL isometric room (a fintech workspace); hovering a prop
+   floats a tooltip, clicking dives the camera into it and routes to that page. *//* Solid black — the render's own backdrop (its corners) is pure #000, so this
    is an exact match with no seam at the image edge, at any viewport size. */
+
 .room-scene{position:relative;height:100vh;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;background:#000}
 .room-head{position:relative;z-index:3;text-align:center;padding:96px 20px 4px;pointer-events:none;transition:opacity .45s ease}
 .room-head h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,46px);letter-spacing:-.02em;color:#f2ede4;margin:8px 0 6px}
 .room-head p{font-family:var(--sans);font-size:14px;color:#9aa0aa}
 .room-hint{position:relative;z-index:3;padding:6px 0 18px;text-align:center;font-family:var(--plex);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7b7568;pointer-events:none;transition:opacity .45s ease}
 .room-head.gone,.room-hint.gone{opacity:0}
-.room-zoom-overlay{position:fixed;inset:0;z-index:300;pointer-events:none;transition:opacity .8s ease}
-/* ---- the render is the scene ---- */
+.room-zoom-overlay{position:fixed;inset:0;z-index:300;pointer-events:none;transition:opacity .8s ease}/* ---- the render is the scene ---- */
+
 .room-stage-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 16px}
 .room-stage{position:relative;aspect-ratio:128/109;max-width:100%;max-height:100%;width:auto;height:auto;transition:transform .78s cubic-bezier(.6,.02,.35,1)}
 @supports not (aspect-ratio:4/3){.room-stage{width:min(92vw,1100px)}}
 .room-stage.zooming{transform:scale(2.35)}
-.room-img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
-/* spotlight: dim everything except a soft circle around the hovered object */
+.room-img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}/* spotlight: dim everything except a soft circle around the hovered object */
+
 .room-dim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(circle 16% at var(--sx,50%) var(--sy,50%),transparent 0%,rgba(4,3,2,.05) 55%,rgba(4,3,2,.5) 100%)}
-.room-dim.on{opacity:1}
-/* hotspot dots */
+.room-dim.on{opacity:1}/* hotspot dots */
+
 .room-spot{position:absolute;z-index:20;width:38px;height:38px;margin:-19px 0 0 -19px;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .room-spot-dot{position:absolute;inset:11px;border-radius:50%;background:rgba(255,240,214,.92);box-shadow:0 0 0 3px rgba(255,240,214,.25),0 2px 10px rgba(0,0,0,.6);transition:.25s}
 .room-spot::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px solid rgba(255,240,214,.5);animation:spotpulse 2.6s ease-out infinite}
 .room-spot.info .room-spot-dot{background:rgba(216,178,90,.95)}
 .room-spot.on .room-spot-dot,.room-spot:focus-visible .room-spot-dot{background:#ff9a7a;box-shadow:0 0 0 5px rgba(255,154,122,.3),0 2px 12px rgba(0,0,0,.6)}
 .room-spot:focus-visible{outline:none}
-@keyframes spotpulse{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}
-/* tooltip anchored to the hotspot */
+@keyframes spotpulse{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}/* tooltip anchored to the hotspot */
+
 .room-stage .room-tip{position:absolute;z-index:40;transform:translate(-50%,calc(-100% - 18px));pointer-events:none}
 .room-stage .room-tip.flip{transform:translate(-88%,calc(-100% - 18px))}
 .room-stage .room-tip.flip::after{left:88%}
 @media(max-width:760px){
  .room-stage .room-tip,.room-stage .room-tip.flip{position:fixed;left:14px!important;right:14px;top:auto!important;bottom:14px;width:auto;transform:none}
  .room-stage .room-tip::after{display:none}
- .room-head{padding-top:84px}
-}
-@media(prefers-reduced-motion:reduce){.room-spot::before{animation:none}.room-stage{transition:none}}
-/* hover tooltip (rendered inside the 3D scene via drei Html) */
+ .room-head{padding-top:84px}}
+@media(prefers-reduced-motion:reduce){.room-spot::before{animation:none}.room-stage{transition:none}}/* hover tooltip (rendered inside the 3D scene via drei Html) */
+
 .room-tip{width:290px;background:#15181c;color:#e9ebe6;border-radius:14px;box-shadow:0 26px 60px rgba(20,14,6,.5);padding:15px 17px;text-align:left;position:relative;transform:translateY(-8px)}
 .room-tip::after{content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:14px;height:14px;background:#15181c}
 .room-tip-title{font-family:var(--serif);font-weight:600;font-size:18px;margin-bottom:5px}
 .room-tip p{font-size:12px;line-height:1.55;color:#b7bcc4}
 .room-tip-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
 .room-tip-tag{font-family:var(--plex);font-size:9px;letter-spacing:.05em;color:#8b929c}
-.room-tip-cta{font-family:var(--plex);font-size:10px;color:#ff9a9d;white-space:nowrap}
-/* trophy cabinet award list */
+.room-tip-cta{font-family:var(--plex);font-size:10px;color:#ff9a9d;white-space:nowrap}/* trophy cabinet award list */
+
 .room-tip-wide{width:340px}
 .room-awards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
 .room-awards-h{font-family:var(--plex);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#ff9a9d;margin-bottom:6px}
 .room-awards-row{display:flex;gap:7px;font-size:11px;line-height:1.4;color:#c7ccd4;margin-bottom:5px}
-.room-awards-row .yr{font-family:var(--plex);font-size:9.5px;color:#8b929c;flex:none;padding-top:1px}
-/* no-WebGL fallback */
+.room-awards-row .yr{font-family:var(--plex);font-size:9.5px;color:#8b929c;flex:none;padding-top:1px}/* no-WebGL fallback */
+
 .room-fallback{max-width:640px;margin:0 auto;padding:130px 24px 60px;text-align:center}
 .room-fallback h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,5vw,44px);color:#f2ede4;margin:8px 0 6px}
 .room-fallback>p{color:#9aa0aa;margin-bottom:30px}
@@ -301,9 +252,8 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
 .room-fallback-link:hover{border-color:#d92b35;background:rgba(255,255,255,.08)}
 .room-fallback-link b{font-family:var(--serif);font-size:18px;color:#f2ede4}
 .room-fallback-link span{font-family:var(--plex);font-size:11px;color:#ff9a9d}
-@media(max-width:600px){.room-fallback-links{grid-template-columns:1fr}.room-head{top:88px}}
+@media(max-width:600px){.room-fallback-links{grid-template-columns:1fr}.room-head{top:88px}}/* ================== LIFE (legacy flat table — unused, kept for reference) ================== */
 
-/* ================== LIFE (legacy flat table — unused, kept for reference) ================== */
 .life-scene{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(#f3ede2 0%,#ece0cd 42%,#d9c19a 68%,#c7a877 100%)}
 .life-room{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 8%,rgba(255,250,240,.6),transparent 55%),radial-gradient(90% 60% at 50% 100%,rgba(70,44,18,.28),transparent 60%)}
 .life-head{position:relative;z-index:2;text-align:center;padding:118px 20px 0}
@@ -323,11 +273,9 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
 .life-obj:focus-visible .life-obj-label{opacity:1;color:#c0392b}
 .life-obj-shadow{position:absolute;left:50%;bottom:-10%;transform:translateX(-50%);width:72%;height:16px;background:radial-gradient(closest-side,rgba(40,26,10,.4),transparent);border-radius:50%;z-index:-1}
 .life-obj-label{position:absolute;left:50%;top:106%;transform:translateX(-50%);white-space:nowrap;font-family:var(--plex);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#5a4632;opacity:0;transition:opacity .2s}
-.life-obj:hover .life-obj-label{opacity:1}
-
-/* hover popover */
-/* framer-motion animates `transform` inline, so centering uses the separate
+.life-obj:hover .life-obj-label{opacity:1}/* hover popover *//* framer-motion animates `transform` inline, so centering uses the separate
    CSS `translate` property to avoid being overwritten. */
+
 .life-pop{position:absolute;bottom:112%;width:min(340px,74vw);background:#15181c;color:#e9ebe6;border-radius:16px;box-shadow:0 26px 60px rgba(30,18,6,.45);overflow:hidden;z-index:20;text-align:left}
 .life-pop.life-pop-center{left:50%;translate:-50% 0}
 .life-pop.life-pop-left{left:-10px}
@@ -345,18 +293,15 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
 .life-pop-cta{font-family:var(--plex);font-size:10.5px;color:#ff9a9d;white-space:nowrap}
 .life-pop-arrow{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:#15181c}
 .life-pop-left .life-pop-arrow{left:40px;transform:rotate(45deg)}
-.life-pop-right .life-pop-arrow{left:auto;right:40px;transform:rotate(45deg)}
+.life-pop-right .life-pop-arrow{left:auto;right:40px;transform:rotate(45deg)}/* click-to-zoom overlay */
 
-/* click-to-zoom overlay */
 .life-zoom{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center}
 .life-zoom-art{width:230px}
-.life-zoom-art .life-art{filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.life-zoom-art .life-art{filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}/* shared back link on sub-pages */
 
-/* shared back link on sub-pages */
 .life-back{position:fixed;top:76px;left:18px;z-index:90;font-family:var(--plex);font-size:11px;letter-spacing:.06em;color:#15181c;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(21,24,28,.12);border-radius:100px;padding:8px 14px;text-decoration:none;transition:.2s}
-.life-back:hover{background:#15181c;color:#f3f4f1}
+.life-back:hover{background:#15181c;color:#f3f4f1}/* ---- Photography (Instagram-style) ---- */
 
-/* ---- Photography (Instagram-style) ---- */
 .ig{max-width:940px;margin:0 auto;padding:112px 20px 80px}
 .ig-head{display:flex;gap:34px;align-items:center;padding:0 8px 30px;border-bottom:1px solid #dcdfd9}
 .ig-avatar{position:relative;width:118px;height:118px;flex:none;border-radius:50%;background:linear-gradient(135deg,#d92b35,#ff9a9d);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -391,25 +336,24 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
 .ig-lb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .ig-lb-cell{aspect-ratio:1;border-radius:3px;overflow:hidden}
 .ig-lb-cell img{width:100%;height:100%;object-fit:cover;display:block}
-.ig-lb-note{font-size:12px;color:#8b929c;margin-top:14px}
+.ig-lb-note{font-size:12px;color:#8b929c;margin-top:14px}/* ---- Watch story ---- */
 
-/* ---- Watch story ---- */
 .ws{min-height:100vh;background:radial-gradient(120% 90% at 50% 32%,#1a1c20 0%,#0c0d10 55%,#040405 100%)}
 .ws-inner{max-width:640px;margin:0 auto;padding:110px 20px 70px;text-align:center}
 .ws-brand .ws-eyebrow{font-family:var(--plex);font-size:11px;letter-spacing:.26em;color:#c9ccce;font-weight:600}
 .ws-brand h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4vw,40px);color:#f2f3f4;margin:8px 0 6px}
 .ws-brand p{font-size:14px;color:#9aa0a6}
 .ws-watch-wrap{display:flex;justify-content:center;margin:22px 0 8px}
-.ws-watch{width:min(360px,86vw);height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}
-/* dial lettering */
+.ws-watch{width:min(360px,86vw);height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}/* dial lettering */
+
 .ws-tachy-word{font-family:var(--plex);font-size:9px;letter-spacing:.34em;fill:#dcddd8;font-weight:600}
 .ws-tachy-num{font-family:var(--plex);font-size:6px;fill:#c9cac4}
 .ws-sub-num{font-family:var(--plex);font-size:5.6px;fill:#3a3833;font-weight:600}
 .ws-omega-sym{font-family:var(--serif);font-size:15px;fill:#f0efe8;font-weight:700}
 .ws-omega-word{font-family:var(--plex);font-size:9px;letter-spacing:.42em;fill:#f0efe8;font-weight:700}
 .ws-speed{font-family:var(--serif);font-style:italic;font-size:11px;fill:#eceae2}
-.ws-prof{font-family:var(--plex);font-size:6px;letter-spacing:.34em;fill:#d7d5cd}
-/* story */
+.ws-prof{font-family:var(--plex);font-size:6px;letter-spacing:.34em;fill:#d7d5cd}/* story */
+
 .ws-story{margin-top:18px}
 .ws-year-big{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,44px);color:#f2f3f4;line-height:1}
 .ws-line1{font-family:var(--plex);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#9aa0a6;margin-top:6px}
@@ -419,16 +363,14 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
 .ws-dot:hover{border-color:rgba(200,205,210,.55);color:#e2e4e6}
 .ws-dot.on{background:#e2e4e6;border-color:#e2e4e6;color:#111}
 .ws-pause{background:none;border:none;cursor:pointer;font-family:var(--plex);font-size:11px;color:#7f858b;text-decoration:underline;padding:6px}
-.ws-pause:hover{color:#c9ccce}
-
-/* Reading-time progress: fills over the entry's auto-advance window and
+.ws-pause:hover{color:#c9ccce}/* Reading-time progress: fills over the entry's auto-advance window and
    freezes in place (not resets) while paused or hovered, via animation-
    play-state — restarts only when the entry itself (the `key`) changes. */
+
 .ws-progress-track{width:100%;max-width:220px;height:2px;margin:22px auto 0;background:rgba(200,205,210,.16);border-radius:2px;overflow:hidden}
 .ws-progress-fill{height:100%;width:0%;background:#9aa0a6;animation-name:ws-fill;animation-timing-function:linear;animation-fill-mode:forwards}
-@keyframes ws-fill{from{width:0%}to{width:100%}}
+@keyframes ws-fill{from{width:0%}to{width:100%}}/* ---- Card game ---- */
 
-/* ---- Card game ---- */
 .cg{min-height:100vh;background:radial-gradient(120% 90% at 50% 0%,#1a1f28,#0c0f15);color:#dfe6f2}
 .cg-hud{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:660px;margin:0 auto;padding:100px 20px 14px;flex-wrap:wrap}
 .cg-eyebrow{font-family:var(--plex);font-size:10px;letter-spacing:.24em;color:#f0524f}
@@ -461,10 +403,10 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
 .cg-card.live{cursor:grab}
 .cg-card.live:active{cursor:grabbing}
 .cg-card.flying{pointer-events:none;left:0;top:0;transform-origin:center}
-.cg-card-art{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
-/* Idle bob on the resting card — reads as "held and ready", stops the
+.cg-card-art{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}/* Idle bob on the resting card — reads as "held and ready", stops the
    instant it's actually being dragged (a bob mid-drag would fight the
    pointer-tracked transform and feel jittery). */
+
 .cg-card.live:not(.dragging) .cg-card-art{animation:cg-bob 2.2s ease-in-out infinite}
 @keyframes cg-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
 @media(prefers-reduced-motion:reduce){.cg-card.live .cg-card-art{animation:none}}
@@ -480,9 +422,8 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
 .cg-over-l{font-size:13px;color:#8b96ab;margin-bottom:22px}
 .cg-over-btn{font-family:var(--plex);font-size:13px;font-weight:700;background:#d92b35;color:#fff;border:none;border-radius:100px;padding:12px 26px;cursor:pointer;transition:.2s}
 .cg-over-btn:hover{background:#ff6b6e}
-.cg-over-back{display:block;margin-top:16px;font-family:var(--plex);font-size:11px;color:#8b96ab;text-decoration:underline}
+.cg-over-back{display:block;margin-top:16px;font-family:var(--plex);font-size:11px;color:#8b96ab;text-decoration:underline}/* ---- Life responsive: stack the table on small screens ---- */
 
-/* ---- Life responsive: stack the table on small screens ---- */
 @media(max-width:760px){
  .life-table{position:static;height:auto;display:flex;flex-direction:column;align-items:center;gap:34px;padding:34px 0 20px}
  .life-surface{display:none}
@@ -491,22 +432,16 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
  .life-pop{position:fixed;left:16px;right:16px;bottom:16px;top:auto;width:auto;transform:none!important;translate:none!important}
  .life-pop-arrow{display:none}
  .ig-head{flex-direction:column;text-align:center;gap:18px}
- .ig-stats{justify-content:center}
- /* Tighten so all 6 watch-story dots fit one row instead of orphaning the last */
+ .ig-stats{justify-content:center}/* Tighten so all 6 watch-story dots fit one row instead of orphaning the last */
+ 
  .ws-dots{gap:5px}
- .ws-dot{padding:5px 8px;font-size:9.5px}
-}
+ .ws-dot{padding:5px 8px;font-size:9.5px}}
 @media(prefers-reduced-motion:reduce){
  .life-obj{animation:none}
  .ws-watch g{transition:none!important}
- .ws-progress-fill{animation:none;width:100%}
-}
-
-/* ---- dark mode (Paper) ----
+ .ws-progress-fill{animation:none;width:100%}}/* ---- dark mode (Paper) ----
    Keyed off data-theme (see global.css), not prefers-color-scheme, so the
    PillNav toggle overrides the OS default. */
+
 :root[data-theme="dark"] .ts-dots button{background:var(--vline,#dcdfd9)}
-@media(max-width:1100px){
-  :root[data-theme="dark"] .mv-rail{background:rgba(28,30,34,.92)}
-}
 .pill a.brand{text-decoration:none;color:inherit}

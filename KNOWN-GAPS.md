@@ -35,9 +35,10 @@ RESOLVED 2026-07-17 (Reginald's direct edits + follow-up sync):
 - [ ] Downloadable CV PDF: upload the final one, then point `src/data/cv.json` → `pdf` at it
   (currently the older Drive link in `identity.json`).
 - [ ] Website one-liners in `cv.json` are drafts (`draft: true`): rewrite in your own words.
+- [ ] Margin notes (`notes` in `cv.json`, shown during guided reading) are drafts from the PDF.
 - [ ] Market City: hidden (`hidden: true`) until its entry is written.
 - [ ] Registudio appears twice (Experience, and Leadership & Entrepreneurship), mirroring the PDF.
-- [ ] The CV is the source of truth, but Tech/Finance/Paper data still differs from it (e.g.
+- [ ] The CV is the source of truth, but Tech/Finance data still differs from it (e.g.
   Alibaba Cloud is in `experience.json` but not on the CV; Registudio is on the CV but not in
   `experience.json`).
 

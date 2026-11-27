@@ -4,8 +4,8 @@ import { trackEvent } from '../lib/analytics';
 
 const ModeContext = createContext(null);
 
-const PATH_TO_MODE = { '/': 'cv', '/paper': 'paper', '/tech': 'tech', '/finance': 'finance', '/life': 'life' };
-const MODE_TO_PATH = { cv: '/', paper: '/paper', tech: '/tech', finance: '/finance', life: '/life' };
+const PATH_TO_MODE = { '/': 'cv', '/tech': 'tech', '/finance': 'finance', '/life': 'life' };
+const MODE_TO_PATH = { cv: '/', tech: '/tech', finance: '/finance', life: '/life' };
 
 const THEME_KEY = 'theme';
 
@@ -19,12 +19,12 @@ export function ModeProvider({ children }) {
   const navigate = useNavigate();
   // /life and its sub-pages (/life/photography, /life/watch, /life/cards) all
   // resolve to the 'life' lens so the nav tab stays active and chrome consistent.
-  // '/' is the CV (the home page); Paper stays at /paper, off the nav.
+  // '/' is the CV (the home page).
   const mode = location.pathname.startsWith('/life')
     ? 'life'
     : PATH_TO_MODE[location.pathname] || 'cv';
 
-  const [seenModes, setSeenModes] = useState(() => new Set(['cv', 'paper']));
+  const [seenModes, setSeenModes] = useState(() => new Set(['cv']));
   const [toastMsg, setToastMsg] = useState('');
   const [flashedMode, setFlashedMode] = useState(null);
   // The head script in index.html already set this attribute before mount

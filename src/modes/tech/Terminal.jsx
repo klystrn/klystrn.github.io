@@ -89,7 +89,7 @@ export default function Terminal({ openFile, expandDirs }) {
       history: () => (hist.length ? hist.join('  ·  ') : '(empty)'),
       mode: () => {
         const m = (args[0] || '').toLowerCase();
-        if (['cv', 'paper', 'tech', 'finance'].includes(m)) {
+        if (['cv', 'tech', 'finance'].includes(m)) {
           flashTab(m);
           setTimeout(() => setMode(m), 300);
           return `switching to ${m} mode…`;

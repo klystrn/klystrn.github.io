@@ -57,32 +57,6 @@ test.describe('watch mode', () => {
   });
 });
 
-test.describe('skills constellation', () => {
-  test('keyboard focus + arrow keys move the highlight cursor', async ({ page }) => {
-    await page.goto('/paper');
-    await page.locator('#skills').scrollIntoViewIfNeeded();
-    // Scroll through the pinned zoom range until the graph reports itself
-    // settled — it only becomes a Tab stop (tabindex="0") and only accepts
-    // arrow keys once the zoom has fully finished.
-    const graph = page.locator('#constel');
-    for (let i = 0; i < 60; i++) {
-      if ((await graph.getAttribute('tabindex')) === '0') break;
-      await page.mouse.wheel(0, 250);
-      await page.waitForTimeout(60);
-    }
-    await expect(graph).toHaveAttribute('tabindex', '0');
-    await page.locator('#constel').focus();
-    await expect(page.locator('#constel')).toBeFocused();
-    const before = await page.locator('.sk-caption').textContent();
-    // Wait for the caption to change rather than a fixed delay: CI runners are
-    // slower than a laptop, and a key press can land before focus handlers settle.
-    await expect.poll(async () => {
-      await page.keyboard.press('ArrowRight');
-      return page.locator('.sk-caption').textContent();
-    }, { timeout: 5000, intervals: [150, 300, 600] }).not.toBe(before);
-  });
-});
-
 test.describe('nav tooltips', () => {
   test('hovering a mode button reveals its explanation', async ({ page }) => {
     await page.goto('/');
@@ -104,15 +78,12 @@ test.describe('deep links', () => {
     await expect(page.locator('.det-sym')).toHaveText('$TCS');
   });
 
-  test('Paper opens a project modal from ?project= (old home-page links redirect to /paper)', async ({ page }) => {
+  test('old Paper links land on their new homes', async ({ page }) => {
     await page.goto('/?project=ATW');
-    await expect(page).toHaveURL(/\/paper\?project=ATW$/);
-    await expect(page.locator('.pj-modal.open h3')).toHaveText('Automated Trading Workflow');
-  });
-
-  test('Paper opens an experience modal from ?xp=', async ({ page }) => {
-    await page.goto('/paper?xp=jpmc');
-    await expect(page.locator('.pj-modal.open h3')).toContainText('J.P. Morgan');
+    await expect(page).toHaveURL(/\/finance\?sym=ATW$/);
+    await page.goto('/?xp=jpmc');
+    await expect(page).toHaveURL(/\/\?open=jpm$/);
+    await expect(page.locator('.cv-panel h2')).toHaveText('J.P. Morgan');
   });
 });
 
