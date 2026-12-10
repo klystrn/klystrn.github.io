@@ -8,6 +8,7 @@ Personal portfolio: one canonical dataset, three renderers.
 - **Finance** (`/finance`) — dark brokerage terminal with watchlist + charts
 - **Life** (`/life`) — a photorealistic room render with interactive hotspots (photography,
   card-throwing minigame, watch story)
+- **Playground** (`/playground`) — optional Material & Light Bench (see below)
 
 ## Architecture
 
@@ -41,6 +42,21 @@ final art). Chapter and side-story deep links: `/story/chapter/<slug>`, `/story/
 redirect there. The only external dependency of Story mode is image/video generation for the
 art; every caption, button, frame, easter egg and scroll effect is code in `src/modes/story/`.
 Photos featured on the site are kept in `media/story/` (see its README).
+
+### Playground (`/playground`)
+
+The Material & Light Bench: an optional design lab, linked from the nav ("Lab", desktop/tablet)
+and a small card near the end of `/paper`. It never replaces a landing page and stays out of Story.
+
+- Code: `src/modes/playground/` (`Playground.jsx` page, `render.js` Canvas 2D renderer,
+  `viewState.js` view state + reducer, `manifest.js` objects/presets/asset slots, `Poster.jsx`
+  static fallback). Copy: `src/data/playground.json`; card copy: `headers.json` → `playground`.
+- All four objects are drawn in code, so the route works with no asset files. Generated assets plug
+  into `manifest.js`: put transparent PNG cutouts under `public/playground/objects/` and set
+  `photo.src`; put the paper-stack clip and poster under `public/playground/clips/` and set
+  `PRESETS['paper-desk'].clip`. Photos load only when picked; the clip only on "Play". A photo that
+  fails to load falls back to the drawn object.
+- Tests: `tests/playground.spec.js`.
 
 ## Develop
 

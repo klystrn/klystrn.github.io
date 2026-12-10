@@ -510,3 +510,22 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
   :root[data-theme="dark"] .mv-rail{background:rgba(28,30,34,.92)}
 }
 .pill a.brand{text-decoration:none;color:inherit}
+
+/* --- Paper: Playground preview card (links to /playground) --- */
+.mv .pg-card-sec{max-width:1060px;margin:0 auto;padding:0 28px 70px}
+.mv .pg-card{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--vline);border-radius:18px;padding:16px 26px 16px 16px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.mv .pg-card:hover{border-color:var(--ultra);transform:translateY(-2px);box-shadow:0 14px 34px rgba(21,24,28,.07)}
+.mv .pg-card:focus-visible{outline:2px solid var(--ultra);outline-offset:3px}
+.mv .pg-card-art{display:block;width:100%;height:auto;border-radius:11px}
+.mv .pg-card-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mv .pg-card-eyebrow{font-family:var(--plex);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ultra)}
+.mv .pg-card-title{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.15}
+.mv .pg-card-blurb{color:var(--sub);font-size:14px;max-width:520px}
+.mv .pg-card .more{align-self:flex-start;font-family:var(--plex);font-size:10.5px;font-weight:600;color:var(--ultra);border:1px solid var(--ultra);border-radius:100px;padding:6px 14px;margin-top:4px;transition:.22s}
+.mv .pg-card:hover .more{background:var(--ultra);color:#fff}
+@media(max-width:600px){.mv .pg-card-sec{padding:0 16px 56px}.mv .pg-card{grid-template-columns:1fr;gap:14px;padding:14px 14px 18px}.mv .pg-card-txt{padding:0 4px}}
+
+/* --- Nav: the optional Lab tab --- */
+/* Phones have no room for a sixth pill item beside Paper's theme toggle, so the
+   tab only shows there while you're on the Playground; the Paper card links in. */
+@media(max-width:600px){.tab-btn.lab-btn:not(.on){display:none}}

@@ -6,6 +6,7 @@
   "skills":       { "eyebrow": "05 · Skills",       "paper": "My skills mapped out.",       "paperSub": null },
   "awards":       { "eyebrow": "06 · Awards",  "certsEyebrow": "Certificates" },
   "testimonials": { "eyebrow": "07 · Testimonials", "paper": "Take their word for it.",   "paperSub": null },
+  "playground":   { "eyebrow": "Playground", "title": "Material & Light Bench", "blurb": "A small design lab: one object, three art directions. Drag the light across paper, glass, brushed metal and chrome.", "cta": "Open the bench →" },
   "finance": {
     "watchlist": "Watchlist · Projects",
     "holdings": "Institutional Holdings · Experience",

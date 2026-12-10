@@ -1,0 +1,70 @@
+{
+  "eyebrow": "Playground · Material & Light Bench",
+  "title": "One object, three art directions.",
+  "lede": "Pick an object and a preset, then drag the light across the stage. Matte paper spreads the light; glass, brushed metal and chrome catch it.",
+  "hint": "Drag across the stage to move the light",
+  "objects": {
+    "paper": {
+      "label": "Folded paper",
+      "texture": "Paper fibre",
+      "response": "Matte: light spreads evenly across each fold, with no hotspot. Turn a fold away and it goes grey, not black."
+    },
+    "glass": {
+      "label": "Frosted glass disc",
+      "texture": "Frost",
+      "response": "Translucent: a soft glow passes through and the rim catches a sharp line of light. More frost widens the highlight."
+    },
+    "metal": {
+      "label": "Brushed metal tile",
+      "texture": "Brushing",
+      "response": "Anisotropic: the brushing stretches the highlight into a band that sweeps across the tile with the light."
+    },
+    "knot": {
+      "label": "Chrome knot",
+      "texture": "Surface wear",
+      "response": "Mirror: every curve reflects the preset's surroundings, so the highlights jump as the light moves."
+    }
+  },
+  "presets": {
+    "paper-desk": { "label": "Paper Desk", "blurb": "Warm ivory, paper grain, soft side light." },
+    "signal-lab": { "label": "Signal Lab", "blurb": "Charcoal, cool light, a restrained grid." },
+    "market-black": { "label": "Market Black", "blurb": "Near-black, muted metal, a narrow edge of light." }
+  },
+  "controls": {
+    "object": "Object",
+    "preset": "Preset",
+    "light": "Light",
+    "lightPosition": "Light position",
+    "texture": "Texture",
+    "framing": "Framing",
+    "source": "Source",
+    "reset": "Reset",
+    "changed": "changed",
+    "left": "Left",
+    "center": "Front",
+    "right": "Right",
+    "editorial": "Editorial",
+    "tight": "Tight crop",
+    "drawn": "Drawn in code",
+    "photo": "Photo cutout"
+  },
+  "readout": {
+    "light": "Light",
+    "texture": "Texture",
+    "fromLeft": "from the left",
+    "fromFront": "from the front",
+    "fromRight": "from the right",
+    "figure": "Fig."
+  },
+  "photoCaveat": "A photo is a flat cutout, so it is composited here, not relit: the shadow and glaze follow the light; the object's own shading does not.",
+  "clip": { "play": "Play the paper-stack demo", "close": "Close the demo" },
+  "notes": {
+    "title": "How it's made",
+    "items": [
+      "Each object is drawn with the browser's Canvas 2D from simple geometry: folded panels, a disc, a slab and a tube. Because the shapes are known, moving the light really relights them; nothing is a pre-baked image.",
+      "Each preset changes the light colour and hardness, the surroundings the chrome reflects, and the surface underneath. The objects themselves stay the same.",
+      "No graphics library, no autoplay, and nothing is loaded until you pick it."
+    ]
+  },
+  "back": "Back to the work"
+}

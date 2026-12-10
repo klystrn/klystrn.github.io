@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { identity, experience, timeline, awards, certs, headers } from '../../lib/data';
 import { FLAGSHIP, SUPPLEMENTARY, bySym } from '../../lib/projects';
 import { useMode } from '../../chrome/ModeContext';
@@ -8,6 +8,7 @@ import { trackEvent } from '../../lib/analytics';
 import Constellation from './Constellation';
 import Modal from './Modal';
 import { ProgressBar, SectionRail, TestimonialsCarousel, RotatingHero } from './Furniture';
+import Poster from '../playground/Poster';
 
 function Stat({ n, label }) {
   const ref = useCountUp(n);
@@ -346,6 +347,19 @@ export default function Paper() {
           </div>
         </section>
       )}
+
+      {/* Optional side stop, after the work: a small card, not a section of its own on the rail. */}
+      <section className="pg-card-sec" aria-label={headers.playground.title}>
+        <Link className="pg-card reveal" to="/playground">
+          <Poster className="pg-card-art" />
+          <span className="pg-card-txt">
+            <span className="pg-card-eyebrow">{headers.playground.eyebrow}</span>
+            <span className="pg-card-title">{headers.playground.title}</span>
+            <span className="pg-card-blurb">{headers.playground.blurb}</span>
+            <span className="more">{headers.playground.cta}</span>
+          </span>
+        </Link>
+      </section>
 
       <section className="contact" id="contact">
         <div className="icon-btns">
