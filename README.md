@@ -8,6 +8,7 @@ Personal portfolio: one canonical dataset, three renderers.
 - **Finance** (`/finance`) — dark brokerage terminal with watchlist + charts
 - **Life** (`/life`) — a photorealistic room render with interactive hotspots (photography,
   card-throwing minigame, watch story)
+- **Playground** (`/playground`) — optional Material & Light Bench (see below)
 
 ## Architecture
 
@@ -41,6 +42,41 @@ final art). Chapter and side-story deep links: `/story/chapter/<slug>`, `/story/
 redirect there. The only external dependency of Story mode is image/video generation for the
 art; every caption, button, frame, easter egg and scroll effect is code in `src/modes/story/`.
 Photos featured on the site are kept in `media/story/` (see its README).
+
+### Playground (`/playground`)
+
+The Material & Light Bench: an optional design lab, linked from the nav ("Lab", desktop/tablet)
+and a small card near the end of `/paper`. It never replaces a landing page and stays out of Story.
+
+- Code: `src/modes/playground/` (`Playground.jsx` page, `render.js` Canvas 2D renderer,
+  `viewState.js` view state + reducer, `manifest.js` objects/presets/asset slots, `Poster.jsx`
+  static fallback). Copy: `src/data/playground.json`; card copy: `headers.json` → `playground`.
+- All four objects are drawn in code, so the route works with no asset files. Generated assets plug
+  into `manifest.js`: put transparent PNG cutouts under `public/playground/objects/` and set
+  `photo.src`; put the paper-stack clip and poster under `public/playground/clips/` and set
+  `PRESETS['paper-desk'].clip`. Photos load only when picked; the clip only on "Play". A photo that
+  fails to load falls back to the drawn object.
+- Tests: `tests/playground.spec.js`.
+
+### Project transitions (`npm run reels`)
+
+Every flagship project (`"flag": true` in `projects.json`) has a 6-second transition video, rendered
+from its own data (title, sector, years, role, status, skills, milestones), nothing typed in by hand.
+Paper's project modal shows the poster with a "Play project transition" button; the video is fetched
+only on click, and opens paused under reduced motion.
+
+| File | Use |
+| --- | --- |
+| `public/reels/<id>.mp4` | 1920×1080 H.264: decks, LinkedIn, email, anywhere. Live at `reginaldtan.com/reels/<id>.mp4` |
+| `public/reels/<id>.webm` | VP9 copy the site prefers (smaller) |
+| `public/reels/<id>-poster.jpg` | final frame, for thumbnails |
+| `media/reels/<id>-4x5.mp4` (+ poster) | 1080×1350 portrait cut for social feeds (kept in the repo, not deployed) |
+
+Template: `scripts/reels/reel.html` (every frame is a pure function of time); renderer:
+`scripts/reels/render.mjs` (headless Chromium + ffmpeg, which must be on `PATH`; about 35 s per
+project). Add or edit a flagship project, then run `npm run reels` and commit the output.
+`tests/reels.spec.js` fails if any flagship has no video, or one rendered from older data.
+`ONLY=atw npm run reels` re-renders one project.
 
 ## Develop
 

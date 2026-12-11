@@ -67,6 +67,7 @@ const MODE_TIPS = {
   finance: 'The same career as a stock ticket — $RTAN.',
 };
 const LIFE_TIP = 'Off the clock — an interactive room, a watch, two games.';
+const LAB_TIP = 'Playground — one object, three art directions. Drag the light.';
 
 // Tech and Finance are permanently dark by design, and Life paints its own
 // fixed-dark stage (literal colours matching the photorealistic render, not
@@ -108,17 +109,21 @@ export default function PillNav() {
   const { mode, setMode, flashedMode, theme, toggleTheme } = useMode();
   const { shownId, touchHandlers, guardClick } = useTouchTip();
   const life = mode === 'life';
-  const proMode = life ? null : mode;
+  // The Playground is an optional side stop: like Life, it sits outside the
+  // Professional lenses, so their sub-tabs fold away while you're there.
+  const lab = mode === 'playground';
+  const away = life || lab;
+  const proMode = away ? null : mode;
   const showThemeToggle = mode === 'paper';
 
   return (
     <nav className="nav-wrap" aria-label="Primary">
       <div className="pill">
         <Link className="brand" to="/" title="Back to the story" aria-label="Reginald Tan — back to the story">R.</Link>
-        <button className={`tab-btn ${life ? '' : 'on'}`} onClick={() => setMode('paper')}>
+        <button className={`tab-btn ${away ? '' : 'on'}`} onClick={() => setMode('paper')}>
           Professional
         </button>
-        <div className={`modes ${life ? 'hidden' : ''}`}>
+        <div className={`modes ${away ? 'hidden' : ''}`}>
           {['paper', 'tech', 'finance'].map((m) => (
             <button
               key={m}
@@ -141,6 +146,15 @@ export default function PillNav() {
         >
           Life
           <NavTip id="nav-tip-life" show={shownId === 'life'}>{LIFE_TIP}</NavTip>
+        </button>
+        <button
+          className={`tab-btn lab-btn ${lab ? 'on' : ''}`}
+          onClick={guardClick(() => setMode('playground'))}
+          aria-describedby="nav-tip-lab"
+          {...touchHandlers('lab')}
+        >
+          Lab
+          <NavTip id="nav-tip-lab" show={shownId === 'lab'}>{LAB_TIP}</NavTip>
         </button>
       </div>
       {showThemeToggle && <ThemeToggle theme={theme} toggleTheme={toggleTheme} />}

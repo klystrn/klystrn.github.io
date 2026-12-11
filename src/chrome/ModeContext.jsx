@@ -4,8 +4,8 @@ import { trackEvent } from '../lib/analytics';
 
 const ModeContext = createContext(null);
 
-const PATH_TO_MODE = { '/': 'story', '/paper': 'paper', '/tech': 'tech', '/finance': 'finance', '/life': 'life' };
-const MODE_TO_PATH = { paper: '/paper', tech: '/tech', finance: '/finance', life: '/life', story: '/' };
+const PATH_TO_MODE = { '/': 'story', '/paper': 'paper', '/tech': 'tech', '/finance': 'finance', '/life': 'life', '/playground': 'playground' };
+const MODE_TO_PATH = { paper: '/paper', tech: '/tech', finance: '/finance', life: '/life', story: '/', playground: '/playground' };
 
 const THEME_KEY = 'theme';
 
