@@ -9,6 +9,7 @@ import Constellation from './Constellation';
 import Modal from './Modal';
 import { ProgressBar, SectionRail, TestimonialsCarousel, RotatingHero } from './Furniture';
 import Poster from '../playground/Poster';
+import reels from '../../data/reels.json';
 
 function Stat({ n, label }) {
   const ref = useCountUp(n);
@@ -78,6 +79,8 @@ export default function Paper() {
       skills: p.skills,
       stats: p.stats,
       private: p.private,
+      reel: reels[p.sym],
+      reelLabel: headers.reel.play,
     });
     if (p.sym) setSearchParams({ project: p.sym }, { replace: true });
   };

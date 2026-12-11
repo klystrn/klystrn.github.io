@@ -529,3 +529,14 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
 /* Phones have no room for a sixth pill item beside Paper's theme toggle, so the
    tab only shows there while you're on the Playground; the Paper card links in. */
 @media(max-width:600px){.tab-btn.lab-btn:not(.on){display:none}}
+
+/* --- Paper: project transition video in the project modal --- */
+.pj-modal .pj-reel{display:block;position:relative;width:calc(100% + 68px);margin:-34px -34px 22px;aspect-ratio:16/9;background:#f3f4f1;border-radius:18px 18px 0 0;overflow:hidden;border:0;padding:0}
+.pj-modal .pj-reel video,.pj-modal .pj-reel img{display:block;width:100%;height:100%;object-fit:cover}
+.pj-modal .pj-reel-play{cursor:pointer}
+.pj-modal .pj-reel-label{position:absolute;left:14px;bottom:14px;display:inline-flex;gap:8px;align-items:center;font-family:var(--plex);font-size:11.5px;font-weight:600;color:#fff;background:#15181c;border-radius:100px;padding:8px 14px;transition:background .2s}
+.pj-modal .pj-reel-play:hover .pj-reel-label{background:#d92b35}
+.pj-modal .pj-reel-play:focus-visible{outline:2px solid #d92b35;outline-offset:-4px}
+.pj-modal .close{z-index:2}
+.pj-modal .box:has(.pj-reel) .close{color:#15181c;background:rgba(243,244,241,.9);border-radius:50%;width:32px;height:32px;top:10px;right:10px}
+@media(max-width:600px){.pj-modal .pj-reel{width:calc(100% + 40px);margin:-26px -20px 18px}}

@@ -1,0 +1,157 @@
+<!doctype html>
+<!--
+  Project transition template. Not part of the site build: render.mjs opens
+  this page in headless Chromium, calls setup(project, format) once, then
+  render(t) for every frame and screenshots it. Every style is a pure function
+  of t (no CSS animation, no timers), so frames are exact and repeatable.
+  Look: the Paper lens — ivory sheet, ink type, one crimson accent.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Newsreader;src:url(../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:Newsreader;font-style:italic;src:url(../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-standard-italic.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:Hanken;src:url(../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Plex;src:url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2) format('woff2');font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#15181c}
+#f{position:relative;width:100vw;height:100vh;overflow:hidden;--u:calc(100vw/1920)}
+.crimson,.sheet{position:absolute;inset:0}
+.crimson{background:#d92b35}
+.sheet{background:#f3f4f1;
+  background-image:linear-gradient(#dcdfd9 1px,transparent 1px),linear-gradient(90deg,#dcdfd9 1px,transparent 1px);
+  background-size:calc(var(--u)*64) calc(var(--u)*64);background-position:center}
+.sheet::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 70% at 35% 45%,rgba(243,244,241,.55),#f3f4f1 85%)}
+.ghost{position:absolute;right:calc(var(--u)*-30);bottom:calc(var(--u)*-90);font-family:Plex;font-weight:600;
+  font-size:calc(var(--u)*520);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:calc(var(--u)*2) rgba(21,24,28,.09);white-space:nowrap}
+.brand{position:absolute;top:calc(var(--u)*70);left:calc(var(--u)*110);font-family:Newsreader;font-style:italic;font-weight:700;font-size:calc(var(--u)*46);color:#d92b35}
+.idx{position:absolute;top:calc(var(--u)*86);right:calc(var(--u)*110);font-family:Plex;font-size:calc(var(--u)*20);letter-spacing:.2em;color:#8b929c}
+.body{position:absolute;left:calc(var(--u)*110);right:calc(var(--u)*110);top:50%;transform:translateY(-50%)}
+.eyebrow{font-family:Plex;font-size:calc(var(--u)*22);letter-spacing:.22em;text-transform:uppercase;color:#d92b35;margin-bottom:calc(var(--u)*30)}
+.title{font-family:Newsreader;font-weight:700;letter-spacing:-.025em;line-height:1.02;color:#15181c;max-width:calc(var(--u)*1450)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block}
+.rule{height:calc(var(--u)*5);background:#d92b35;margin:calc(var(--u)*40) 0 calc(var(--u)*30)}
+.role{font-family:Hanken;font-size:calc(var(--u)*30);color:#4c545e}
+.role b{color:#15181c;font-weight:600}
+.row{display:flex;gap:calc(var(--u)*70);margin-top:calc(var(--u)*46);align-items:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*12);max-width:calc(var(--u)*640)}
+.chip{font-family:Plex;font-size:calc(var(--u)*19);color:#d92b35;background:rgba(217,43,53,.08);border-radius:calc(var(--u)*7);padding:calc(var(--u)*8) calc(var(--u)*14)}
+.miles{display:flex;flex-direction:column;gap:calc(var(--u)*14);border-left:calc(var(--u)*2) solid #dcdfd9;padding-left:calc(var(--u)*30)}
+.mile{font-family:Hanken;font-size:calc(var(--u)*25);color:#15181c;display:flex;gap:calc(var(--u)*14);align-items:baseline}
+.mile::before{content:"◆";color:#d92b35;font-size:.5em;flex:none;transform:translateY(-.25em)}
+.sig{position:absolute;left:calc(var(--u)*110);bottom:calc(var(--u)*70);font-family:Plex;font-size:calc(var(--u)*19);letter-spacing:.16em;text-transform:uppercase;color:#8b929c}
+.sig b{font-family:Newsreader;font-style:italic;font-weight:600;letter-spacing:0;text-transform:none;font-size:1.3em;color:#d92b35}
+/* portrait (4:5, social feeds): bigger type, the two lower columns stacked */
+#f.portrait{--u:calc(100vw/1120)}
+.portrait .body{top:46%}
+.portrait .eyebrow{font-size:calc(var(--u)*30)}
+.portrait .role{font-size:calc(var(--u)*42)}
+.portrait .row{flex-direction:column;gap:calc(var(--u)*56)}
+.portrait .chips{max-width:none}
+.portrait .chip{font-size:calc(var(--u)*27);padding:calc(var(--u)*10) calc(var(--u)*18)}
+.portrait .mile{font-size:calc(var(--u)*36)}
+.portrait .sig{font-size:calc(var(--u)*24)}
+.portrait .brand{font-size:calc(var(--u)*58)}
+.portrait .idx{font-size:calc(var(--u)*24)}
+.portrait .ghost{font-size:calc(var(--u)*460);bottom:calc(var(--u)*-60)}
+</style>
+</head>
+<body>
+<div id="f">
+  <div class="crimson"></div>
+  <div class="sheet">
+    <div class="ghost"></div>
+    <div class="brand">R.</div>
+    <div class="idx"></div>
+    <div class="body">
+      <div class="eyebrow"></div>
+      <h1 class="title"></h1>
+      <div class="rule"></div>
+      <div class="role"></div>
+      <div class="row"><div class="chips"></div><div class="miles"></div></div>
+    </div>
+    <div class="sig"></div>
+  </div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const inOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let words = [], chips = [], miles = [];
+
+window.DURATION = 6;
+
+window.setup = async (p, format) => {
+  document.getElementById('f').classList.toggle('portrait', format === 'portrait');
+  $('.ghost').textContent = p.sym;
+  $('.idx').textContent = `${String(p.index).padStart(2, '0')} / PROJECT`;
+  $('.eyebrow').textContent = `${p.sector} · ${p.years}`;
+  $('.title').innerHTML = p.title.split(' ').map((w) => `<span class="w"><span>${esc(w)}</span></span>`).join(' ');
+  $('.role').innerHTML = `<b>${esc(p.role)}</b> · ${esc(p.status)}`;
+  $('.chips').innerHTML = p.skills.map((s) => `<span class="chip">${esc(s)}</span>`).join('');
+  $('.miles').innerHTML = p.miles.map((m) => `<div class="mile">${esc(m)}</div>`).join('');
+  $('.sig').innerHTML = `<b>${esc(p.name)}</b> · reginaldtan.com`;
+  await document.fonts.ready;
+  // Fit the title: start large, shrink until it sits in two lines at most.
+  const unit = document.getElementById('f').clientWidth / (format === 'portrait' ? 1120 : 1920);
+  const title = $('.title');
+  let size = format === 'portrait' ? 150 : 132;
+  title.style.fontSize = size * unit + 'px';
+  const lh = () => parseFloat(getComputedStyle(title).lineHeight);
+  while (title.scrollHeight > lh() * 2.2 && size > 60) { size -= 4; title.style.fontSize = size * unit + 'px'; }
+  words = [...document.querySelectorAll('.w>span')];
+  chips = [...document.querySelectorAll('.chip')];
+  miles = [...document.querySelectorAll('.mile')];
+};
+
+const set = (el, o, y = 0, x = 0) => {
+  el.style.opacity = o;
+  el.style.transform = `translate(${x}px,${y}px)`;
+};
+
+window.render = (t) => {
+  const W = innerWidth, H = innerHeight, unit = W / (document.getElementById('f').classList.contains('portrait') ? 1120 : 1920);
+  // 0 – 1.0 s: a crimson sheet sweeps in, the ivory sheet follows it and
+  // settles, leaving the crimson as a thin edge on the left.
+  const c = inOutCubic(seg(t, 0, 0.55));
+  $('.crimson').style.transform = `translateX(${(c - 1) * 100}%)`;
+  const s = outExpo(seg(t, 0.32, 1.05));
+  const edge = 14 * unit;
+  $('.sheet').style.clipPath = `inset(0 0 0 ${edge + (1 - s) * (W - edge)}px)`;
+  // the backdrop keeps a slow drift for the whole clip
+  $('.ghost').style.transform = `translateX(${(1 - outCubic(seg(t, 0.4, 6))) * 120 * unit}px)`;
+  set($('.brand'), outCubic(seg(t, 0.8, 1.3)));
+  set($('.idx'), outCubic(seg(t, 0.85, 1.35)));
+  const e = outCubic(seg(t, 0.85, 1.45));
+  set($('.eyebrow'), e, (1 - e) * 16 * unit);
+  // title: each word rises out of its own mask, staggered
+  words.forEach((w, i) => {
+    const k = outExpo(seg(t, 1.0 + i * 0.07, 1.75 + i * 0.07));
+    w.style.transform = `translateY(${(1 - k) * 105}%)`;
+  });
+  const r = outExpo(seg(t, 1.7, 2.5));
+  $('.rule').style.width = `${r * 180 * unit}px`;
+  const ro = outCubic(seg(t, 2.0, 2.6));
+  set($('.role'), ro, (1 - ro) * 14 * unit);
+  chips.forEach((el, i) => {
+    const k = outCubic(seg(t, 2.5 + i * 0.12, 3.0 + i * 0.12));
+    set(el, k, (1 - k) * 12 * unit);
+  });
+  const ml = outCubic(seg(t, 2.8, 3.3));
+  $('.miles').style.borderColor = `rgba(220,223,217,${ml})`;
+  miles.forEach((el, i) => {
+    const k = outCubic(seg(t, 3.0 + i * 0.22, 3.55 + i * 0.22));
+    set(el, k, 0, (1 - k) * -18 * unit);
+  });
+  set($('.sig'), outCubic(seg(t, 3.8, 4.4)));
+};
+</script>
+</body>
+</html>

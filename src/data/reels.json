@@ -1,0 +1,52 @@
+{
+  "ATHN": {
+    "id": "athn",
+    "duration": 6,
+    "mp4": "/reels/athn.mp4",
+    "webm": "/reels/athn.webm",
+    "poster": "/reels/athn-poster.jpg",
+    "social": "media/reels/athn-4x5.mp4",
+    "source": "050757f74f1d",
+    "version": 1
+  },
+  "ATW": {
+    "id": "atw",
+    "duration": 6,
+    "mp4": "/reels/atw.mp4",
+    "webm": "/reels/atw.webm",
+    "poster": "/reels/atw-poster.jpg",
+    "social": "media/reels/atw-4x5.mp4",
+    "source": "85112011fcd9",
+    "version": 1
+  },
+  "FRTS": {
+    "id": "frts",
+    "duration": 6,
+    "mp4": "/reels/frts.mp4",
+    "webm": "/reels/frts.webm",
+    "poster": "/reels/frts-poster.jpg",
+    "social": "media/reels/frts-4x5.mp4",
+    "source": "d19f7208e359",
+    "version": 1
+  },
+  "PNLP": {
+    "id": "pnlp",
+    "duration": 6,
+    "mp4": "/reels/pnlp.mp4",
+    "webm": "/reels/pnlp.webm",
+    "poster": "/reels/pnlp-poster.jpg",
+    "social": "media/reels/pnlp-4x5.mp4",
+    "source": "7d24a5e82de7",
+    "version": 1
+  },
+  "TCS": {
+    "id": "tcs",
+    "duration": 6,
+    "mp4": "/reels/tcs.mp4",
+    "webm": "/reels/tcs.webm",
+    "poster": "/reels/tcs-poster.jpg",
+    "social": "media/reels/tcs-4x5.mp4",
+    "source": "5ad031c0548d",
+    "version": 1
+  }
+}

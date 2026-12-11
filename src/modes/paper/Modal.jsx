@@ -1,8 +1,33 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion } from '../../lib/hooks';
+
+/* A project's transition video (scripts/reels/). Opt-in: the modal shows the
+   poster still and a play button; the video is only created, and fetched, on
+   click. With reduced motion it opens on the poster with controls instead of
+   playing straight away. */
+function ProjectReel({ reel, label }) {
+  const [playing, setPlaying] = useState(false);
+  if (playing) {
+    return (
+      <div className="pj-reel">
+        <video poster={reel.poster} controls muted playsInline autoPlay={!prefersReducedMotion()} preload="auto">
+          <source src={reel.webm} type="video/webm" />
+          <source src={reel.mp4} type="video/mp4" />
+        </video>
+      </div>
+    );
+  }
+  return (
+    <button type="button" className="pj-reel pj-reel-play" onClick={() => setPlaying(true)}>
+      <img src={reel.poster} alt="" loading="lazy" />
+      <span className="pj-reel-label"><span aria-hidden="true">▶</span> {label}</span>
+    </button>
+  );
+}
 
 /*
  * Shared detail modal (projects, experience, certificates).
- * `data`: { title, meta, body, skills, stats, private } or null when closed.
+ * `data`: { title, meta, body, skills, stats, private, reel?, reelLabel? } or null when closed.
  */
 export default function Modal({ data, onClose }) {
   const boxRef = useRef(null);
@@ -28,7 +53,7 @@ export default function Modal({ data, onClose }) {
       // Trap Tab inside the dialog's focusable elements so keyboard users
       // can't tab out into the page hiding behind the modal overlay.
       if (e.key === 'Tab' && boxRef.current) {
-        const items = boxRef.current.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+        const items = boxRef.current.querySelectorAll('button, a[href], video[controls], [tabindex]:not([tabindex="-1"])');
         if (!items.length) return;
         const first = items[0];
         const last = items[items.length - 1];
@@ -53,6 +78,7 @@ export default function Modal({ data, onClose }) {
       {data && (
         <div className="box" ref={boxRef}>
           <button className="close" aria-label="Close" ref={closeRef} onClick={onClose}>✕</button>
+          {data.reel && <ProjectReel key={data.title} reel={data.reel} label={data.reelLabel} />}
           <h3>{data.title}</h3>
           <div className="meta">{data.meta}</div>
           <p className="body">{data.body}</p>
