@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 import { ASSET, DESK, LIGHTING, MODELS, ROOM, SHELF, WALLS } from './config';
 
 /*
@@ -14,8 +16,12 @@ import { ASSET, DESK, LIGHTING, MODELS, ROOM, SHELF, WALLS } from './config';
 const H = ROOM.half;
 const lerp = (a, b, t) => a + (b - a) * t;
 
-function box(w, h, d, mat, x, y, z, parent) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+/* Real objects never have razor edges: a small bevel catches the light and
+   does more for realism than any texture. Walls and slabs stay square. */
+function box(w, h, d, mat, x, y, z, parent, round = true) {
+  const r = round ? Math.min(0.01, Math.min(w, h, d) * 0.3) : 0;
+  const geo = r > 0.0008 ? new RoundedBoxGeometry(w, h, d, 2, r) : new THREE.BoxGeometry(w, h, d);
+  const m = new THREE.Mesh(geo, mat);
   m.position.set(x, y, z);
   m.castShadow = true;
   m.receiveShadow = true;
@@ -24,6 +30,7 @@ function box(w, h, d, mat, x, y, z, parent) {
 }
 
 function tiledTexture(loader, id, repeat, srgb = true) {
+  if (!id) return null;
   const t = loader.load(ASSET.tex(id));
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(repeat[0], repeat[1]);
@@ -86,7 +93,7 @@ function tvTexture() {
 function buildArchitecture(root, tex, mats) {
   const { height: HT, wall: T, slab } = ROOM;
   // Floor slab (the cutaway plinth) and polished marble top.
-  box(2 * H + T, slab, 2 * H + T, mats.rim, T / 2, -slab / 2, -T / 2, root).castShadow = false;
+  box(2 * H + T, slab, 2 * H + T, mats.rim, T / 2, -slab / 2, -T / 2, root, false).castShadow = false;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(2 * H, 2 * H), mats.floor);
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = 0.002;
@@ -94,7 +101,7 @@ function buildArchitecture(root, tex, mats) {
   root.add(floor);
 
   // Back wall (z = -H), full width.
-  const back = box(2 * H + T, HT, T, mats.wall, T / 2, HT / 2, -H - T / 2, root);
+  const back = box(2 * H + T, HT, T, mats.wall, T / 2, HT / 2, -H - T / 2, root, false);
   back.castShadow = false;
   // Window wall (x = +H), built around the window opening.
   const win = { z0: -1.72, z1: -0.08, y0: 0.95, y1: 2.28 };
@@ -105,11 +112,34 @@ function buildArchitecture(root, tex, mats) {
     [win.z0, win.z1, win.y1, HT], // above the head
   ];
   for (const [za, zb, ya, yb] of segs) {
-    box(T, yb - ya, zb - za, mats.wall, H + T / 2, (ya + yb) / 2, (za + zb) / 2, root).castShadow = false;
+    box(T, yb - ya, zb - za, mats.wall, H + T / 2, (ya + yb) / 2, (za + zb) / 2, root, false);
   }
   // Light rim along the cut tops, as in the render.
-  box(2 * H + T, 0.02, T + 0.004, mats.rim, T / 2, HT + 0.01, -H - T / 2, root);
-  box(T + 0.004, 0.02, 2 * H, mats.rim, H + T / 2, HT + 0.01, 0, root);
+  box(2 * H + T, 0.02, T + 0.004, mats.rim, T / 2, HT + 0.01, -H - T / 2, root, false);
+  box(T + 0.004, 0.02, 2 * H, mats.rim, H + T / 2, HT + 0.01, 0, root, false);
+
+  // The other two walls and the ceiling are one-sided planes facing into the
+  // room: from outside (the dollhouse view) they are back-facing and culled,
+  // from inside (eye-level views) the room is closed, as a real room is. They
+  // still cast shadows, so daylight only enters through the window.
+  const shell = (w, h, x, y, z, rx, ry, mat) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    m.position.set(x, y, z);
+    m.rotation.set(rx, ry, 0);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    root.add(m);
+    return m;
+  };
+  shell(2 * H, HT, -H, HT / 2, 0, 0, Math.PI / 2, mats.shell);
+  shell(2 * H, HT, 0, HT / 2, H, 0, Math.PI, mats.shell);
+  shell(2 * H, 2 * H, 0, HT, 0, Math.PI / 2, 0, mats.ceiling);
+  box(0.015, 0.08, 2 * H, mats.trim, -H + 0.008, 0.04, 0, root);
+  box(2 * H, 0.08, 0.015, mats.trim, 0, 0.04, H - 0.008, root);
+
+  // Wool rug between the sofa and the TV.
+  const rug = box(2.1, 0.012, 2.0, mats.rug, 0.25, 0.006, 0.55, root);
+  rug.castShadow = false;
   // Skirting.
   box(2 * H, 0.08, 0.015, mats.trim, 0, 0.04, -H + 0.008, root);
   box(0.015, 0.08, 2 * H, mats.trim, H - 0.008, 0.04, 0, root);
@@ -130,7 +160,13 @@ function buildArchitecture(root, tex, mats) {
   plate.position.set(H + 0.3, fy - 0.12, fz);
   plate.rotation.y = -Math.PI / 2;
   root.add(plate);
-  return { plate, window: win };
+
+  // Glass: faint reflections over the city.
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), mats.windowGlass);
+  glass.position.set(H + 0.012, fy, fz);
+  glass.rotation.y = -Math.PI / 2;
+  root.add(glass);
+  return { plate, window: win, frame: { fz, fw, fh, fy } };
 }
 
 function buildShelf(root, mats) {
@@ -343,7 +379,7 @@ function fitModel(gltf, spec) {
     if (m.isMesh) {
       m.castShadow = true;
       m.receiveShadow = true;
-      if (m.material) m.material.envMapIntensity = 0.7;
+      if (m.material) m.material.envMapIntensity = 1;
     }
   });
   return wrap;
@@ -360,9 +396,15 @@ export function buildRoom(renderer, { onProgress, quality }) {
   const manager = new THREE.LoadingManager();
   const texLoader = new THREE.TextureLoader(manager);
   const tex = {
-    floor: tiledTexture(texLoader, 'marble', [3, 3]),
+    floor: tiledTexture(texLoader, 'marble', [2.2, 2.2]),
+    floorR: tiledTexture(texLoader, 'marble-r', [2.2, 2.2], false),
     wood: tiledTexture(texLoader, 'walnut', [2, 1]),
+    woodN: tiledTexture(texLoader, 'walnut-n', [2, 1], false),
+    woodR: tiledTexture(texLoader, 'walnut-r', [2, 1], false),
     plaster: tiledTexture(texLoader, 'plaster', [3, 2]),
+    plasterN: tiledTexture(texLoader, 'plaster-n', [3, 2], false),
+    rug: tiledTexture(texLoader, 'rug', [2.5, 2.4]),
+    rugN: tiledTexture(texLoader, 'rug-n', [2.5, 2.4], false),
     plates: {
       day: texLoader.load(ASSET.tex('window-day')),
       dusk: texLoader.load(ASSET.tex('window-dusk')),
@@ -372,13 +414,16 @@ export function buildRoom(renderer, { onProgress, quality }) {
   for (const t of Object.values(tex.plates)) t.colorSpace = THREE.SRGBColorSpace;
 
   const mats = {
-    floor: new THREE.MeshStandardMaterial({ map: tex.floor, roughness: 0.16, metalness: 0.05, envMapIntensity: 1.1 }),
-    wall: new THREE.MeshStandardMaterial({ map: tex.plaster, color: WALLS.warm.color, roughness: 0.92 }),
+    // Polished stone: a clear coat over a slightly rougher base, veins rougher still.
+    floor: new THREE.MeshPhysicalMaterial({ map: tex.floor, roughnessMap: tex.floorR, roughness: 1, clearcoat: 0.5, clearcoatRoughness: 0.08, envMapIntensity: 0.6 }),
+    wall: new THREE.MeshStandardMaterial({ map: tex.plaster, normalMap: tex.plasterN, normalScale: new THREE.Vector2(0.35, 0.35), color: WALLS.warm.color, roughness: 0.94 }),
+    rug: new THREE.MeshStandardMaterial({ map: tex.rug, normalMap: tex.rugN, normalScale: new THREE.Vector2(0.9, 0.9), roughness: 1 }),
+    windowGlass: new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.02, metalness: 0, transparent: true, opacity: 0.08, depthWrite: false }),
     rim: new THREE.MeshStandardMaterial({ color: '#bdbab4', roughness: 0.85 }),
     trim: new THREE.MeshStandardMaterial({ color: '#3a3330', roughness: 0.7 }),
     frame: new THREE.MeshStandardMaterial({ color: '#d9d6cf', roughness: 0.5 }),
-    wood: new THREE.MeshStandardMaterial({ map: tex.wood, roughness: 0.55 }),
-    darkWood: new THREE.MeshStandardMaterial({ map: tex.wood, color: '#6b5a4c', roughness: 0.6 }),
+    wood: new THREE.MeshPhysicalMaterial({ map: tex.wood, normalMap: tex.woodN, normalScale: new THREE.Vector2(0.4, 0.4), roughnessMap: tex.woodR, roughness: 1, clearcoat: 0.35, clearcoatRoughness: 0.25 }),
+    darkWood: new THREE.MeshPhysicalMaterial({ map: tex.wood, normalMap: tex.woodN, normalScale: new THREE.Vector2(0.4, 0.4), roughnessMap: tex.woodR, roughness: 1, color: '#6b5a4c', clearcoat: 0.25, clearcoatRoughness: 0.3 }),
     metal: new THREE.MeshStandardMaterial({ color: '#202225', roughness: 0.4, metalness: 0.7 }),
     steel: new THREE.MeshStandardMaterial({ color: '#c9ccd1', roughness: 0.25, metalness: 0.95 }),
     bezel: new THREE.MeshStandardMaterial({ color: '#111214', roughness: 0.45, metalness: 0.2 }),
@@ -393,6 +438,10 @@ export function buildRoom(renderer, { onProgress, quality }) {
     fan: new THREE.MeshBasicMaterial({ color: '#fff1d6', toneMapped: false }),
     lampShade: new THREE.MeshBasicMaterial({ color: '#ffe0a8', toneMapped: false }),
   };
+  // Shell walls share the wall finish; the ceiling is a flat matte white.
+  mats.shell = mats.wall.clone();
+  mats.shell.shadowSide = THREE.DoubleSide;
+  mats.ceiling = new THREE.MeshStandardMaterial({ color: '#e9e4dc', roughness: 0.95, shadowSide: THREE.DoubleSide });
 
   const root = new THREE.Group();
   scene.add(root);
@@ -404,34 +453,51 @@ export function buildRoom(renderer, { onProgress, quality }) {
   // Lights.
   const hemi = new THREE.HemisphereLight('#d9b9a8', '#2a2019', 0.4);
   scene.add(hemi);
+  // Soft daylight from the window opening itself.
+  RectAreaLightUniformsLib.init();
+  const { fz, fw, fh, fy } = arch.frame;
+  const windowLight = new THREE.RectAreaLight('#ffd2b0', 0, fw, fh);
+  windowLight.position.set(H - 0.02, fy, fz);
+  windowLight.lookAt(-H, fy, fz);
+  scene.add(windowLight);
   const sun = new THREE.DirectionalLight('#ff9e6e', 0.75);
   sun.position.set(H + 4, 4.2, -0.9);
   sun.target.position.set(-0.6, 0, 0.2);
   scene.add(sun, sun.target);
   if (quality.shadows) {
     sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 12 });
-    sun.shadow.bias = -0.0006;
+    sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.02;
+    sun.shadow.radius = 3;
   }
-  const point = (color, x, y, z, dist) => {
+  const point = (color, x, y, z, dist, shadow) => {
     const l = new THREE.PointLight(color, 0, dist, 2);
     l.position.set(x, y, z);
+    if (shadow && quality.shadows) {
+      l.castShadow = true;
+      l.shadow.mapSize.set(512, 512);
+      l.shadow.bias = -0.002;
+      l.shadow.normalBias = 0.03;
+      l.shadow.radius = 4;
+      l.shadow.camera.near = 0.05;
+    }
     scene.add(l);
     return l;
   };
   const practicals = {
-    hex: point('#ffc77a', -0.58, 1.9, -1.7, 4.2),
-    tri: point('#ffd59a', 1.4, 2.0, -1.7, 3.6),
-    floor: point('#ffcf8e', 1.55, 1.55, 1.6, 4.5),
+    hex: point('#ffd2a0', -0.58, 1.9, -1.8, 4.2, true),
+    tri: point('#ffdcb0', 1.4, 2.0, -1.8, 3.6),
+    floor: point('#ffd8a8', 1.6, 1.5, 1.6, 4.5, true),
     table: point('#ffcf8e', 1.75, 0.85, -0.32, 2.4),
     screens: point('#9fc4ff', 0.0, 1.15, -1.3, 2.2),
     shelf: point('#ffc98a', -1.55, 1.3, -1.55, 2.0),
   };
   const practicalBase = { hex: 2.4, tri: 1.8, floor: 3.2, table: 1.2, screens: 0.9, shelf: 1.1 };
   const glowMats = [mats.led, mats.tube, mats.panel, mats.lampShade];
-  const glowOn = glowMats.map((m) => m.color.clone());
+  // Values above 1 so the bloom pass picks out real light sources only.
+  const glowOn = glowMats.map((m) => m.color.clone().multiplyScalar(quality.post ? 2.2 : 1));
 
   // Meshes.
   const loader = new GLTFLoader(manager);
@@ -463,6 +529,8 @@ export function buildRoom(renderer, { onProgress, quality }) {
   });
 
   let state = { lighting: 'dusk', lamps: true };
+  let envReady = false;
+  ready.then(() => { envReady = true; }).catch(() => {});
   let anim = null;
   const sample = (name, lamps) => {
     const L = LIGHTING[name];
@@ -470,6 +538,7 @@ export function buildRoom(renderer, { onProgress, quality }) {
       sky: new THREE.Color(L.hemi.sky), ground: new THREE.Color(L.hemi.ground), hemi: L.hemi.intensity,
       sunColor: new THREE.Color(L.sun.color), sun: L.sun.intensity,
       practical: lamps ? L.practical : 0, exposure: L.exposure, bg: new THREE.Color(L.bg),
+      winColor: new THREE.Color(L.window.color), win: L.window.intensity,
     };
   };
   const applyMix = (a, b, t) => {
@@ -478,6 +547,8 @@ export function buildRoom(renderer, { onProgress, quality }) {
     hemi.intensity = lerp(a.hemi, b.hemi, t);
     sun.color.copy(a.sunColor).lerp(b.sunColor, t);
     sun.intensity = lerp(a.sun, b.sun, t);
+    windowLight.color.copy(a.winColor).lerp(b.winColor, t);
+    windowLight.intensity = lerp(a.win, b.win, t);
     const p = lerp(a.practical, b.practical, t);
     for (const [k, l] of Object.entries(practicals)) l.intensity = practicalBase[k] * p;
     const glow = Math.min(1, 0.12 + p * 0.88);
@@ -486,13 +557,35 @@ export function buildRoom(renderer, { onProgress, quality }) {
     scene.background.copy(a.bg).lerp(b.bg, t);
   };
 
+  // Reflections come from the room itself: a cube capture from its centre,
+  // redone whenever the lighting settles, so the floor and metals reflect the
+  // window, screens and lamps rather than a generic studio.
+  const probeRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
+  const probe = new THREE.CubeCamera(0.05, 20, probeRT);
+  probe.position.set(0.1, 1.3, 0.1);
+  let probeEnv = null;
+  function captureEnv() {
+    renderer.shadowMap.needsUpdate = true;
+    probe.update(renderer, scene);
+    const next = pmrem.fromCubemap(probeRT.texture).texture;
+    scene.environment = next;
+    scene.environmentIntensity = 0.55;
+    probeEnv?.dispose();
+    probeEnv = next;
+    renderer.shadowMap.needsUpdate = true;
+  }
+  // Nothing in the room moves, so shadow maps are drawn only when it changes.
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  ready.then(() => captureEnv()).catch(() => {});
+
   function setLighting(lighting, lamps, { instant } = {}) {
     const from = sample(state.lighting, state.lamps);
     const to = sample(lighting, lamps);
     arch.plate.material.map = tex.plates[lighting];
     arch.plate.material.needsUpdate = true;
     state = { lighting, lamps };
-    if (instant) { applyMix(to, to, 1); anim = null; return; }
+    if (instant) { applyMix(to, to, 1); anim = null; if (envReady) captureEnv(); return; }
     anim = { from, to, t0: performance.now(), dur: 600 };
   }
 
@@ -502,16 +595,20 @@ export function buildRoom(renderer, { onProgress, quality }) {
     const t = Math.min(1, (now - anim.t0) / anim.dur);
     const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
     applyMix(anim.from, anim.to, e);
-    if (t >= 1) anim = null;
+    if (t >= 1) { anim = null; if (envReady) captureEnv(); }
     return !!anim;
   }
 
   function setWall(id) {
-    mats.wall.color.set((WALLS[id] || WALLS.warm).color);
+    const c = (WALLS[id] || WALLS.warm).color;
+    mats.wall.color.set(c);
+    mats.shell.color.set(c);
+    if (envReady) captureEnv();
   }
 
   function setDecor(decor) {
     for (const [k, list] of Object.entries(decorGroups)) for (const o of list) o.visible = decor[k] !== false;
+    renderer.shadowMap.needsUpdate = true;
   }
 
   function dispose() {
@@ -526,6 +623,8 @@ export function buildRoom(renderer, { onProgress, quality }) {
       }
     });
     env.dispose();
+    probeEnv?.dispose();
+    probeRT.dispose();
     pmrem.dispose();
   }
 

@@ -70,16 +70,16 @@ export const SPOTS3D = [
  * camera on the open side of both cut walls, so their backs never show.
  */
 export const VIEWS = {
-  default: { label: 'Room', target: [0.05, 0.85, -0.15], radius: 9.6, polar: 0.98, azimuth: -0.79 },
-  overview: { label: 'Overview', target: [0.1, 0.6, 0], radius: 11.8, polar: 0.62, azimuth: -0.79 },
-  desk: { label: 'Desk', target: [0.0, 1.0, -1.7], radius: 3.4, polar: 1.18, azimuth: -0.28 },
-  shelf: { label: 'Shelf', target: [-1.55, 1.25, -1.85], radius: 3.3, polar: 1.25, azimuth: -0.42 },
-  tv: { label: 'TV wall', target: [1.75, 0.95, 0.2], radius: 3.8, polar: 1.15, azimuth: -1.2 },
+  default: { label: 'Room', target: [0.35, 1.0, -0.55], radius: 3.1, polar: 1.42, azimuth: -0.72, fov: 50 },
+  desk: { label: 'Desk', target: [0.0, 1.0, -1.7], radius: 2.2, polar: 1.25, azimuth: -0.28, fov: 45 },
+  shelf: { label: 'Shelf', target: [-1.0, 1.2, -1.85], radius: 2.4, polar: 1.4, azimuth: -0.06, fov: 50 },
+  tv: { label: 'TV wall', target: [1.75, 0.95, 0.2], radius: 3.0, polar: 1.33, azimuth: -1.2, fov: 45 },
+  dollhouse: { label: 'Dollhouse', target: [0.05, 0.85, -0.15], radius: 9.6, polar: 0.98, azimuth: -0.79, fov: 30 },
 };
 
 export const LIMITS = {
-  minRadius: 2.4, maxRadius: 14,
-  minPolar: 0.35, maxPolar: 1.38,
+  minRadius: 1.2, maxRadius: 14,
+  minPolar: 0.35, maxPolar: 1.52,
   minAzimuth: -1.48, maxAzimuth: -0.06,
   target: { min: [-1.8, 0.2, -1.8], max: [1.8, 1.9, 1.8] },
 };
@@ -88,26 +88,29 @@ export const LIMITS = {
 export const LIGHTING = {
   day: {
     label: 'Day', plate: 'window-day', exposure: 1.05,
-    hemi: { sky: '#e6eef8', ground: '#4a3f36', intensity: 1.35 },
+    hemi: { sky: '#e6eef8', ground: '#4a3f36', intensity: 0.5 },
     sun: { color: '#fff3df', intensity: 2.6 },
     practical: 0.35, lampsDefault: false, bg: '#0b0b0c',
+    window: { color: '#eef4ff', intensity: 9 },
   },
   dusk: {
     label: 'Dusk', plate: 'window-dusk', exposure: 1.0,
-    hemi: { sky: '#d9b9a8', ground: '#2a2019', intensity: 0.26 },
+    hemi: { sky: '#d9b9a8', ground: '#2a2019', intensity: 0.06 },
     sun: { color: '#ff9e6e', intensity: 0.6 },
-    practical: 1.25, lampsDefault: true, bg: '#050505',
+    practical: 1.5, lampsDefault: true, bg: '#050505',
+    window: { color: '#ffb48a', intensity: 3.2 },
   },
   night: {
     label: 'Night', plate: 'window-night', exposure: 0.95,
-    hemi: { sky: '#33406a', ground: '#120f0c', intensity: 0.16 },
+    hemi: { sky: '#33406a', ground: '#120f0c', intensity: 0.04 },
     sun: { color: '#8fa6ff', intensity: 0.08 },
     practical: 1.15, lampsDefault: true, bg: '#020203',
+    window: { color: '#7d8cc4', intensity: 0.9 },
   },
 };
 
 export const WALLS = {
-  warm: { label: 'Warm plaster', color: '#d9c4a8' },
+  warm: { label: 'Warm plaster', color: '#d6cbbd' },
   sage: { label: 'Sage', color: '#b6bfa6' },
   slate: { label: 'Slate', color: '#8e98a3' },
   cream: { label: 'Cream', color: '#ece2cf' },

@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { buildRoom } from './buildRoom';
 import { DECOR, LIGHTING, LIMITS, SPOTS3D, VIEWS, WALLS } from './config';
 import { prefersReducedMotion, noHover } from '../../../lib/hooks';
@@ -19,13 +24,18 @@ import { prefersReducedMotion, noHover } from '../../../lib/hooks';
 
 const v3 = (a) => new THREE.Vector3(...a);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
 
 function viewPose(name) {
   const v = VIEWS[name];
   const target = v3(v.target);
   const offset = new THREE.Vector3().setFromSphericalCoords(v.radius, v.polar, v.azimuth);
-  return { target, position: target.clone().add(offset) };
+  return { target, position: target.clone().add(offset), fov: v.fov || 30 };
 }
+
+/* Portrait screens open on the dollhouse, where every hotspot is in frame;
+   wider ones open at eye level inside the room. */
+const homeView = () => (typeof window !== 'undefined' && window.innerWidth / window.innerHeight < 0.9 ? 'dollhouse' : 'default');
 
 function detectQuality() {
   const mobile = noHover() || Math.min(window.innerWidth, window.innerHeight) < 700;
@@ -33,6 +43,9 @@ function detectQuality() {
   return {
     dpr: Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2),
     shadows: !mobile && !lowEnd,
+    // Ambient occlusion and bloom: the biggest step towards a photographic
+    // look, and the most expensive, so desktop-class devices only.
+    post: !mobile && !lowEnd,
     antialias: !mobile,
   };
 }
@@ -48,7 +61,7 @@ export default function Room3D({ prefs, onPrefs, renderTip, onPick, onFail, spot
   const [hot, setHot] = useState(null);
   const [pinned, setPinned] = useState(null);
   const [panel, setPanel] = useState(false);
-  const [view, setView] = useState('default');
+  const [view, setView] = useState(homeView);
   const touchOnly = noHover();
   const prefsRef = useRef(prefs);
   prefsRef.current = prefs;
@@ -60,21 +73,39 @@ export default function Room3D({ prefs, onPrefs, renderTip, onPick, onFail, spot
     const quality = detectQuality();
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.antialias, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.antialias && !quality.post, powerPreference: 'high-performance' });
     } catch {
       onFail('webgl');
       return undefined;
     }
     renderer.setPixelRatio(quality.dpr);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMapping = THREE.AgXToneMapping;
     renderer.shadowMap.enabled = quality.shadows;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const room = buildRoom(renderer, { quality, onProgress: setProgress });
-    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-    const start = viewPose('default');
+    const start = viewPose(homeView());
+    const camera = new THREE.PerspectiveCamera(start.fov, 1, 0.05, 60);
     camera.position.copy(start.position);
+    let baseFov = start.fov;
+
+    // Post chain: multisampled HDR render, ground-truth AO, bloom on light
+    // sources only (threshold 1), then tone mapping and sRGB in OutputPass.
+    let composer = null, gtao = null;
+    if (quality.post) {
+      const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+      composer = new EffectComposer(renderer, rt);
+      composer.addPass(new RenderPass(room.scene, camera));
+      gtao = new GTAOPass(room.scene, camera, 1, 1);
+      gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.6, thickness: 1.5, scale: 1.25, samples: 16 });
+      gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+      gtao.blendIntensity = 1;
+      composer.addPass(gtao);
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.32, 0.55, 1.0));
+      composer.addPass(new OutputPass());
+    }
+    const draw = () => (composer ? composer.render() : renderer.render(room.scene, camera));
 
     const controls = new OrbitControls(camera, canvas);
     controls.target.copy(start.target);
@@ -101,16 +132,23 @@ export default function Room3D({ prefs, onPrefs, renderTip, onPick, onFail, spot
     const resize = () => {
       const w = wrap.clientWidth, h = wrap.clientHeight;
       renderer.setSize(w, h, false);
+      composer?.setPixelRatio(renderer.getPixelRatio());
+      composer?.setSize(w, h);
       camera.aspect = w / Math.max(1, h);
-      // Below ~4:3 keep the horizontal field fixed instead of the vertical one,
-      // so the room's width still fits on narrow and portrait screens.
-      const a = camera.aspect, k = 1.3;
-      camera.fov = a < k
-        ? Math.min(70, 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(15)) * k / Math.max(0.4, a))))
-        : 30;
-      camera.updateProjectionMatrix();
+      applyFov();
       dirty = true;
       kick();
+    };
+
+    // Below ~4:3 keep the horizontal field fixed instead of the vertical one,
+    // so the room's width still fits on narrow and portrait screens.
+    const applyFov = () => {
+      const a = camera.aspect, k = 1.3;
+      const half = THREE.MathUtils.degToRad(baseFov / 2);
+      camera.fov = a < k
+        ? Math.min(80, 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(half) * k / Math.max(0.4, a))))
+        : baseFov;
+      camera.updateProjectionMatrix();
     };
 
     const placeSpots = () => {
@@ -146,6 +184,7 @@ export default function Room3D({ prefs, onPrefs, renderTip, onPick, onFail, spot
         const e = 1 - (1 - t) ** 3;
         camera.position.lerpVectors(tween.fromP, tween.toP, e);
         controls.target.lerpVectors(tween.fromT, tween.toT, e);
+        if (tween.fromF !== undefined) { baseFov = lerp(tween.fromF, tween.toF, e); applyFov(); }
         if (t >= 1) { const done = tween.done; tween = null; done?.(); }
         active = true;
       }
@@ -153,7 +192,7 @@ export default function Room3D({ prefs, onPrefs, renderTip, onPick, onFail, spot
       if (controls.update()) active = true;
       controls.target.clamp(tmin, tmax);
       if (active || dirty) {
-        renderer.render(room.scene, camera);
+        draw();
         placeSpots();
         dirty = false;
         settle = 8;
@@ -170,13 +209,15 @@ export default function Room3D({ prefs, onPrefs, renderTip, onPick, onFail, spot
       if (prefersReducedMotion()) {
         camera.position.copy(pose.position);
         controls.target.copy(pose.target);
+        baseFov = pose.fov; applyFov();
         dirty = true; kick(); done?.();
         return;
       }
       tween = {
         fromP: camera.position.clone(), toP: pose.position,
         fromT: controls.target.clone(), toT: pose.target,
-        t0: performance.now(), dur: 750, done,
+        fromF: baseFov, toF: pose.fov,
+        t0: performance.now(), dur: 900, done,
       };
       kick();
     };
@@ -227,6 +268,8 @@ export default function Room3D({ prefs, onPrefs, renderTip, onPick, onFail, spot
       ro.disconnect();
       canvas.removeEventListener('webglcontextlost', onLost);
       controls.dispose();
+      composer?.dispose();
+      gtao?.dispose();
       room.dispose();
       renderer.dispose();
       api.current = null;
@@ -313,7 +356,7 @@ export default function Room3D({ prefs, onPrefs, renderTip, onPick, onFail, spot
         <span className="room3d-sep room3d-zoom" aria-hidden="true" />
         <button className="room3d-zoom" aria-label="Zoom in" onClick={() => api.current?.zoomBy(0.8)}>+</button>
         <button className="room3d-zoom" aria-label="Zoom out" onClick={() => api.current?.zoomBy(1.25)}>−</button>
-        <button aria-label="Reset camera" onClick={() => goView('default')}>⟲</button>
+        <button aria-label="Reset camera" onClick={() => goView(homeView())}>⟲</button>
       </div>
 
       <button className="room3d-customise" aria-expanded={panel} aria-controls="room3d-panel" onClick={() => setPanel((x) => !x)}>
@@ -353,7 +396,7 @@ export default function Room3D({ prefs, onPrefs, renderTip, onPick, onFail, spot
               </label>
             ))}
           </fieldset>
-          <button className="room3d-reset" onClick={() => { onPrefs(null); goView('default'); }}>Reset room</button>
+          <button className="room3d-reset" onClick={() => { onPrefs(null); goView(homeView()); }}>Reset room</button>
         </div>
       )}
     </div>
