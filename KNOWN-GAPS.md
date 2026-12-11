@@ -22,7 +22,7 @@ RESOLVED 2026-07-17 (Reginald's direct edits + follow-up sync):
 - [x] CV PDF — resolved, `identity.json` → `contact.cvUrl`
 - [x] Google Drive certificates folder URL — resolved, `identity.json` → `contact.driveUrl`
 - [ ] 2–3 personal photos (About/hero)
-- [ ] 1–3 images per flagship project (`atw-01.png`, `tcs-01.png`, …)
+- [ ] 1–3 images per flagship project — ATW done (Market City reveal + 4 stills, `public/projects/market-city/`); TCS, ATHN, FRTS, PNLP still need images
 - [x] Favicon — resolved: typographic red "R." SVG (`public/favicon.svg`)
 - [x] Testimonial PDFs (Rahul Varma, Dimuthu Makawita) — resolved via `testimonials.json` `url`
 

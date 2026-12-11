@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { identity, experience, testimonials, awards, certs, skills, timeline, headers } from '../../lib/data';
 import { education, feed } from '../../lib/financeData';
 import { PROJECTS, FLAGSHIP, SUPPLEMENTARY, bySym } from '../../lib/projects';
+import { ProjectReveal } from '../../chrome/ProjectMedia';
 import { useMode } from '../../chrome/ModeContext';
 import { useGithubFeed } from '../../lib/githubFeed';
 import { trackEvent } from '../../lib/analytics';
@@ -321,6 +322,16 @@ export default function Finance() {
                 </div>
               </div>
               <Chart project={sel} />
+              {sel.media && (
+                <div className="det-media" data-media-trigger="">
+                  <ProjectReveal
+                    key={sel.sym}
+                    reveal={sel.media.reveal}
+                    sizes="(max-width: 720px) 100vw, (max-width: 1020px) 66vw, 640px"
+                  />
+                  <div className="det-media-note">{sel.media.caption}</div>
+                </div>
+              )}
               <div className="det-body">
                 <div className="det-fund">
                   <div className="f-label">{headers.finance.fundamentals}</div>

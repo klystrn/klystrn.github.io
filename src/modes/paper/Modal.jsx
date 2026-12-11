@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { ProjectReveal, ProjectStills } from '../../chrome/ProjectMedia';
 
 /*
  * Shared detail modal (projects, experience, certificates).
- * `data`: { title, meta, body, skills, stats, private } or null when closed.
+ * `data`: { title, meta, body, skills, stats, private, media } or null when closed.
  */
 export default function Modal({ data, onClose }) {
   const boxRef = useRef(null);
@@ -51,11 +52,18 @@ export default function Modal({ data, onClose }) {
       }}
     >
       {data && (
-        <div className="box" ref={boxRef}>
+        <div className={`box ${data.media ? 'wide' : ''}`} ref={boxRef}>
           <button className="close" aria-label="Close" ref={closeRef} onClick={onClose}>✕</button>
           <h3>{data.title}</h3>
           <div className="meta">{data.meta}</div>
           <p className="body">{data.body}</p>
+          {data.media && (
+            <div className="pj-modal-media" role="group" aria-label={data.media.title}>
+              <div className="pj-modal-media-label">{data.media.title}</div>
+              <ProjectReveal reveal={data.media.reveal} trigger="auto" sizes="(max-width: 600px) 92vw, 600px" />
+              <ProjectStills stills={data.media.stills} caption={data.media.caption} />
+            </div>
+          )}
           <div className="chips">
             {(data.skills || []).map((s) => (
               <span className="chip" key={s}>{s}</span>
