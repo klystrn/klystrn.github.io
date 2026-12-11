@@ -301,7 +301,7 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
 .room-fallback-link:hover{border-color:#d92b35;background:rgba(255,255,255,.08)}
 .room-fallback-link b{font-family:var(--serif);font-size:18px;color:#f2ede4}
 .room-fallback-link span{font-family:var(--plex);font-size:11px;color:#ff9a9d}
-@media(max-width:600px){.room-fallback-links{grid-template-columns:1fr}.room-head{top:88px}}
+@media(max-width:600px){.room-fallback-links{grid-template-columns:1fr}}
 
 /* ================== LIFE (legacy flat table — unused, kept for reference) ================== */
 .life-scene{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(#f3ede2 0%,#ece0cd 42%,#d9c19a 68%,#c7a877 100%)}
@@ -549,3 +549,48 @@ body[data-mode="finance"] :focus-visible{outline-color:#5aa2ff}
 .mf .det-media{padding:12px 18px 6px;border-top:1px solid var(--fls)}
 .mf .det-media .pmedia{border-radius:8px;background:var(--fpanel2)}
 .mf .det-media-note{font-family:var(--plex,monospace);font-size:10.5px;color:var(--ffaint);margin-top:6px;line-height:1.5}
+
+/* ── Life: interactive 3D room (modes/life/room3d) ─────────────────────── */
+.room3d{position:relative;width:100%;height:100%;min-height:320px;overflow:hidden;border-radius:14px;touch-action:none}
+.room3d-canvas{display:block;width:100%;height:100%;outline:none}
+.room3d-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:var(--plex);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9a9284;pointer-events:none}
+.room-stage-wrap>.room3d-loading{position:static}
+.room3d-bar{width:160px;height:2px;background:rgba(255,240,214,.15);border-radius:2px;overflow:hidden}
+.room3d-bar i{display:block;height:100%;background:#ffd9a0;transition:width .2s}
+.room3d-spot{position:absolute;left:0;top:0;z-index:20;width:38px;height:38px;margin:-19px 0 0 -19px;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform}
+.room3d-spot::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px solid rgba(255,240,214,.5);animation:spotpulse 2.6s ease-out infinite}
+.room3d-spot.info .room-spot-dot{background:rgba(216,178,90,.95)}
+.room3d-spot.on .room-spot-dot,.room3d-spot:focus-visible .room-spot-dot{background:#ff9a7a;box-shadow:0 0 0 5px rgba(255,154,122,.3),0 2px 12px rgba(0,0,0,.6)}
+.room3d-spot:focus-visible{outline:none}
+.room3d .room3d-tip{position:absolute;z-index:40;transform:translate(-50%,calc(-100% - 18px));pointer-events:none}
+.room3d .room3d-tip.flip{transform:translate(-88%,calc(-100% - 18px))}
+.room3d .room3d-tip.flip::after{left:88%}
+.room3d-views{position:absolute;left:12px;bottom:12px;z-index:30;display:flex;flex-wrap:wrap;gap:4px;align-items:center;max-width:calc(100% - 130px)}
+.room3d-views button,.room3d-customise,.room-view-toggle{font-family:var(--plex);font-size:10.5px;letter-spacing:.04em;color:#e9e1d3;background:rgba(18,16,14,.72);border:1px solid rgba(255,240,214,.16);border-radius:100px;padding:6px 11px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.room3d-views button:hover,.room3d-customise:hover,.room-view-toggle:hover{border-color:rgba(255,217,160,.55)}
+.room3d-views button.on{background:#ffd9a0;color:#1a1410;border-color:#ffd9a0}
+.room3d-views button:focus-visible,.room3d-customise:focus-visible,.room-view-toggle:focus-visible,.room3d-panel label:focus-within{outline:2px solid #ffd9a0;outline-offset:2px}
+.room3d-sep{width:1px;height:16px;background:rgba(255,240,214,.2);margin:0 4px}
+.room3d-customise{position:absolute;right:12px;bottom:12px;z-index:31}
+.room3d-panel{position:absolute;right:12px;bottom:52px;z-index:31;width:min(260px,calc(100% - 24px));max-height:calc(100% - 70px);overflow:auto;background:rgba(18,16,14,.86);border:1px solid rgba(255,240,214,.14);border-radius:14px;padding:12px 14px;color:#e9e1d3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.room3d-panel fieldset{border:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.room3d-panel legend{font-family:var(--plex);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9a9284;margin-bottom:6px;padding:0}
+.room3d-panel label{position:relative;font-family:var(--plex);font-size:11px;border:1px solid rgba(255,240,214,.18);border-radius:100px;padding:5px 10px;cursor:pointer;user-select:none}
+.room3d-panel label.on{background:rgba(255,217,160,.16);border-color:#ffd9a0;color:#fff2dc}
+.room3d-panel input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.room3d-panel label.swatch{padding:3px;border-radius:50%}
+.room3d-panel label.swatch i{display:block;width:20px;height:20px;border-radius:50%}
+.room3d-reset{width:100%;font-family:var(--plex);font-size:11px;color:#1a1410;background:#ffd9a0;border:none;border-radius:100px;padding:7px;cursor:pointer}
+.room-view-toggle{position:absolute;right:16px;top:84px;z-index:5}
+@media(max-width:700px){
+  .room3d-views{left:8px;right:8px;max-width:none;top:8px;bottom:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .room3d-views::-webkit-scrollbar{display:none}
+  .room3d-views button{flex:none}
+  .room3d-panel{bottom:52px}
+  .room-view-toggle{position:static;display:block;margin:0 auto 16px}
+  .room-hint{padding-bottom:8px}
+  .room3d .room3d-tip,.room3d .room3d-tip.flip{position:fixed;left:14px!important;right:14px;top:auto!important;bottom:96px;width:auto;transform:none}
+  .room3d .room3d-tip::after{display:none}
+}
+@media(hover:none){.room3d-views .room3d-zoom{display:none}}
+@media(prefers-reduced-motion:reduce){.room3d-spot::before{animation:none}}

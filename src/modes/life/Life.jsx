@@ -1,14 +1,31 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { life } from '../../lib/lifeData';
 import { prefersReducedMotion, noHover } from '../../lib/hooks';
+import { loadPrefs, savePrefs, clearPrefs, sanitize } from './room3d/prefs';
+
+// The 3D room (and three.js) load only when it is shown.
+const Room3D = lazy(() => import('./room3d/Room3D'));
+
+/* WebGL present and not explicitly data-saving: offer the 3D room. */
+function canRun3D() {
+  if (typeof window === 'undefined') return false;
+  if (navigator.connection?.saveData) return false;
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
 
 /*
  * Life mode: the photorealistic room render IS the scene. The image sits in a
  * fixed-aspect stage; interactive hotspots are percent-positioned so they track
  * the same objects at every viewport size. Hovering shows the story, clicking
  * zooms into the object (CSS transform-origin at the hotspot) and routes.
- * No WebGL — this replaced the three.js room, which was heavy on low-end GPUs.
+ * This photo room is also the fallback for the interactive 3D room
+ * (room3d/), which renders on demand and is offered only where WebGL works.
  */
 const IMG = '/life/room.png';
 const IMG_WEBP = '/life/room.webp';
@@ -84,6 +101,21 @@ export default function Life() {
   const [zoom, setZoom] = useState(null);     // spot being zoomed into
   const [missing, setMissing] = useState(false);
   const spotRefs = useRef([]);                // hotspot buttons, for number-key jump
+  const [prefs, setPrefsState] = useState(loadPrefs);
+  const [has3D] = useState(canRun3D);
+  const [failed3D, setFailed3D] = useState(false);
+  const show3D = has3D && !failed3D && prefs.view === '3d';
+  const setPrefs = useCallback((next) => {
+    if (next === null) {
+      clearPrefs();
+      setPrefsState((p) => sanitize({ version: 1, view: p.view }));
+      return;
+    }
+    const clean = sanitize(next);
+    savePrefs(clean);
+    setPrefsState(clean);
+  }, []);
+  const setView = (view) => setPrefs({ ...prefs, view });
   // Touch has no hover surface, so the one info-only hotspot (trophy — it has
   // no route, so a tap otherwise does nothing) needs tap-to-toggle instead,
   // and the hint text needs to stop telling touch visitors to "hover". This
@@ -112,6 +144,7 @@ export default function Life() {
   // (which surfaces the tooltip via onFocus), so keyboard users get the same
   // reach as a mouse without hunting through the tab order.
   useEffect(() => {
+    if (show3D) return undefined;
     const onKey = (e) => {
       if (zoom || e.metaKey || e.ctrlKey || e.altKey) return;
       const i = e.key.charCodeAt(0) - 49; // '1' -> 0
@@ -122,21 +155,14 @@ export default function Life() {
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, [zoom]);
+  }, [zoom, show3D]);
 
   if (missing) return <div className="room-scene"><Fallback /></div>;
 
   const touchOnly = noHover();
   const hotSpot = SPOTS.find((s) => s.id === (touchOnly ? pinned : hot));
-
-  return (
-    <div className="room-scene">
-      <header className={`room-head ${zoom ? 'gone' : ''}`}>
-          <h1>{life.intro.title}</h1>
-        <p>{life.intro.sub}</p>
-      </header>
-
-      <div className="room-stage-wrap">
+  const photoStage = (
+    <>
         <div
           className={`room-stage ${zoom ? 'zooming' : ''}`}
           style={zoom ? { transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
@@ -197,6 +223,31 @@ export default function Life() {
             </div>
           )}
         </div>
+          </>
+  );
+
+  return (
+    <div className="room-scene">
+      <header className={`room-head ${zoom ? 'gone' : ''}`}>
+          <h1>{life.intro.title}</h1>
+        <p>{life.intro.sub}</p>
+      </header>
+
+      <div className="room-stage-wrap">
+        {show3D ? (
+          <Suspense fallback={<div className="room3d-loading" role="status">Loading the 3D room…</div>}>
+            <Room3D
+              prefs={prefs}
+              onPrefs={setPrefs}
+              onFail={() => setFailed3D(true)}
+              onPick={(spot) => setZoom(spot)}
+              spotLabel={(s, i) => `${i + 1}: ${life.objects[s.id].label}${s.route ? ` — ${life.objects[s.id].cta}` : ''}`}
+              renderTip={(id) => (id === 'trophy' ? <AwardsTip d={life.objects.trophy} /> : <BlurbTip d={life.objects[id]} />)}
+            />
+          </Suspense>
+        ) : (
+          photoStage
+        )}
       </div>
 
       {/* wash to the object's theme colour while zooming in */}
@@ -206,8 +257,15 @@ export default function Life() {
       />
 
       <div className={`room-hint ${zoom ? 'gone' : ''}`}>
-        {touchOnly ? 'Tap an object to step inside.' : `Hover an object · click to step inside · press 1–${SPOTS.length} to jump`}
+        {show3D
+          ? (touchOnly ? 'Drag to look around · pinch to zoom · tap an object to step inside.' : `Drag to orbit · scroll to zoom · right-drag to pan · click an object · 1–${SPOTS.length} to jump`)
+          : (touchOnly ? 'Tap an object to step inside.' : `Hover an object · click to step inside · press 1–${SPOTS.length} to jump`)}
       </div>
+      {has3D && !failed3D && !zoom && (
+        <button className="room-view-toggle" onClick={() => setView(show3D ? 'photo' : '3d')}>
+          {show3D ? 'Photo view' : 'Explore in 3D'}
+        </button>
+      )}
     </div>
   );
 }
