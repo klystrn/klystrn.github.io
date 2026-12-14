@@ -109,6 +109,22 @@
  * @property {number[]} curve     - Finance chart data points; chg is derived from this
  * @property {[number, string][]} [miles]  - [curve index, milestone label]
  * @property {ProjectCard} [card]
+ * @property {ProjectMedia} [media]  - reveal clip + stills (chrome/ProjectMedia.jsx)
+ */
+
+/**
+ * @typedef {Object} ResponsiveImage
+ * @property {string} base       - path without the -<width>.webp suffix
+ * @property {number[]} widths   - encoded widths, e.g. [640, 1280]
+ */
+/**
+ * @typedef {Object} ProjectMedia
+ * @property {string} title
+ * @property {string} caption    - provenance note, shown with the media
+ * @property {{alt: string, width: number, height: number,
+ *   poster: ResponsiveImage & {fallback: string},
+ *   sources: {small: {src: string, type: string}[], large: {src: string, type: string}[]}}} reveal
+ * @property {(ResponsiveImage & {id: string, label: string, alt: string})[]} stills
  */
 
 /**

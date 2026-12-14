@@ -7,6 +7,7 @@ import { useReveal, useCountUp } from '../../lib/hooks';
 import { trackEvent } from '../../lib/analytics';
 import Constellation from './Constellation';
 import Modal from './Modal';
+import { ProjectReveal } from '../../chrome/ProjectMedia';
 import { ProgressBar, SectionRail, TestimonialsCarousel, RotatingHero } from './Furniture';
 
 function Stat({ n, label }) {
@@ -77,6 +78,7 @@ export default function Paper() {
       skills: p.skills,
       stats: p.stats,
       private: p.private,
+      media: p.media,
     });
     if (p.sym) setSearchParams({ project: p.sym }, { replace: true });
   };
@@ -246,9 +248,10 @@ export default function Paper() {
           <div className="pj-grid">
             {FLAGSHIP.map((p) => (
               <div
-                className={`pj reveal ${p.card?.feat ? 'feat' : ''}`}
+                className={`pj reveal ${p.card?.feat ? 'feat' : ''} ${p.media ? 'has-media' : ''}`}
                 key={p.sym}
                 data-sym={p.sym}
+                data-media-trigger={p.media ? '' : undefined}
                 role="button"
                 tabIndex={0}
                 onClick={() => openProject(p)}
@@ -256,15 +259,24 @@ export default function Paper() {
                   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(p); }
                 }}
               >
-                <span className="yr">{p.card?.yr || p.year}</span>
-                <h3>{p.card?.title || p.title}</h3>
-                <p>{p.card?.blurb || p.desc}</p>
-                <div className="tags">
-                  {(p.card?.tags || p.skills).map((t) => (
-                    <span className="tag" key={t}>{t}</span>
-                  ))}
+                {p.media && (
+                  <ProjectReveal
+                    reveal={p.media.reveal}
+                    className="pj-media"
+                    sizes="(max-width: 600px) 100vw, (max-width: 860px) 55vw, 560px"
+                  />
+                )}
+                <div className="pj-body">
+                  <span className="yr">{p.card?.yr || p.year}</span>
+                  <h3>{p.card?.title || p.title}</h3>
+                  <p>{p.card?.blurb || p.desc}</p>
+                  <div className="tags">
+                    {(p.card?.tags || p.skills).map((t) => (
+                      <span className="tag" key={t}>{t}</span>
+                    ))}
+                  </div>
+                  <div className="more">details →</div>
                 </div>
-                <div className="more">details →</div>
               </div>
             ))}
           </div>

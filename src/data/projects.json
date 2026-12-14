@@ -14,6 +14,31 @@
       "yr": "2026 · active",
       "blurb": "A daily workflow running on Claude and MCP integrations that automates the research half of a swing-trading side hustle: scans, structured analysis, and trade-ready summaries before the open. Two larger components are in progress: Imperium, a trading-workflow app, and Market City, a spatial way to visualise markets.",
       "tags": ["Claude & MCP", "Python", "Markets"]
+    },
+    "media": {
+      "title": "Market City",
+      "caption": "Market City concept renders: AI-generated with Higgsfield from the app's own New York scene. Illustrative, not live market data.",
+      "reveal": {
+        "alt": "Tilt-shift miniature of Lower Manhattan's towers on the water; the camera glides slowly in toward the financial district.",
+        "width": 1600, "height": 900,
+        "poster": { "base": "/projects/market-city/poster", "widths": [640, 1024, 1600], "fallback": "/projects/market-city/poster-1200.jpg" },
+        "sources": {
+          "small": [
+            { "src": "/projects/market-city/reveal-960.webm", "type": "video/webm" },
+            { "src": "/projects/market-city/reveal-960.mp4", "type": "video/mp4" }
+          ],
+          "large": [
+            { "src": "/projects/market-city/reveal.webm", "type": "video/webm" },
+            { "src": "/projects/market-city/reveal.mp4", "type": "video/mp4" }
+          ]
+        }
+      },
+      "stills": [
+        { "id": "bull", "label": "Bull session", "alt": "The miniature city in warm morning light, a few glass towers glowing green.", "base": "/projects/market-city/bull", "widths": [640, 1280] },
+        { "id": "bear", "label": "Bear session", "alt": "The same city under cool overcast light, a few towers tinted deep red.", "base": "/projects/market-city/bear", "widths": [640, 1280] },
+        { "id": "night", "label": "After the close", "alt": "The city at dusk, lit windows and streetlights reflected in the water.", "base": "/projects/market-city/night", "widths": [640, 1280] },
+        { "id": "blueprint", "label": "Blueprint", "alt": "The same composition drawn as white architectural linework on navy.", "base": "/projects/market-city/blueprint", "widths": [640, 1280] }
+      ]
     }
   },
   {
